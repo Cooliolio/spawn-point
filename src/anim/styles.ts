@@ -869,12 +869,15 @@ export const cardStyles = css`
 
 /** The hand: the life card in front, companion cards fanned behind it. */
 export const handStyles = css`
-  .hand {
+  /* .anim > .hand outranks the stage's ".anim > div { width: 100% }". */
+  .hand,
+  .anim > .hand {
     width: min(300px, 100%);
     margin: 1.75rem auto;
   }
   /* Leave room for the cards peeking out at the sides on narrow screens. */
-  .hand.has-more {
+  .hand.has-more,
+  .anim > .hand.has-more {
     width: min(300px, 70%);
   }
   .hand-cards {

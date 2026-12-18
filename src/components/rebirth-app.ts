@@ -284,6 +284,34 @@ export class RebirthApp extends LitElement {
     }
   };
 
+  /** Back to the start screen with a fresh life waiting, at any speed. */
+  private goHome = (e?: Event) => {
+    e?.preventDefault();
+    if (!this.data) return;
+    if (this.calculating) {
+      // The calculator has no start screen: go back to the default rolled mode.
+      const mode = playableMode(DEFAULT_MODE);
+      this.settings = { ...this.settings, mode: mode.id };
+      saveSettings(this.settings);
+      this.useMode(mode);
+    }
+    const seed = randomSeed();
+    history.pushState(null, "", hashFor(seed, this.mode.id));
+    this.cancel();
+    this.batch = null;
+    this.life = runLife(seed, this.stages);
+    this.resetRace();
+    this.revealed = 0;
+    this.animEl.replaceChildren();
+    this.phase = "idle";
+    window.scrollTo({ top: 0 });
+  };
+
+  /** True while the start screen (the "Be born" hero) is showing. */
+  private get atHome() {
+    return this.phase === "idle" && !!this.life && !this.batch && !this.calculating;
+  }
+
   private reborn() {
     if (!this.data) return;
     this.sfx.unlock();
@@ -715,10 +743,23 @@ export class RebirthApp extends LitElement {
       }
       .masthead {
         display: flex;
-        align-items: center;
         justify-content: center;
-        gap: 0.7rem;
         margin: 0.5rem 0 0.35rem;
+      }
+      .home-link {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        text-decoration: none;
+        border-radius: 0.75rem;
+        transition: transform 0.2s;
+      }
+      .home-link:hover {
+        transform: scale(1.03);
+      }
+      .home-link:focus-visible {
+        outline: 2px solid #fbbf24;
+        outline-offset: 4px;
       }
       .mark {
         width: 2.4rem;
@@ -1342,6 +1383,11 @@ export class RebirthApp extends LitElement {
   private renderControls() {
     const { speed, muted } = this.settings;
     return html`<div class="controls">
+      ${this.atHome || this.phase === "loading"
+        ? nothing
+        : html`<button class="icon home" @click=${this.goHome} title="Back to the start screen" aria-label="Back to the start screen">
+            ← Start
+          </button>`}
       <button
         class=${this.phase === "idle" && this.life ? "secondary" : "primary"}
         @click=${this.reborn}
@@ -1505,8 +1551,10 @@ export class RebirthApp extends LitElement {
       <canvas class="particles"></canvas>
 
       <header class="masthead">
-        ${this.renderSpawnMark()}
-        <h1>Spawn Point</h1>
+        <a class="home-link" href="/" @click=${this.goHome} title="Back to the start screen">
+          ${this.renderSpawnMark()}
+          <h1>Spawn Point</h1>
+        </a>
       </header>
       <p class="sub">Be born again as anyone on Earth. Every roll uses real-world odds.</p>
       ${this.error ? html`<p>Could not load the game data: ${this.error}</p>` : nothing}
