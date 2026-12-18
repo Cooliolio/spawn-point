@@ -43,6 +43,9 @@ const hashParams = () => new URLSearchParams(location.hash.slice(1));
  * App shell: runs each stage's animation in order, then the life card.
  * Results are added to the list below the stage as each one finishes.
  */
+/** How long a finished stage stays on screen at Normal speed before moving on by itself. */
+const HOLD_SECONDS = 6;
+
 export class RebirthApp extends LitElement {
   static properties = {
     life: { state: true },
@@ -57,6 +60,7 @@ export class RebirthApp extends LitElement {
     raceStats: { state: true },
     lostRace: { state: true },
     mode: { state: true },
+    hold: { state: true },
   };
 
   mode: ModeConfig = playableMode(null);
@@ -99,6 +103,10 @@ export class RebirthApp extends LitElement {
   private gen = 0;
   private current: StageAnimation | null = null;
   private skipAll = false;
+  /** Between stages at Normal speed: seconds left before moving on by itself. */
+  hold: { total: number; left: number } | null = null;
+  /** Ends the current hold (a click, Space, the countdown, skipping or cancelling). */
+  private endHold: (() => void) | null = null;
 
   constructor() {
     super();
@@ -376,13 +384,22 @@ export class RebirthApp extends LitElement {
         continue;
       }
       const animate = this.animators[r.stageId];
+      let played = false;
       if (!this.instant && animate) {
         this.animEl.replaceChildren();
         const anim = animate(this.animEl, r, life, ctx);
-        if (anim) await this.run(anim);
+        if (anim) {
+          await this.run(anim);
+          played = true;
+        }
       }
       if (gen !== this.gen) return;
       this.revealed = i + 1;
+      // At Normal speed, each stage stays on screen until a click or the countdown.
+      if (played && !this.instant && this.settings.speed === "normal") {
+        await this.waitForNext(gen);
+        if (gen !== this.gen) return;
+      }
     }
 
     this.animEl.replaceChildren();
@@ -391,6 +408,28 @@ export class RebirthApp extends LitElement {
     else await this.run(card);
     if (gen !== this.gen) return;
     this.phase = "done";
+  }
+
+  /** Holds a finished stage on screen for HOLD_SECONDS, or until the player moves on. */
+  private waitForNext(gen: number): Promise<void> {
+    return new Promise((resolve) => {
+      const started = performance.now();
+      const timer = window.setInterval(() => {
+        const left = Math.ceil(HOLD_SECONDS - (performance.now() - started) / 1000);
+        if (left <= 0 || gen !== this.gen) end();
+        else if (this.hold && left !== this.hold.left) this.hold = { total: HOLD_SECONDS, left };
+      }, 200);
+      const end = () => {
+        window.clearInterval(timer);
+        if (this.endHold === end) {
+          this.endHold = null;
+          this.hold = null;
+        }
+        resolve();
+      };
+      this.endHold = end;
+      this.hold = { total: HOLD_SECONDS, left: HOLD_SECONDS };
+    });
   }
 
   /** Plays the sperm race in Impossible mode. Cancelled races don't count. */
@@ -465,6 +504,7 @@ export class RebirthApp extends LitElement {
 
   /** Skips the current stage (the sperm race first jumps to its flash). */
   private skip() {
+    if (this.endHold) return this.endHold();
     const anim = this.current;
     if (!anim || !this.ctx) return;
     const label = anim.skipTo ? anim.tl.labels[anim.skipTo] : undefined;
@@ -479,12 +519,14 @@ export class RebirthApp extends LitElement {
 
   private skipAllNow() {
     this.skipAll = true;
+    this.endHold?.();
     if (this.current) this.finish(this.current);
   }
 
   /** Stops a running sequence and clears effects. */
   private cancel() {
     this.gen++;
+    this.endHold?.();
     if (this.raceGame) {
       this.raceGame.destroy();
       this.raceGame = null;
@@ -545,6 +587,7 @@ export class RebirthApp extends LitElement {
     if (this.phase !== "playing") return;
     if (speed === "instant") this.skipAllNow();
     else this.current?.tl.timeScale(TIME_SCALE[speed]);
+    if (speed !== "normal") this.endHold?.();
   }
 
   private toggleMute() {
@@ -905,6 +948,50 @@ export class RebirthApp extends LitElement {
       .stage.playing {
         cursor: pointer;
       }
+      .hold {
+        position: absolute;
+        left: 50%;
+        bottom: 0.85rem;
+        z-index: 4;
+        transform: translateX(-50%);
+        display: grid;
+        gap: 0.35rem;
+        padding: 0.4rem 0.9rem 0.45rem;
+        border-radius: 999px;
+        background: rgba(11, 12, 16, 0.78);
+        border: 1px solid rgba(251, 191, 36, 0.3);
+        font-size: 0.8rem;
+        white-space: nowrap;
+        pointer-events: none;
+        animation: hold-in 0.3s ease-out;
+      }
+      .hold strong {
+        color: #fbbf24;
+      }
+      .hold-bar {
+        display: block;
+        height: 3px;
+        border-radius: 3px;
+        background: rgba(251, 191, 36, 0.18);
+        overflow: hidden;
+      }
+      .hold-bar i {
+        display: block;
+        height: 100%;
+        background: #fbbf24;
+        transform-origin: left;
+        animation: hold-bar linear forwards;
+      }
+      @keyframes hold-bar {
+        from { transform: scaleX(1); }
+        to { transform: scaleX(0); }
+      }
+      @keyframes hold-in {
+        from { opacity: 0; transform: translate(-50%, 6px); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .hold { animation: none; }
+      }
       .anim {
         width: 100%;
         display: grid;
@@ -1253,13 +1340,19 @@ export class RebirthApp extends LitElement {
           : nothing}
         ${phase === "idle" && life ? this.renderHero(life.seed) : nothing}
         ${phase === "lost" && life && this.lostRace ? this.renderLost(this.lostRace) : nothing}
+        ${this.hold
+          ? html`<div class="hold" role="status">
+              <span>Next in ${this.hold.left} s · <strong>click to continue</strong></span>
+              <span class="hold-bar"><i style="animation-duration: ${this.hold.total}s"></i></span>
+            </div>`
+          : nothing}
       </div>
       <div class="skipbar" ?hidden=${!!this.batch}>
         ${phase === "playing" && this.raceGame
           ? html`<span>Impossible mode: no skipping</span>
               <button class="linklike" @click=${this.giveUp}>Give up (Esc)</button>`
           : phase === "playing"
-          ? html`<span>Click the stage or press Space to skip</span>
+          ? html`<span>${this.hold ? "Click the stage or press Space for the next stage" : "Click the stage or press Space to skip"}</span>
               <button class="linklike" @click=${this.skipAllNow}>Skip to the end (Esc)</button>`
           : life && phase === "done"
             ? html`<div class="share">

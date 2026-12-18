@@ -29,6 +29,7 @@ npm run dev    # plain text UI; the life is in the URL: /#seed=k3j9x2
 
 - Speed: Normal / Fast (2.5×) / Instant (no animations). With `prefers-reduced-motion`, the default is Fast, there's no screen shake, fewer particles and a softer flash.
 - Click the stage or press Space to skip a stage (the sperm race skips to its flash first). Esc skips to the end.
+- At Normal speed, each stage stays on screen after its reveal: a "Next in 6 s" countdown (`HOLD_SECONDS` in `rebirth-app.ts`) moves on by itself, or click / Space to go on sooner. Fast and Instant don't wait.
 - Animations only use `Math.random`; the game RNG is untouched, so skipping or changing speed never changes the life.
 
 Impossible mode (toggle at the top, saved): steer with the mouse or ↑/↓ (W/S), hold the mouse button, Space or Shift to sprint. On touch screens drag to steer and hold the Sprint button. Esc gives up. There is no skipping.
