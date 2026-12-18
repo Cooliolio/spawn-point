@@ -1188,3 +1188,46 @@ export const frameStyles = css`
     mix-blend-mode: overlay;
   }
 `;
+
+/** Keeps the footer whole on framed cards: rows give way first, and text clears the corner ornaments. */
+export const frameFitStyles = css`
+  .life-card .card-rows {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .life-card .card-footer {
+    flex: none;
+  }
+  /* Win back the room the title plate and thicker frames take. */
+  .life-card .card-title {
+    margin-top: 0.4rem;
+    padding: 0.2rem 0.55rem 0.28rem;
+  }
+  .life-card .card-rows li {
+    padding-top: 0.14rem;
+    padding-bottom: 0.14rem;
+  }
+  .life-card .card-art-wrap {
+    margin-top: 0.5rem;
+  }
+  /* Epic gems and legendary flourishes sit in the bottom corners: keep the text inside them. */
+  .life-card.tier-epic .card-footer {
+    padding: 0.45rem 1.25rem 0.75rem;
+  }
+  .life-card.tier-legendary .card-footer {
+    padding: 0.45rem 1.75rem 0.85rem;
+  }
+  .life-card.tier-epic .card-rows,
+  .life-card.tier-legendary .card-rows {
+    margin-left: 0.8rem;
+    margin-right: 0.8rem;
+  }
+  /* Same at the top: the header's tier name and card number clear the corner ornaments. */
+  .life-card.tier-epic .card-header {
+    padding-left: 1.4rem;
+    padding-right: 1.4rem;
+  }
+  .life-card.tier-legendary .card-header {
+    padding: 0.5rem 2.05rem 0.45rem;
+  }
+`;
