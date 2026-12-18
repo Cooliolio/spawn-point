@@ -27,14 +27,20 @@
     <meta name="twitter:image" content="https://spawnpoint.cooliolio.com/og-image.png" />
     <style>
       :root {
-        color-scheme: light dark;
+        color-scheme: dark;
         font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
         line-height: 1.45;
       }
       body {
         margin: 0;
-        background: Canvas;
-        color: CanvasText;
+        min-height: 100vh;
+        color: #e5e7eb;
+        background-color: #0b0c10;
+        /* Faint gold rings, like the back of a life card. */
+        background-image:
+          repeating-radial-gradient(circle at 50% 12rem, transparent 0 47px, rgba(251, 191, 36, 0.045) 47px 48px),
+          radial-gradient(circle at 50% 12rem, #1f2937, #0b0c10 70%);
+        background-attachment: fixed;
       }
     </style>
     <script type="module" src="/src/main.ts"></script>

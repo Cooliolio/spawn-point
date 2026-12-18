@@ -623,13 +623,42 @@ export class RebirthApp extends LitElement {
         margin: 0 auto;
         padding: 2rem 1.25rem 4rem;
       }
+      .masthead {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.7rem;
+        margin: 0.5rem 0 0.35rem;
+      }
+      .mark {
+        width: 2.4rem;
+        height: 2.4rem;
+        flex: none;
+        filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.45));
+      }
       h1 {
-        margin: 0 0 0.25rem;
-        font-size: 1.75rem;
+        margin: 0;
+        font-size: clamp(1.9rem, 7vw, 2.75rem);
+        font-weight: 900;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        line-height: 1.1;
+        /* A slow gold shimmer across the letters. */
+        background: linear-gradient(100deg, #f59e0b 0%, #fbbf24 35%, #fef3c7 50%, #fbbf24 65%, #f59e0b 100%);
+        background-size: 250% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: shimmer 7s ease-in-out infinite;
+      }
+      @keyframes shimmer {
+        0%, 100% { background-position: 100% 0; }
+        50% { background-position: 0% 0; }
       }
       .sub {
-        margin: 0 0 1.25rem;
-        opacity: 0.7;
+        margin: 0 0 1.5rem;
+        text-align: center;
+        color: #d1d5db;
       }
       .dim {
         position: fixed;
@@ -662,12 +691,25 @@ export class RebirthApp extends LitElement {
         cursor: pointer;
       }
       .primary {
-        font-weight: 600;
+        font-weight: 700;
         padding: 0.6rem 1.2rem;
         border-radius: 0.5rem;
-        border: 1px solid CanvasText;
-        background: CanvasText;
-        color: Canvas;
+        border: 1px solid #f59e0b;
+        background: linear-gradient(#fcd34d, #f59e0b);
+        color: #1f1300;
+        box-shadow: 0 4px 18px rgba(245, 158, 11, 0.25);
+        transition: transform 0.12s, box-shadow 0.12s, filter 0.12s;
+      }
+      .primary:hover:not(:disabled) {
+        filter: brightness(1.08);
+        box-shadow: 0 6px 24px rgba(245, 158, 11, 0.4);
+      }
+      .primary:active:not(:disabled) {
+        transform: translateY(1px) scale(0.98);
+      }
+      .primary:disabled {
+        opacity: 0.5;
+        cursor: default;
       }
       .secondary {
         padding: 0.6rem 1rem;
@@ -708,9 +750,157 @@ export class RebirthApp extends LitElement {
         place-items: center;
         padding: 1rem;
         border-radius: 1rem;
-        background: Canvas;
-        border: 1px solid color-mix(in srgb, CanvasText 15%, transparent);
+        background: rgba(17, 19, 24, 0.85);
+        border: 1px solid rgba(251, 191, 36, 0.16);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
         overflow: hidden;
+      }
+      .stage.idle,
+      .stage.loading {
+        min-height: 430px;
+        background: radial-gradient(circle at 50% 38%, #1f2937, #0b0c10 75%);
+      }
+      /* The start screen. */
+      .hero {
+        grid-template-rows: auto auto;
+        gap: 0.25rem;
+        align-content: center;
+      }
+      .spawn {
+        position: relative;
+        height: 230px;
+        display: grid;
+        place-items: center;
+      }
+      .spawn::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 900px;
+        height: 900px;
+        margin: -450px 0 0 -450px;
+        background: repeating-radial-gradient(circle, transparent 0 29px, rgba(251, 191, 36, 0.07) 29px 30px);
+        -webkit-mask: radial-gradient(circle, #000 20%, transparent 60%);
+        mask: radial-gradient(circle, #000 20%, transparent 60%);
+        pointer-events: none;
+      }
+      .ripple {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 420px;
+        height: 420px;
+        margin: -210px 0 0 -210px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(251, 191, 36, 0.55);
+        opacity: 0;
+        animation: ripple 6s linear infinite;
+      }
+      .ripple:nth-child(2) { animation-delay: -2s; }
+      .ripple:nth-child(3) { animation-delay: -4s; }
+      @keyframes ripple {
+        from { transform: scale(0.12); opacity: 0.9; }
+        to { transform: scale(1); opacity: 0; }
+      }
+      .spawn-dot {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 14px;
+        height: 14px;
+        margin: -7px 0 0 -7px;
+        border-radius: 50%;
+        background: #fbbf24;
+        box-shadow: 0 0 14px 3px rgba(251, 191, 36, 0.7);
+        animation: beat 2s ease-in-out infinite;
+      }
+      @keyframes beat {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.35); }
+      }
+      .fan {
+        position: relative;
+        width: 104px;
+        height: 163px;
+      }
+      .mini {
+        position: absolute;
+        inset: 0;
+        border-radius: 11px;
+        border: 3px solid;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+        transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+      }
+      .mini.rare {
+        border-color: #3b82f6;
+        background: linear-gradient(#3b82f6 0 20px, #15171c 20px);
+        transform: translateX(-50px) rotate(-15deg);
+      }
+      .mini.epic {
+        border-color: #a855f7;
+        background: linear-gradient(#a855f7 0 20px, #15171c 20px);
+        transform: translateX(50px) rotate(15deg);
+      }
+      .mini.front {
+        border-color: #f59e0b;
+        background:
+          repeating-radial-gradient(circle, transparent 0 9px, rgba(251, 191, 36, 0.22) 9px 10px),
+          radial-gradient(circle at 50% 45%, #1f2937, #0b0c10);
+        box-shadow: 0 0 36px rgba(245, 158, 11, 0.55), 0 10px 26px rgba(0, 0, 0, 0.5);
+        animation: float 4s ease-in-out infinite;
+      }
+      @keyframes float {
+        0%, 100% { translate: 0 0; }
+        50% { translate: 0 -7px; }
+      }
+      .hero:hover .mini.rare { transform: translateX(-66px) rotate(-21deg); }
+      .hero:hover .mini.epic { transform: translateX(66px) rotate(21deg); }
+      .hero-text {
+        position: relative;
+        display: grid;
+        justify-items: center;
+        gap: 0.7rem;
+      }
+      .kicker {
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: #fbbf24;
+      }
+      .hero-go {
+        font-size: 1.25rem;
+        padding: 0.8rem 2.4rem;
+        border-radius: 999px;
+        animation: glow 2.6s ease-in-out infinite;
+      }
+      @keyframes glow {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.45), 0 6px 24px rgba(245, 158, 11, 0.35); }
+        50% { box-shadow: 0 0 0 10px rgba(251, 191, 36, 0), 0 6px 30px rgba(245, 158, 11, 0.55); }
+      }
+      .hero-seed {
+        font-size: 0.8rem;
+        opacity: 0.55;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        h1,
+        .ripple,
+        .spawn-dot,
+        .mini.front,
+        .hero-go {
+          animation: none;
+        }
+        .ripple:nth-child(1) { opacity: 0.35; transform: scale(0.45); }
+        .ripple:nth-child(2) { opacity: 0.2; transform: scale(0.75); }
+        .ripple:nth-child(3) { display: none; }
+        .mini { transition: none; }
+      }
+      @media (max-width: 30rem) {
+        .stage.idle,
+        .stage.loading { min-height: 380px; }
+        .spawn { height: 200px; }
+        .fan { transform: scale(0.85); }
       }
       .stage.playing {
         cursor: pointer;
@@ -829,6 +1019,7 @@ export class RebirthApp extends LitElement {
       }
       .modes {
         display: flex;
+        justify-content: center;
         flex-wrap: wrap;
         gap: 0.4rem;
         margin-bottom: 0.4rem;
@@ -842,10 +1033,10 @@ export class RebirthApp extends LitElement {
         font-size: 0.85rem;
       }
       .mode[aria-pressed="true"] {
-        background: CanvasText;
-        color: Canvas;
-        border-color: CanvasText;
-        font-weight: 600;
+        background: #fbbf24;
+        color: #1f1300;
+        border-color: #fbbf24;
+        font-weight: 700;
       }
       .mode:disabled {
         cursor: not-allowed;
@@ -858,7 +1049,8 @@ export class RebirthApp extends LitElement {
         letter-spacing: 0.05em;
       }
       .mode-blurb {
-        margin: 0 0 1rem;
+        margin: 0 0 1.25rem;
+        text-align: center;
         font-size: 0.8rem;
         opacity: 0.6;
       }
@@ -931,7 +1123,14 @@ export class RebirthApp extends LitElement {
   private renderControls() {
     const { speed, muted } = this.settings;
     return html`<div class="controls">
-      <button class="primary" @click=${this.reborn} ?disabled=${!this.data}>Be reborn</button>
+      <button
+        class=${this.phase === "idle" && this.life ? "secondary" : "primary"}
+        @click=${this.reborn}
+        ?disabled=${!this.data}
+        title="Roll a new random life"
+      >
+        Be reborn
+      </button>
       <span class="many" title=${this.racing ? "Not in Impossible mode: every life there needs its own race." : "Roll several lives at once"}>
         <button class="secondary" @click=${this.rollMany} ?disabled=${!this.data || this.racing}>Roll ×${this.batchSize}</button>
         <select
@@ -970,6 +1169,41 @@ export class RebirthApp extends LitElement {
     </div>`;
   }
 
+  /** The small gold target beside the title (same drawing as the site icon). */
+  private renderSpawnMark() {
+    return html`<svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="22" fill="none" stroke="#fbbf24" stroke-width="3.5" opacity="0.35" />
+      <circle cx="32" cy="32" r="14" fill="none" stroke="#fbbf24" stroke-width="3.5" opacity="0.7" />
+      <circle cx="32" cy="32" r="6.5" fill="#fbbf24" />
+    </svg>`;
+  }
+
+  /** Rings rippling out from a spawn point, with three life cards fanned over it. */
+  private renderSpawn(cards: boolean) {
+    return html`<div class="spawn" aria-hidden="true">
+      <span class="ripple"></span><span class="ripple"></span><span class="ripple"></span>
+      ${cards
+        ? html`<div class="fan">
+            <div class="mini rare"></div>
+            <div class="mini epic"></div>
+            <div class="mini front"><span class="spawn-dot"></span></div>
+          </div>`
+        : html`<span class="spawn-dot"></span>`}
+    </div>`;
+  }
+
+  /** The start screen: a life is ready and waiting to be born. */
+  private renderHero(seed: string) {
+    return html`<div class="intro hero">
+      ${this.renderSpawn(true)}
+      <div class="hero-text">
+        <div class="kicker">${this.racing ? "Win the race to be born" : "Your next life is ready"}</div>
+        <button class="primary hero-go" @click=${this.watch}>▶ Be born</button>
+        <div class="muted hero-seed">Life <code>${seed}</code></div>
+      </div>
+    </div>`;
+  }
+
   private renderLost(o: RaceOutcome) {
     const { wins, attempts } = this.raceStats;
     return html`<div class="intro lost-screen">
@@ -994,8 +1228,11 @@ export class RebirthApp extends LitElement {
       <div class="dim"></div>
       <canvas class="particles"></canvas>
 
-      <h1>Spawn Point</h1>
-      <p class="sub">You are born again as a random person. Every roll uses real-world odds.</p>
+      <header class="masthead">
+        ${this.renderSpawnMark()}
+        <h1>Spawn Point</h1>
+      </header>
+      <p class="sub">Be born again as anyone on Earth. Every roll uses real-world odds.</p>
       ${this.error ? html`<p>Could not load the game data: ${this.error}</p>` : nothing}
       ${this.renderModes()}
       ${this.calculating && this.data
@@ -1011,13 +1248,10 @@ export class RebirthApp extends LitElement {
       ${this.batch ? this.renderBatch(this.batch) : nothing}
       <div class="stage ${phase}" ?hidden=${!!this.batch} @click=${this.onStageClick}>
         <div class="anim"></div>
-        ${phase === "loading" ? html`<div class="intro">Loading…</div>` : nothing}
-        ${phase === "idle" && life
-          ? html`<div class="intro">
-              <div class="muted">Life <code>${life.seed}</code> is ready</div>
-              <div><button class="primary" @click=${this.watch}>▶ Watch this life</button></div>
-            </div>`
+        ${phase === "loading"
+          ? html`<div class="intro hero">${this.renderSpawn(false)}<div class="kicker">Loading…</div></div>`
           : nothing}
+        ${phase === "idle" && life ? this.renderHero(life.seed) : nothing}
         ${phase === "lost" && life && this.lostRace ? this.renderLost(this.lostRace) : nothing}
       </div>
       <div class="skipbar" ?hidden=${!!this.batch}>
