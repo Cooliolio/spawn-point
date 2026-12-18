@@ -47,13 +47,17 @@ describe("the hand of cards", () => {
       const found = health.value as HealthConditionId[];
       const lines = health.details!;
       expect(lines).toHaveLength(data.health.conditions.length);
-      expect(lines.filter((l) => l.marked).map((l) => l.label)).toEqual(
-        data.health.conditions.filter((c) => found.includes(c.id)).map((c) => c.short),
-      );
-      for (const l of lines) expect(l.note).toMatch(/^(1 in [\d,]+|very rare here)$/);
+      data.health.conditions.forEach((c, j) => {
+        const has = found.includes(c.id);
+        expect(lines[j]).toMatchObject({ value: has ? "Yes" : "No", marked: has });
+      });
+      for (const l of lines) expect(l.note).toMatch(/^(1 in [\d,]+|almost never)$/);
       if (found.length) sawFound = true;
       const cv = life.results.find((r) => r.stageId === "colourVision")!;
-      expect(cv.details).toEqual([expect.objectContaining({ label: "Colour vision", marked: cv.value })]);
+      expect(cv.details).toEqual([
+        expect.objectContaining({ label: "Colour blindness", value: cv.value ? "Yes" : "No", marked: cv.value }),
+      ]);
+      expect(cv.details![0].note).toMatch(/^1 in \d+ (boys|girls|babies)$/);
     }
     expect(sawFound).toBe(true);
   });

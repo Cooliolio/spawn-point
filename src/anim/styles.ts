@@ -976,7 +976,20 @@ export const handStyles = css`
     font-size: 1.15rem;
   }
   .comp-rows li {
-    grid-template-columns: 5.6rem 1fr auto;
+    grid-template-columns: 6.2rem 1fr auto;
+  }
+  .comp-rows li.comp-head {
+    font-size: 0.56rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.5;
+    border-bottom-color: #ffffff26;
+  }
+  .comp-rows li.comp-head span:last-child {
+    text-align: right;
+  }
+  .comp-rows .p {
+    text-align: right;
   }
   .comp-rows li .v {
     font-weight: 500;

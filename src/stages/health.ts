@@ -8,6 +8,9 @@ export function oneIn(p: number): string {
   return `1 in ${Math.round(1 / p).toLocaleString("en")}`;
 }
 
+/** Shorter names where the card's first column is too narrow. */
+const CARD_LABEL: Partial<Record<HealthConditionId, string>> = { ntd: "Neural tube" };
+
 /** Where a condition's rate comes from, in words. */
 export function scopeText(c: HealthCondition, state: LifeState): { rate: number; scope: Scope; where: string } {
   const country = state.country;
@@ -50,13 +53,13 @@ export function createHealthStage(file: HealthFile) {
     return list;
   };
 
-  // Every condition checked, found or not, with its rate where this baby was born.
+  // Every condition checked, found or not, with how common it is where this baby was born.
   const details = (value: HealthConditionId[], state: LifeState): CardLine[] =>
     conditions.map((c) => {
       const found = value.includes(c.id);
       const rate = scopeText(c, state).rate;
       // A few places record no cases at all (e.g. sickle cell in parts of Europe).
-      return { label: c.short, value: found ? "Found" : "Not found", note: rate > 0 ? oneIn(rate) : "very rare here", marked: found };
+      return { label: CARD_LABEL[c.id] ?? c.short, value: found ? "Yes" : "No", note: rate > 0 ? oneIn(rate) : "almost never", marked: found };
     });
 
   return defineStage<HealthConditionId[]>({
@@ -112,14 +115,8 @@ export function createColourVisionStage(file: HealthFile) {
     describe: ({ value }, state) => {
       const share = state.sex === "female" ? cv.female : state.sex === "male" ? cv.male : (cv.male + cv.female) / 2;
       const who = state.sex === "female" ? "girls" : state.sex === "male" ? "boys" : "babies";
-      const details: CardLine[] = [
-        {
-          label: "Colour vision",
-          value: value ? "Deficiency" : "Typical",
-          note: `${(share * 100).toFixed(share < 0.01 ? 2 : 1)}% of ${who}`,
-          marked: value,
-        },
-      ];
+      // Named after the condition, like the other health lines: "Colour blindness · No · 1 in 156 girls".
+      const details: CardLine[] = [{ label: "Colour blindness", value: value ? "Yes" : "No", note: `${oneIn(share)} ${who}`, marked: value }];
       return value
         ? {
             details,

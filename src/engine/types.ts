@@ -50,7 +50,7 @@ export interface Outcome<T> {
 export interface CardLine {
   label: string;
   value: string;
-  /** Small text on the right, e.g. a rate: "1 in 106". */
+  /** Small text on the right, e.g. how common it is: "1 in 106". */
   note?: string;
   /** Highlight the line (e.g. a condition that was found). */
   marked?: boolean;

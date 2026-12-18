@@ -21,6 +21,8 @@ export interface CompanionSpec {
   art(): SVGSVGElement;
   /** Small print in the footer. */
   footer: string;
+  /** A header row naming the three columns, so the numbers on the right are clear. */
+  columns?: [string, string, string];
 }
 
 /** A calm pulse line over faint rings. No red, nothing alarming. */
@@ -49,6 +51,7 @@ const HEALTH: CompanionSpec = {
     life.state.country ? `At birth · rates for ${life.state.country.name} where known` : "At birth · worldwide rates",
   art: healthArt,
   footer: "Health is never part of the rarity score",
+  columns: ["Checked at birth", "You", "How common here"],
 };
 
 export const COMPANIONS: CompanionSpec[] = [HEALTH];
@@ -83,10 +86,14 @@ export function buildCompanionCard(spec: CompanionSpec, results: StageOutcome[],
     h("div", "card-name", spec.title(results, life)),
     h("div", "card-sub", spec.sub(results, life)),
   );
+  const head = spec.columns
+    ? [h("li", "comp-head", undefined, ...spec.columns.map((c) => h("span", "", c)))]
+    : [];
   const rows = h(
     "ul",
     "card-rows comp-rows",
     undefined,
+    ...head,
     ...lines(results).map((l) => {
       const li = h("li", l.marked ? "marked" : "", undefined, h("span", "k", l.label), h("span", "v", l.value), h("span", "p", l.note ?? ""));
       li.title = `${l.label}: ${l.value}${l.note ? ` (${l.note})` : ""}`;
