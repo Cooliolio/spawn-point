@@ -21,6 +21,37 @@ export const TIER_HINT: Record<Tier, RarityHint> = {
   legendary: "legendary",
 };
 
+/** Rarity symbol in the card's header, like a trading card's set mark. */
+export const TIER_SYMBOL: Record<Tier, string> = {
+  common: "●",
+  uncommon: "◆",
+  rare: "★",
+  epic: "★★",
+  legendary: "★★★",
+};
+
+/** A corner flourish (drawn for the top-left corner; CSS mirrors it for the others). */
+function flourish(): SVGSVGElement {
+  const root = svg("svg", { viewBox: "0 0 28 28", class: "flourish" });
+  root.append(
+    svg("path", { d: "M3 25 V12 C3 7 7 3 12 3 H25" }),
+    svg("path", { d: "M8 25 C8 15 15 8 25 8", class: "thin" }),
+    svg("path", { d: "M3 17 C6 17 8 15 8 12 C8 9 10 8 12 8", class: "thin" }),
+    svg("circle", { cx: 8.5, cy: 8.5, r: 1.8 }),
+  );
+  return root;
+}
+
+/** The frame overlay: an inner gilt line and four corner ornaments (shown by tier in CSS). */
+export function cardFrame(): HTMLElement {
+  return h(
+    "div",
+    "card-frame",
+    undefined,
+    ...["tl", "tr", "bl", "br"].map((c) => h("span", `corner ${c}`, undefined, flourish())),
+  );
+}
+
 export function lifeSummary(life: Life): string {
   const s = life.state;
   const noun = s.sex === "male" ? "boy" : s.sex === "female" ? "girl" : "baby";
@@ -134,7 +165,13 @@ export function buildLifeCard(life: Life, tier: Tier | null, opts: CardOptions =
   const score = rarityScore(life.log10Odds);
   const country = life.state.country;
 
-  const header = h("div", "card-header", undefined, h("span", "card-tier", t), h("span", "card-no", `No. ${opts.cardNo ?? life.seed}`));
+  const header = h(
+    "div",
+    "card-header",
+    undefined,
+    h("span", "card-tier", undefined, h("span", "card-sym", TIER_SYMBOL[t]), document.createTextNode(t)),
+    h("span", "card-no", `No. ${opts.cardNo ?? life.seed}`),
+  );
   const art = h("div", "card-art-wrap", undefined, cardArt(life, `art-${life.seed}`));
   if (country) art.append(h("span", "card-flag", flagEmoji(country.iso2)));
   if (life.state.twin) art.append(h("span", "card-x2", "×2"));
@@ -190,6 +227,8 @@ export function buildLifeCard(life: Life, tier: Tier | null, opts: CardOptions =
     title,
     rows,
     footer,
+    h("div", "grain"),
+    cardFrame(),
     h("div", "foil"),
     h("div", "sparkle"),
     h("div", "glare"),
@@ -199,6 +238,7 @@ export function buildLifeCard(life: Life, tier: Tier | null, opts: CardOptions =
     "card-face card-back",
     undefined,
     h("div", "back-rings"),
+    h("div", "grain"),
     h("div", "back-logo", undefined, h("div", "back-title", "SPAWN POINT"), h("div", "back-sub", "a new life")),
   );
   const inner = h("div", "card-inner", undefined, front, back);

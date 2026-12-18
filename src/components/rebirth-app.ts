@@ -5,7 +5,7 @@ import type { AnimContext, Animator, StageAnimation } from "../anim/context.ts";
 import { Fx } from "../anim/fx.ts";
 import { companionsFor } from "../anim/companions.ts";
 import { animateLifeCard, buildLifeCard, lifeSummary } from "../anim/lifecard.ts";
-import { animStyles, cardStyles, handStyles } from "../anim/styles.ts";
+import { animStyles, cardStyles, frameStyles, handStyles } from "../anim/styles.ts";
 import { RESULT_TEXT, type RaceResult } from "../game/race.ts";
 import { RaceGame, type RaceOutcome } from "../game/raceview.ts";
 import { loadRaceStats, recordRace, type RaceStats } from "../game/stats.ts";
@@ -609,6 +609,7 @@ export class RebirthApp extends LitElement {
     animStyles,
     cardStyles,
     handStyles,
+    frameStyles,
     raceStyles,
     css`
       [hidden] {

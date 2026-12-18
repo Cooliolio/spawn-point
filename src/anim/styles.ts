@@ -950,9 +950,6 @@ export const handStyles = css`
   .card-companion .card-glow {
     display: none;
   }
-  .card-companion .card-front {
-    background: linear-gradient(#171b21, #12151a);
-  }
   .card-companion .card-art-wrap {
     background: radial-gradient(circle at 50% 50%, #22303a, #10141a);
   }
@@ -1006,5 +1003,188 @@ export const handStyles = css`
   .comp-footer {
     justify-content: center;
     text-align: center;
+  }
+`;
+
+/**
+ * Card frames and physical feel. Each tier gets a richer frame: common plain,
+ * rare a silver-blue bevel, epic purple with corner gems, legendary gold with
+ * corner flourishes. Every card has a visible edge that shifts as it tilts,
+ * a faint paper grain and embossed type.
+ */
+export const frameStyles = css`
+  .life-card {
+    --face: linear-gradient(#15171c, #15171c);
+    --metal: linear-gradient(var(--tier), var(--tier));
+    --frame-w: 3px;
+  }
+  .life-card.tier-uncommon {
+    --metal: linear-gradient(135deg, #bbf7d0, #22c55e 35%, #14532d 60%, #4ade80);
+  }
+  .life-card.tier-rare {
+    --frame-w: 4px;
+    --metal: linear-gradient(135deg, #e0f2fe 0%, #60a5fa 20%, #1e3a8a 45%, #93c5fd 62%, #2563eb 82%, #dbeafe 100%);
+  }
+  .life-card.tier-epic {
+    --frame-w: 5px;
+    --metal: linear-gradient(135deg, #f5d0fe 0%, #c084fc 18%, #4c1d95 45%, #e9d5ff 60%, #7e22ce 82%, #f5d0fe 100%);
+  }
+  .life-card.tier-legendary {
+    --frame-w: 6px;
+    --metal: linear-gradient(135deg, #fffbeb 0%, #fbbf24 16%, #78350f 40%, #fde68a 55%, #b45309 76%, #fef3c7 100%);
+  }
+  .life-card.card-companion {
+    --face: linear-gradient(#171b21, #12151a);
+    --metal: linear-gradient(135deg, #c9dae2, #5f7a88 50%, #c9dae2);
+  }
+
+  /* The border is a gradient behind the face, so it can look like metal. */
+  .life-card .card-front {
+    border: var(--frame-w) solid transparent;
+    background:
+      var(--face) padding-box,
+      var(--metal) border-box;
+    /* The card's edge: a few px of thickness on the side turned away, following the tilt. */
+    --ex: calc((var(--mx, 50) - 50) * -0.035px);
+    --ey: calc((var(--my, 50) - 50) * -0.035px + 1px);
+    --edge: color-mix(in srgb, var(--tier) 45%, #16181d);
+    box-shadow:
+      var(--ex) var(--ey) 0 0 var(--edge),
+      calc(var(--ex) * 2) calc(var(--ey) * 2) 0 0 color-mix(in srgb, var(--edge) 75%, #000),
+      calc(var(--ex) * 3) calc(var(--ey) * 3) 0 0 color-mix(in srgb, var(--edge) 55%, #000),
+      0 14px 30px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Metallic header strips for rare and up; legendary gets a dark gilded plate. */
+  .life-card.tier-rare .card-header {
+    background: linear-gradient(90deg, #1d4ed8, #60a5fa 35%, #bfdbfe 50%, #60a5fa 65%, #1d4ed8);
+  }
+  .life-card.tier-epic .card-header {
+    background: linear-gradient(90deg, #6b21a8, #c084fc 35%, #f3e8ff 50%, #c084fc 65%, #6b21a8);
+  }
+  .life-card.tier-legendary .card-header {
+    background: linear-gradient(#3b2506, #1c1206);
+    color: #fbbf24;
+    border-bottom: 1px solid #fbbf2499;
+    padding-left: 1.6rem;
+    padding-right: 1.6rem;
+  }
+  .card-sym {
+    margin-right: 0.4em;
+    letter-spacing: 0.05em;
+  }
+  .card-header {
+    text-shadow: 0 1px 0 #ffffff40;
+  }
+  .life-card.tier-legendary .card-header {
+    text-shadow: 0 1px 0 #000c;
+  }
+
+  /* Title plate with embossed type. */
+  .life-card .card-title {
+    margin: 0.5rem 0.6rem 0;
+    padding: 0.3rem 0.6rem 0.35rem;
+    border-radius: 7px;
+    background: linear-gradient(#ffffff0b, #00000030);
+    border: 1px solid color-mix(in srgb, var(--tier) 35%, #ffffff12);
+    box-shadow: inset 0 1px 0 #ffffff14;
+  }
+  .life-card.tier-legendary .card-title {
+    background: linear-gradient(#3b2506, #1f1405);
+    border-color: #fbbf2499;
+  }
+  .life-card.tier-legendary .card-name {
+    color: #fde68a;
+  }
+  .card-name {
+    text-shadow: 0 1px 0 #000a, 0 -1px 0 #ffffff1f;
+  }
+  .card-score span {
+    text-shadow: 0 1px 0 #000c, 0 -1px 0 #ffffff26;
+  }
+
+  /* Inner gilt line and corner ornaments. */
+  .card-frame {
+    position: absolute;
+    inset: 3px;
+    border-radius: 11px;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .life-card.tier-rare .card-frame,
+  .life-card.tier-epic .card-frame {
+    border: 1px solid color-mix(in srgb, var(--tier) 40%, transparent);
+  }
+  .life-card.tier-legendary .card-frame {
+    border: 1px solid #fde68a66;
+    box-shadow: inset 0 0 0 2px transparent, inset 0 0 0 3px #fbbf2438;
+  }
+  .corner {
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    display: none;
+  }
+  .corner.tl { top: -1px; left: -1px; }
+  .corner.tr { top: -1px; right: -1px; transform: scaleX(-1); }
+  .corner.bl { bottom: -1px; left: -1px; transform: scaleY(-1); }
+  .corner.br { bottom: -1px; right: -1px; transform: scale(-1, -1); }
+  .flourish {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: #fbbf24;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 2px #000a);
+  }
+  .flourish .thin {
+    stroke-width: 1;
+    opacity: 0.8;
+  }
+  .flourish circle {
+    fill: #fde68a;
+    stroke: none;
+  }
+  .life-card.tier-legendary .corner {
+    display: block;
+  }
+  /* Epic: a small gem in each corner instead of a flourish. */
+  .life-card.tier-epic .corner {
+    display: block;
+    width: 14px;
+    height: 14px;
+  }
+  .life-card.tier-epic .corner.tl,
+  .life-card.tier-epic .corner.tr { top: 2px; }
+  .life-card.tier-epic .corner.bl,
+  .life-card.tier-epic .corner.br { bottom: 2px; }
+  .life-card.tier-epic .corner.tl,
+  .life-card.tier-epic .corner.bl { left: 2px; }
+  .life-card.tier-epic .corner.tr,
+  .life-card.tier-epic .corner.br { right: 2px; }
+  .life-card.tier-epic .corner svg {
+    display: none;
+  }
+  .life-card.tier-epic .corner::before {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    transform: rotate(45deg);
+    background: radial-gradient(circle at 35% 30%, #fff 0 8%, #e9d5ff 22%, #a855f7 55%, #581c87);
+    box-shadow: 0 0 6px #c084fc, 0 0 0 1px #f5d0fe;
+  }
+
+  /* Paper grain, faint enough to feel rather than see. */
+  .grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 140px 140px;
+    opacity: 0.09;
+    mix-blend-mode: overlay;
   }
 `;

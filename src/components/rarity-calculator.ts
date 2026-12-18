@@ -1,7 +1,7 @@
 import { css, html, LitElement, nothing, type PropertyValues } from "lit";
 
 import { attachTilt, buildLifeCard } from "../anim/lifecard.ts";
-import { cardStyles } from "../anim/styles.ts";
+import { cardStyles, frameStyles } from "../anim/styles.ts";
 import { worldBirths, yearSlot } from "../data/history.ts";
 import { fetchFromPublic, loadHistory } from "../data/load.ts";
 import type { Country, GameData, HistoryFile, Variation, WealthClassId } from "../data/types.ts";
@@ -543,6 +543,7 @@ export class RarityCalculator extends LitElement {
 
   static styles = [
     cardStyles,
+    frameStyles,
     css`
       :host {
         display: block;

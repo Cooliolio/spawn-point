@@ -1,7 +1,7 @@
 import type { Life, StageOutcome } from "../engine/pipeline.ts";
 import type { CardLine } from "../engine/types.ts";
 import { h, svg } from "./dom.ts";
-import type { LifeCard } from "./lifecard.ts";
+import { cardFrame, type LifeCard } from "./lifecard.ts";
 
 /**
  * Companion cards sit beside the life card in the hand. Each one collects the
@@ -101,7 +101,7 @@ export function buildCompanionCard(spec: CompanionSpec, results: StageOutcome[],
     }),
   );
   const footer = h("div", "card-footer comp-footer", undefined, h("div", "card-label", spec.footer));
-  const front = h("div", "card-face card-front", undefined, header, art, title, rows, footer, h("div", "glare"));
+  const front = h("div", "card-face card-front", undefined, header, art, title, rows, footer, h("div", "grain"), cardFrame(), h("div", "glare"));
   const inner = h("div", "card-inner", undefined, front);
   const glow = h("div", "card-glow");
   const tilt = h("div", "card-tilt", undefined, glow, inner);
