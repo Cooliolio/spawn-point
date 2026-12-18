@@ -9,12 +9,21 @@ import { animStyles, cardStyles, frameFitStyles, frameStyles, handStyles } from 
 import { RESULT_TEXT, type RaceResult } from "../game/race.ts";
 import { RaceGame, type RaceOutcome } from "../game/raceview.ts";
 import { loadRaceStats, recordRace, type RaceStats } from "../game/stats.ts";
+import { bestFor, loadBests, recordBest, type Best, type BestByMode } from "../game/best.ts";
 import { raceStyles } from "../game/styles.ts";
 import { Sfx } from "../audio/sfx.ts";
 import { fetchFromPublic, loadGameData, loadTiers } from "../data/load.ts";
 import type { GameData, Source } from "../data/types.ts";
 import { runLife, type Life } from "../engine/pipeline.ts";
-import { formatChance, formatOneIn, formatScore, rarestPossible, type RarestLife } from "../engine/rarity.ts";
+import {
+  describeRarest,
+  formatChance,
+  formatOneIn,
+  formatScore,
+  rarestPossible,
+  type RarestLife,
+  type RarestStep,
+} from "../engine/rarity.ts";
 import { randomSeed, URL_SEED_PATTERN } from "../engine/rng.ts";
 import { tierFor, type Tier, type TiersFile } from "../engine/tiers.ts";
 import type { Stage } from "../engine/types.ts";
@@ -62,6 +71,8 @@ export class RebirthApp extends LitElement {
     lostRace: { state: true },
     mode: { state: true },
     hold: { state: true },
+    bests: { state: true },
+    newBest: { state: true },
   };
 
   mode: ModeConfig = playableMode(null);
@@ -84,6 +95,10 @@ export class RebirthApp extends LitElement {
   /** Feedback after Copy link / Share. */
   shareStatus: string | null = null;
   raceStats: RaceStats = loadRaceStats();
+  /** Personal best per mode (watched lives only). */
+  bests: BestByMode = loadBests();
+  /** The life just finished beat the old best. */
+  newBest = false;
   /** The race that was just lost (phase "lost"). */
   lostRace: RaceOutcome | null = null;
   /** A won race for the current life: its card gets the Impossible mark. */
@@ -96,6 +111,7 @@ export class RebirthApp extends LitElement {
   private stages: Stage[] = [];
   private animators: Record<string, Animator> = {};
   private rarest: RarestLife | null = null;
+  private rarestSteps: RarestStep[] = [];
   private tiers: TiersFile | null = null;
 
   private sfx = new Sfx();
@@ -201,6 +217,20 @@ export class RebirthApp extends LitElement {
     this.mode = mode;
     this.stages = stagesForMode(mode, this.allStages);
     this.rarest = rarestPossible(this.stages);
+    this.rarestSteps = describeRarest(this.stages, this.rarest);
+  }
+
+  /** Your best in this mode and game version, or null. */
+  private get best(): Best | null {
+    return this.data ? bestFor(this.bests, this.mode.id, gameVersion(this.data)) : null;
+  }
+
+  /** Saves a life watched to the end as the new best, if it beats the old one. */
+  private recordFinished(life: Life) {
+    if (!this.data || this.mode.input !== "roll") return;
+    const next = recordBest(this.bests, this.mode.id, gameVersion(this.data), life);
+    this.newBest = next !== this.bests;
+    this.bests = next;
   }
 
   /** The "How rare am I?" calculator: the player picks answers instead of rolling. */
@@ -415,6 +445,7 @@ export class RebirthApp extends LitElement {
     if (this.instant) this.finish(card);
     else await this.run(card);
     if (gen !== this.gen) return;
+    this.recordFinished(life);
     this.phase = "done";
   }
 
@@ -952,6 +983,81 @@ export class RebirthApp extends LitElement {
         font-size: 0.8rem;
         opacity: 0.55;
       }
+      /* Rarest possible target under the start button. */
+      .target {
+        position: relative;
+        width: min(100%, 26rem);
+        margin: 1.1rem auto 0;
+        display: grid;
+        gap: 0.4rem;
+        font-size: 0.85rem;
+        text-align: left;
+      }
+      .target-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .target-row strong {
+        color: #fbbf24;
+        font-variant-numeric: tabular-nums;
+      }
+      .target-bar {
+        height: 6px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+      }
+      .target-bar span {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #f59e0b, #fde68a);
+        box-shadow: 0 0 10px rgba(251, 191, 36, 0.6);
+      }
+      .target-note {
+        font-size: 0.78rem;
+      }
+      .target-note a {
+        color: #fbbf24;
+      }
+      .target details {
+        display: inline;
+      }
+      .target summary {
+        display: inline;
+        cursor: pointer;
+        text-decoration: underline dotted;
+      }
+      .target ol {
+        margin: 0.5rem 0 0;
+        padding: 0.6rem 0.8rem;
+        list-style: none;
+        display: grid;
+        gap: 0.25rem;
+        border-radius: 8px;
+        background: rgba(0, 0, 0, 0.35);
+        color: #e5e7eb;
+      }
+      .target li {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .target li span:last-child {
+        color: #9ca3af;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+      .new-best {
+        margin-left: 0.5rem;
+        padding: 0.1rem 0.55rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #0b0c10;
+        background: linear-gradient(90deg, #f59e0b, #fde68a);
+      }
       @media (prefers-reduced-motion: reduce) {
         h1,
         .ripple,
@@ -1314,6 +1420,38 @@ export class RebirthApp extends LitElement {
         <button class="primary hero-go" @click=${this.watch}>▶ Be born</button>
         <div class="muted hero-seed">Life <code>${seed}</code></div>
       </div>
+      ${this.renderTarget()}
+    </div>`;
+  }
+
+  /** The rarest possible life as a target, with your best so far. */
+  private renderTarget() {
+    const rarest = this.rarest;
+    if (!rarest) return nothing;
+    const best = this.best;
+    const max = -rarest.log10Odds;
+    const pct = best ? Math.min(100, Math.max(2, (-best.log10Odds / max) * 100)) : 0;
+    return html`<div class="target">
+      <div class="target-row">
+        <span>Your best <strong>${best ? formatScore(best.log10Odds) : "–"}</strong></span>
+        <span>Rarest possible <strong>${formatScore(rarest.log10Odds)}</strong></span>
+      </div>
+      <div class="target-bar" role="img" aria-label=${best
+        ? `Your best is ${formatScore(best.log10Odds)} of a possible ${formatScore(rarest.log10Odds)}`
+        : `No best yet. Rarest possible is ${formatScore(rarest.log10Odds)}`}>
+        <span style="width: ${pct}%"></span>
+      </div>
+      <div class="target-note muted">
+        ${best
+          ? html`<a href=${hashFor(best.seed, this.mode.id)}>Replay your best</a> · `
+          : html`Watch a life to the end to set your best · `}
+        <details>
+          <summary>The rarest life: ${formatOneIn(rarest.log10Odds)}</summary>
+          <ol>
+            ${this.rarestSteps.map((s) => html`<li><span>${s.label}</span><span>${formatChance(s.probability)}</span></li>`)}
+          </ol>
+        </details>
+      </div>
     </div>`;
   }
 
@@ -1432,6 +1570,7 @@ export class RebirthApp extends LitElement {
         ? html`<p class="total">
             ${tier ? html`<span class="tier ${tier}">${tier}</span>` : nothing}
             ${formatOneIn(life.log10Odds)} · Rarity ${formatScore(life.log10Odds)}
+            ${this.newBest ? html`<span class="new-best">New personal best</span>` : nothing}
           </p>`
         : nothing}
 

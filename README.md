@@ -37,6 +37,8 @@ Impossible mode (toggle at the top, saved): steer with the mouse or ↑/↓ (W/S
 
 ## Rolling many at once
 
+The start screen shows a target: your best score against the rarest possible score for the mode, with a bar between them and a list of the rarest life's rolls (`describeRarest` in `rarity.ts`). Only lives watched to the end set a best, so Roll ×10 does not. Bests are kept per mode in localStorage (`src/game/best.ts`) and reset when the game version changes, because new stages or data change every score. A finished life that beats your best gets a "New personal best" tag.
+
 "Roll ×10" (10, 25 or 50) rolls that many lives instantly and shows them as a grid of cards, rarest first, with a count per tier. A "+health" badge marks a life whose hand has a health card. Click a card to watch that life. It is off in Impossible mode, where every life needs its own race.
 
 ## Modes
