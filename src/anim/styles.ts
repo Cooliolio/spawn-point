@@ -866,3 +866,132 @@ export const cardStyles = css`
     .glare { transition: none; }
   }
 `;
+
+/** The hand: the life card in front, companion cards fanned behind it. */
+export const handStyles = css`
+  .hand {
+    width: min(300px, 100%);
+    margin: 1.75rem auto;
+  }
+  /* Leave room for the cards peeking out at the sides on narrow screens. */
+  .hand.has-more {
+    width: min(300px, 70%);
+  }
+  .hand-cards {
+    position: relative;
+    aspect-ratio: 300 / 470;
+  }
+  .hand .life-card,
+  .anim > .hand .life-card {
+    width: 100%;
+    margin: 0;
+  }
+  .hand-slot {
+    position: absolute;
+    inset: 0;
+    transition:
+      transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.15),
+      filter 0.3s;
+  }
+  .hand-slot[data-pos="0"] { z-index: 3; }
+  .hand-slot[data-pos="1"] {
+    z-index: 2;
+    transform: translateX(36%) rotate(7deg) scale(0.86);
+  }
+  .hand-slot[data-pos="2"] {
+    z-index: 1;
+    transform: translateX(-36%) rotate(-7deg) scale(0.86);
+  }
+  .hand-slot[data-pos="3"] {
+    z-index: 0;
+    transform: translateX(54%) rotate(13deg) scale(0.78);
+  }
+  .hand-slot:not([data-pos="0"]) {
+    cursor: pointer;
+    filter: brightness(0.6) saturate(0.8);
+  }
+  .hand-slot:not([data-pos="0"]):hover {
+    filter: brightness(0.8);
+  }
+  .hand-slot:not([data-pos="0"]) .card-tilt {
+    pointer-events: none;
+  }
+  .hand-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0.4rem;
+    margin-top: 1rem;
+  }
+  .hand-tab {
+    font: inherit;
+    font-size: 0.8rem;
+    padding: 0.25rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid #ffffff33;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+  .hand-tab[aria-pressed="true"] {
+    background: #e5e7eb;
+    border-color: #e5e7eb;
+    color: #0b0c10;
+    font-weight: 600;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hand-slot { transition: none; }
+  }
+
+  /* Companion cards: calm, never tier colours, foil or glow. */
+  .card-companion {
+    --tier: #94b4c4;
+    --tier-soft: transparent;
+  }
+  .card-companion .card-glow {
+    display: none;
+  }
+  .card-companion .card-front {
+    background: linear-gradient(#171b21, #12151a);
+  }
+  .card-companion .card-art-wrap {
+    background: radial-gradient(circle at 50% 50%, #22303a, #10141a);
+  }
+  .comp-rings circle {
+    fill: none;
+    stroke: #94b4c4;
+    stroke-opacity: 0.12;
+  }
+  .comp-pulse {
+    fill: none;
+    stroke: #94b4c4;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.85;
+  }
+  .comp-dot {
+    fill: #cfe1ea;
+  }
+  .card-companion .card-name {
+    font-size: 1.15rem;
+  }
+  .comp-rows li {
+    grid-template-columns: 5.6rem 1fr auto;
+  }
+  .comp-rows li .v {
+    font-weight: 500;
+    opacity: 0.6;
+  }
+  .comp-rows li.marked .v {
+    font-weight: 700;
+    opacity: 1;
+    color: #e5eef3;
+  }
+  .comp-rows li.marked .k {
+    opacity: 0.85;
+  }
+  .comp-footer {
+    justify-content: center;
+    text-align: center;
+  }
+`;

@@ -22,6 +22,7 @@ npm run dev    # plain text UI; the life is in the URL: /#seed=k3j9x2
 - `src/stages/wealth.ts` + `src/anim/wealth.ts`: wealth class, the last roll. Your household's place in your country's income (or consumption) distribution, shown as a global class: Extreme poverty (< $3.00/day, the World Bank's international poverty line), Low income ($3.00–$8.30, its upper-middle-income line), Middle ($8.30–$28, its prosperity standard), Upper-middle ($28–$54), Global top 10% ($54–$162) and Global top 1% (≥ $162). Dollars are per person per day in 2021 PPP, for 2024. The top lines are the world's 90th and 99th percentiles, computed in `npm run data` from the World Bank Poverty and Inequality Platform (PIP). The ladder shows the country's distribution with the world's share for comparison. Poverty results are revealed quietly, without confetti.
 - `src/game/`: Impossible mode, where you play the sperm race yourself. `race.ts` holds the rules (course built from `${seed}:race`, physics, acid, mucus walls, white blood cells, the fork, the leader) and draws nothing; `raceview.ts` draws it on a canvas and reads input; `bot.ts` is an autopilot that tests use to prove every course can be won. Lose and the life is never born: try the same life again or be reborn. A win puts an "Impossible" stamp and your time on the card. The race never touches the game RNG, so the life is the same either way.
 - `src/anim/lifecard.ts`: the life card. It flies in face-down, flips and counts up the score. Border and glow follow the tier; epic gets a sheen, legendary a holographic foil. The card tilts towards the pointer, or with the phone on mobile (iOS asks for permission on the first tap). The art is the country's outline from the world map. "Copy link" shares `#seed=…`, which replays the whole life.
+- `src/anim/companions.ts`: companion cards, dealt beside the life card as a hand (`buildHand` in `lifecard.ts`). Each companion collects a few stages' results (`stageIds`) so the life card keeps its room; their lines come from each result's `details`. Companion cards are never scored and get no tier colours, foil, glow or sound. Today there is one, Health (Normal mode); body, circumstances or family cards join by adding a spec to `COMPANIONS`. Click a card at the side, or the tabs under the hand, to bring it to the front.
 - `src/audio/sfx.ts`: generated Web Audio sound effects. `src/settings.ts`: speed and mute, saved in localStorage.
 - `src/components/rebirth-app.ts`: the app shell that plays the stages in order.
 
@@ -36,7 +37,7 @@ Impossible mode (toggle at the top, saved): steer with the mouse or ↑/↓ (W/S
 
 ## Rolling many at once
 
-"Roll ×10" (10, 25 or 50) rolls that many lives instantly and shows them as a grid of cards, rarest first, with a count per tier. Click a card to watch that life. It is off in Impossible mode, where every life needs its own race.
+"Roll ×10" (10, 25 or 50) rolls that many lives instantly and shows them as a grid of cards, rarest first, with a count per tier. A "+health" badge marks a life whose hand has a health card. Click a card to watch that life. It is off in Impossible mode, where every life needs its own race.
 
 ## Modes
 
@@ -44,7 +45,7 @@ Impossible mode (toggle at the top, saved): steer with the mouse or ↑/↓ (W/S
 
 ### Normal mode: conditions at birth
 
-Normal is Arcade plus two `health` stages, rolled after wealth: conditions present at birth (`src/stages/health.ts`) and colour vision. They are shown calmly (no sound, particles, banners or rarity colours), never scored, and left off the life card unless the player turns on "Show health on card".
+Normal is Arcade plus two `health` stages, rolled after wealth: conditions present at birth (`src/stages/health.ts`) and colour vision. They are shown calmly (no sound, particles, banners or rarity colours), never scored, and kept off the life card: they get their own Health card in the hand, listing every condition checked (found or not) with its local rate. "Hide health card" leaves it out.
 
 Each condition is rolled independently at its rate for the country, so the stage's outcomes are every combination. Rates come from `health.json` (`scripts/health-data.ts`), resolved per country as country → region → world by `getStat()` (`src/data/stat.ts`); the info text says which level was used.
 

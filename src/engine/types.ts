@@ -46,8 +46,20 @@ export interface Outcome<T> {
   probability: number;
 }
 
+/** One line on a companion card (health, and later body or circumstances). */
+export interface CardLine {
+  label: string;
+  value: string;
+  /** Small text on the right, e.g. a rate: "1 in 106". */
+  note?: string;
+  /** Highlight the line (e.g. a condition that was found). */
+  marked?: boolean;
+}
+
 export interface StageResult<T = unknown> extends Outcome<T> {
   label: string;
+  /** Lines for a companion card, when the result belongs on one. */
+  details?: CardLine[];
   /** Shorter form for the life card, when the label is too long. */
   short?: string;
   /** Only neutral results count toward the rarity score and leaderboards. */

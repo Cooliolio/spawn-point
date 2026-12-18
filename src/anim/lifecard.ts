@@ -7,6 +7,7 @@ import type { Tier } from "../engine/tiers.ts";
 import type { Birthday, RarityHint } from "../engine/types.ts";
 import { formatBirthday } from "../stages/birthday.ts";
 import { WEALTH_PHRASE } from "../stages/wealth.ts";
+import { buildCompanionCard, COMPANION_STAGES, companionsFor } from "./companions.ts";
 import { side, type AnimContext, type StageAnimation } from "./context.ts";
 import { flagEmoji, h, svg } from "./dom.ts";
 import { buildUp, HINT_COLORS, revealFx } from "./drama.ts";
@@ -124,8 +125,8 @@ export interface CardOptions {
   cardNo?: string;
   /** A small line under the rows, e.g. "2 not included" (calculator). */
   note?: string;
-  /** Show health results (never scored). Off by default: the player chooses. */
-  showHealth?: boolean;
+  /** Deal the health card beside the life card (the player can turn it off). */
+  healthCard?: boolean;
 }
 
 export function buildLifeCard(life: Life, tier: Tier | null, opts: CardOptions = {}): LifeCard {
@@ -157,12 +158,12 @@ export function buildLifeCard(life: Life, tier: Tier | null, opts: CardOptions =
     "ul",
     "card-rows",
     undefined,
-    ...life.results.filter((r) => r.kind === "neutral" || opts.showHealth).map((r) => {
+    // Health and other companion-card results live on their own cards.
+    ...life.results.filter((r) => r.kind === "neutral" && !COMPANION_STAGES.has(r.stageId)).map((r) => {
       const [k, v0] = cardRow(r);
       const raced = r.stageId === "sperm" && opts.racedTime != null;
       const v = raced ? `Swam it · ${opts.racedTime!.toFixed(1)} s` : v0;
-      // Health rows never get rarity colours.
-      const hint = raced ? "legendary" : r.stageId === "sperm" || r.kind !== "neutral" ? "common" : (r.rarityHint ?? "common");
+      const hint = raced ? "legendary" : r.stageId === "sperm" ? "common" : (r.rarityHint ?? "common");
       const li = h("li", `hint-${hint}`, undefined, h("span", "k", k), h("span", "v", v), h("span", "p", formatChance(r.probability)));
       li.title = `${k}: ${v}`;
       return li;
@@ -205,6 +206,64 @@ export function buildLifeCard(life: Life, tier: Tier | null, opts: CardOptions =
   const tilt = h("div", "card-tilt", undefined, glow, inner);
   const el = h("div", `life-card tier-${t}`, undefined, tilt);
   return { el, tilt, inner, front, scoreEl, glow };
+}
+
+export interface Hand {
+  el: HTMLElement;
+  /** The companion cards' outer elements, for dealing them in. */
+  extras: HTMLElement[];
+  tabs: HTMLElement | null;
+}
+
+/**
+ * The life card with its companion cards (health, …) fanned behind it. Click a
+ * card at the side, or a tab under the hand, to bring it to the front.
+ * A life with no companion cards is a hand of one, laid out like a lone card.
+ */
+export function buildHand(main: LifeCard, extras: { name: string; card: LifeCard }[], reduced: boolean): Hand {
+  const cards = [{ name: "Life", card: main }, ...extras];
+  const slots = cards.map(({ card }) => h("div", "hand-slot", undefined, card.el));
+  const deck = h("div", "hand-cards", undefined, ...slots);
+  const el = h("div", extras.length ? "hand has-more" : "hand", undefined, deck);
+
+  let tabs: HTMLElement | null = null;
+  const tabButtons: HTMLButtonElement[] = [];
+  const select = (front: number) => {
+    // The front card, then the others alternating right and left.
+    const order = [front, ...cards.map((_, i) => i).filter((i) => i !== front)];
+    order.forEach((i, pos) => {
+      slots[i].dataset.pos = String(pos);
+      slots[i].setAttribute("aria-hidden", String(pos !== 0));
+    });
+    tabButtons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === front)));
+  };
+  slots.forEach((slot, i) =>
+    slot.addEventListener("click", (e) => {
+      if (slot.dataset.pos === "0") return;
+      e.stopPropagation();
+      select(i);
+    }),
+  );
+
+  if (extras.length) {
+    tabs = h("div", "hand-tabs", undefined);
+    tabs.setAttribute("role", "group");
+    tabs.setAttribute("aria-label", "Cards in this hand");
+    cards.forEach(({ name }, i) => {
+      const b = h("button", "hand-tab", name) as HTMLButtonElement;
+      b.type = "button";
+      b.addEventListener("click", (e) => {
+        e.stopPropagation();
+        select(i);
+      });
+      tabButtons.push(b);
+      tabs!.append(b);
+    });
+    el.append(tabs);
+  }
+  select(0);
+  for (const { card } of extras) attachTilt(card, reduced);
+  return { el, extras: extras.map((x) => x.card.el), tabs };
 }
 
 /**
@@ -265,7 +324,12 @@ export function animateLifeCard(
   opts: CardOptions = {},
 ): StageAnimation {
   const card = buildLifeCard(life, tier, opts);
-  el.append(card.el);
+  const extras = companionsFor(life, { healthCard: opts.healthCard }).map(({ spec, results }) => ({
+    name: spec.name,
+    card: buildCompanionCard(spec, results, life),
+  }));
+  const hand = buildHand(card, extras, ctx.reducedMotion);
+  el.append(hand.el);
   attachTilt(card, ctx.reducedMotion);
   const hint = tier ? TIER_HINT[tier] : "common";
   const score = rarityScore(life.log10Odds);
@@ -273,6 +337,7 @@ export function animateLifeCard(
   const tl = gsap.timeline({ paused: true });
   tl.set(card.inner, { rotationY: 180 }, 0);
   tl.set(card.glow, { opacity: 0 }, 0);
+  if (hand.extras.length) tl.set([...hand.extras, hand.tabs], { opacity: 0 }, 0);
   tl.call(() => (card.scoreEl.textContent = "0.0"), [], 0);
   tl.call(side(ctx, () => ctx.sfx.whoosh(0.7, 400, 1800)), [], 0);
   tl.fromTo(
@@ -319,6 +384,16 @@ export function animateLifeCard(
   );
   tl.call(() => (card.scoreEl.textContent = score.toFixed(1)), [], ">");
   if (hint !== "common") ctx.fx.undim(tl, ">");
+  // Companion cards are dealt in quietly behind the life card: no sound, no effects.
+  if (hand.extras.length) {
+    tl.fromTo(
+      hand.extras,
+      { y: 200, rotation: 8, opacity: 0 },
+      { y: 0, rotation: 0, opacity: 1, duration: 0.6, ease: "power3.out", stagger: 0.15 },
+      ">+0.1",
+    );
+    tl.to(hand.tabs, { opacity: 1, duration: 0.3 }, ">-0.2");
+  }
   tl.to({}, { duration: 0.4 });
   return { tl };
 }

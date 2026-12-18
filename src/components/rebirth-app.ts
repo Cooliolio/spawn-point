@@ -3,8 +3,9 @@ import { css, html, LitElement, nothing } from "lit";
 import { createAnimators } from "../anim/index.ts";
 import type { AnimContext, Animator, StageAnimation } from "../anim/context.ts";
 import { Fx } from "../anim/fx.ts";
+import { companionsFor } from "../anim/companions.ts";
 import { animateLifeCard, buildLifeCard, lifeSummary } from "../anim/lifecard.ts";
-import { animStyles, cardStyles } from "../anim/styles.ts";
+import { animStyles, cardStyles, handStyles } from "../anim/styles.ts";
 import { RESULT_TEXT, type RaceResult } from "../game/race.ts";
 import { RaceGame, type RaceOutcome } from "../game/raceview.ts";
 import { loadRaceStats, recordRace, type RaceStats } from "../game/stats.ts";
@@ -292,13 +293,20 @@ export class RebirthApp extends LitElement {
     );
     const thresholds = this.modeTiers?.thresholds;
     const cards = lives.map((life) => {
-      const card = buildLifeCard(life, thresholds ? tierFor(life.log10Odds, thresholds) : null, {
-        showHealth: this.settings.healthOnCard,
-      });
+      const card = buildLifeCard(life, thresholds ? tierFor(life.log10Odds, thresholds) : null);
       const button = document.createElement("button");
       button.className = "batch-card";
       button.title = `Open life ${life.seed}`;
       button.append(card.el);
+      // The grid shows life cards only; a badge says how many more cards the hand has.
+      const more = companionsFor(life, { healthCard: this.settings.healthCard });
+      if (more.length) {
+        const badge = document.createElement("span");
+        badge.className = "batch-more";
+        badge.textContent = `+${more.map((c) => c.spec.name.toLowerCase()).join(", ")}`;
+        badge.title = `This life also has a ${more.map((c) => c.spec.name.toLowerCase()).join(" and a ")} card`;
+        button.append(badge);
+      }
       button.addEventListener("click", () => this.openFromBatch(life.seed));
       return button;
     });
@@ -459,16 +467,16 @@ export class RebirthApp extends LitElement {
   }
 
   private get cardOptions() {
-    return { racedTime: this.racedTime, showHealth: this.settings.healthOnCard };
+    return { racedTime: this.racedTime, healthCard: this.settings.healthCard };
   }
 
   private get hasHealth() {
     return !!this.life?.results.some((r) => r.kind !== "neutral");
   }
 
-  /** Shows or hides health results on the card, rebuilding the finished card in place. */
-  private toggleHealthOnCard() {
-    this.settings = { ...this.settings, healthOnCard: !this.settings.healthOnCard };
+  /** Deals or removes the health card, rebuilding the finished hand in place. */
+  private toggleHealthCard() {
+    this.settings = { ...this.settings, healthCard: !this.settings.healthCard };
     saveSettings(this.settings);
     if (this.phase !== "done" || !this.life || !this.ctx) return;
     this.animEl.replaceChildren();
@@ -600,6 +608,7 @@ export class RebirthApp extends LitElement {
   static styles = [
     animStyles,
     cardStyles,
+    handStyles,
     raceStyles,
     css`
       [hidden] {
@@ -647,6 +656,21 @@ export class RebirthApp extends LitElement {
       .batch-card:focus-visible {
         outline: 2px solid CanvasText;
         outline-offset: 3px;
+      }
+      .batch-card {
+        position: relative;
+      }
+      .batch-more {
+        position: absolute;
+        right: 0.35rem;
+        bottom: -0.45rem;
+        padding: 0.05rem 0.45rem;
+        border-radius: 999px;
+        background: #1b232b;
+        border: 1px solid #94b4c466;
+        color: #cfe1ea;
+        font-size: 0.65rem;
+        font-weight: 600;
       }
       .batch-card .life-card {
         width: 300px;
@@ -1360,11 +1384,11 @@ export class RebirthApp extends LitElement {
                 ${this.hasHealth
                   ? html`<button
                       class="secondary small"
-                      aria-pressed=${this.settings.healthOnCard}
-                      @click=${this.toggleHealthOnCard}
-                      title="Health results are never scored. Choose whether they appear on the card."
+                      aria-pressed=${this.settings.healthCard}
+                      @click=${this.toggleHealthCard}
+                      title="Health results are never scored. Choose whether the health card is dealt."
                     >
-                      ${this.settings.healthOnCard ? "Hide health on card" : "Show health on card"}
+                      ${this.settings.healthCard ? "Hide health card" : "Show health card"}
                     </button>`
                   : nothing}
                 ${"share" in navigator

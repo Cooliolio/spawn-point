@@ -1,7 +1,7 @@
 import { getStat } from "../data/stat.ts";
 import type { HealthCondition, HealthConditionId, HealthFile, Scope } from "../data/types.ts";
 import { defineStage } from "../engine/stage.ts";
-import type { LifeState, Outcome } from "../engine/types.ts";
+import type { CardLine, LifeState, Outcome } from "../engine/types.ts";
 
 /** "1 in 1,060" / "1 in 73" for small rates. */
 export function oneIn(p: number): string {
@@ -50,6 +50,15 @@ export function createHealthStage(file: HealthFile) {
     return list;
   };
 
+  // Every condition checked, found or not, with its rate where this baby was born.
+  const details = (value: HealthConditionId[], state: LifeState): CardLine[] =>
+    conditions.map((c) => {
+      const found = value.includes(c.id);
+      const rate = scopeText(c, state).rate;
+      // A few places record no cases at all (e.g. sickle cell in parts of Europe).
+      return { label: c.short, value: found ? "Found" : "Not found", note: rate > 0 ? oneIn(rate) : "very rare here", marked: found };
+    });
+
   return defineStage<HealthConditionId[]>({
     id: "health",
     chapter: "birth",
@@ -64,6 +73,7 @@ export function createHealthStage(file: HealthFile) {
           info: `Checked for: ${conditions.map((c) => c.short.toLowerCase()).join(", ")}. About ${Math.round(
             (1 - outcomesFor(state)[0].probability) * 1000,
           )} in 1,000 babies ${state.country ? `in ${state.country.name}` : "worldwide"} are born with at least one of these.`,
+          details: details(value, state),
         };
       }
       const found = conditions.filter((c) => value.includes(c.id));
@@ -77,6 +87,7 @@ export function createHealthStage(file: HealthFile) {
           })
           .join("\n\n"),
         sources: found.map((c) => c.source),
+        details: details(value, state),
       };
     },
   });
@@ -98,15 +109,27 @@ export function createColourVisionStage(file: HealthFile) {
         { value: true, probability: p },
       ];
     },
-    describe: ({ value }, state) =>
-      value
+    describe: ({ value }, state) => {
+      const share = state.sex === "female" ? cv.female : state.sex === "male" ? cv.male : (cv.male + cv.female) / 2;
+      const who = state.sex === "female" ? "girls" : state.sex === "male" ? "boys" : "babies";
+      const details: CardLine[] = [
+        {
+          label: "Colour vision",
+          value: value ? "Deficiency" : "Typical",
+          note: `${(share * 100).toFixed(share < 0.01 ? 2 : 1)}% of ${who}`,
+          marked: value,
+        },
+      ];
+      return value
         ? {
+            details,
             label: "Colour vision deficiency",
             info: `About ${(state.sex === "female" ? cv.female * 100 : cv.male * 100).toFixed(state.sex === "female" ? 2 : 1)}% of ${
               state.sex === "female" ? "girls" : "boys"
             } worldwide. ${cv.info}`,
             sources: [cv.source],
           }
-        : { label: "Typical colour vision" },
+        : { label: "Typical colour vision", details };
+    },
   });
 }
