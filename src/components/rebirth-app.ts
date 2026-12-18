@@ -4,7 +4,7 @@ import { createAnimators } from "../anim/index.ts";
 import type { AnimContext, Animator, StageAnimation } from "../anim/context.ts";
 import { Fx } from "../anim/fx.ts";
 import { companionsFor } from "../anim/companions.ts";
-import { animateLifeCard, buildLifeCard, lifeSummary } from "../anim/lifecard.ts";
+import { animateLifeCard, attachTilt, buildLifeCard, lifeSummary } from "../anim/lifecard.ts";
 import { animStyles, cardStyles, frameFitStyles, frameStyles, handStyles } from "../anim/styles.ts";
 import { RESULT_TEXT, type RaceResult } from "../game/race.ts";
 import { RaceGame, type RaceOutcome } from "../game/raceview.ts";
@@ -15,15 +15,7 @@ import { Sfx } from "../audio/sfx.ts";
 import { fetchFromPublic, loadGameData, loadTiers } from "../data/load.ts";
 import type { GameData, Source } from "../data/types.ts";
 import { runLife, type Life } from "../engine/pipeline.ts";
-import {
-  describeRarest,
-  formatChance,
-  formatOneIn,
-  formatScore,
-  rarestPossible,
-  type RarestLife,
-  type RarestStep,
-} from "../engine/rarity.ts";
+import { formatChance, formatOneIn, formatScore, rarestLife, rarestPossible, type RarestLife } from "../engine/rarity.ts";
 import { randomSeed, URL_SEED_PATTERN } from "../engine/rng.ts";
 import { tierFor, type Tier, type TiersFile } from "../engine/tiers.ts";
 import type { Stage } from "../engine/types.ts";
@@ -111,7 +103,6 @@ export class RebirthApp extends LitElement {
   private stages: Stage[] = [];
   private animators: Record<string, Animator> = {};
   private rarest: RarestLife | null = null;
-  private rarestSteps: RarestStep[] = [];
   private tiers: TiersFile | null = null;
 
   private sfx = new Sfx();
@@ -217,7 +208,6 @@ export class RebirthApp extends LitElement {
     this.mode = mode;
     this.stages = stagesForMode(mode, this.allStages);
     this.rarest = rarestPossible(this.stages);
-    this.rarestSteps = describeRarest(this.stages, this.rarest);
   }
 
   /** Your best in this mode and game version, or null. */
@@ -1021,33 +1011,43 @@ export class RebirthApp extends LitElement {
       .target-note a {
         color: #fbbf24;
       }
-      .target details {
-        display: inline;
+      .target-note .linklike {
+        color: #fbbf24;
+        font-size: inherit;
       }
-      .target summary {
-        display: inline;
-        cursor: pointer;
-        text-decoration: underline dotted;
-      }
-      .target ol {
-        margin: 0.5rem 0 0;
-        padding: 0.6rem 0.8rem;
-        list-style: none;
-        display: grid;
-        gap: 0.25rem;
-        border-radius: 8px;
-        background: rgba(0, 0, 0, 0.35);
+      .rarest-dialog {
+        border: none;
+        padding: 1.5rem 1rem;
+        background: transparent;
         color: #e5e7eb;
+        max-width: 100vw;
+        max-height: 100dvh;
+        overflow: auto;
+        text-align: center;
       }
-      .target li {
-        display: flex;
-        justify-content: space-between;
+      .rarest-dialog[open] {
+        display: grid;
+        justify-items: center;
         gap: 1rem;
       }
-      .target li span:last-child {
-        color: #9ca3af;
-        white-space: nowrap;
-        font-variant-numeric: tabular-nums;
+      .rarest-dialog::backdrop {
+        background: rgba(5, 6, 9, 0.82);
+        backdrop-filter: blur(4px);
+      }
+      .rarest-dialog p {
+        margin: 0;
+        max-width: 22rem;
+        font-size: 0.85rem;
+      }
+      .rarest-dialog form {
+        margin: 0;
+      }
+      .rarest-card {
+        perspective: 1200px;
+      }
+      .rarest-card .life-card {
+        width: min(300px, 86vw);
+        margin: 0 auto;
       }
       .new-best {
         margin-left: 0.5rem;
@@ -1445,14 +1445,39 @@ export class RebirthApp extends LitElement {
         ${best
           ? html`<a href=${hashFor(best.seed, this.mode.id)}>Replay your best</a> · `
           : html`Watch a life to the end to set your best · `}
-        <details>
-          <summary>The rarest life: ${formatOneIn(rarest.log10Odds)}</summary>
-          <ol>
-            ${this.rarestSteps.map((s) => html`<li><span>${s.label}</span><span>${formatChance(s.probability)}</span></li>`)}
-          </ol>
-        </details>
+        <button class="linklike" @click=${this.showRarest}>See the rarest life</button>
       </div>
     </div>`;
+  }
+
+  /** Opens the rarest possible life as a card, in a dialog above the page. */
+  private showRarest() {
+    const dialog = this.renderRoot.querySelector<HTMLDialogElement>(".rarest-dialog");
+    const slot = dialog?.querySelector<HTMLElement>(".rarest-card");
+    if (!dialog || !slot || !this.rarest) return;
+    const life = rarestLife(this.stages, this.rarest);
+    const thresholds = this.modeTiers?.thresholds;
+    const card = buildLifeCard(life, thresholds ? tierFor(life.log10Odds, thresholds) : null, { cardNo: "Rarest" });
+    attachTilt(card, prefersReducedMotion());
+    slot.replaceChildren(card.el);
+    dialog.showModal();
+    if (!prefersReducedMotion()) gsap.fromTo(card.el, { opacity: 0, y: 30, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)" });
+  }
+
+  private renderRarestDialog() {
+    return html`<dialog
+      class="rarest-dialog"
+      aria-label="The rarest possible life"
+      @click=${(e: Event) => {
+        // A click on the backdrop (the dialog itself, not its contents) closes it.
+        if (e.target === e.currentTarget) (e.currentTarget as HTMLDialogElement).close();
+      }}
+    >
+      <div class="kicker">The rarest possible life · ${this.mode.name}</div>
+      <div class="rarest-card"></div>
+      <p class="muted">Every roll lands on its least likely result, given the rolls before it.</p>
+      <form method="dialog"><button class="secondary">Close</button></form>
+    </dialog>`;
   }
 
   private renderLost(o: RaceOutcome) {
@@ -1576,6 +1601,7 @@ export class RebirthApp extends LitElement {
 
       </div>
 
+      ${this.renderRarestDialog()}
       <p class="meta" ?hidden=${this.calculating}>
         ${this.rarest
           ? html`Rarest possible: ${formatOneIn(this.rarest.log10Odds)} (Rarity ${formatScore(this.rarest.log10Odds)})<br />`

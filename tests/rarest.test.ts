@@ -4,7 +4,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 
 import { loadGameData } from "../src/data/load.ts";
 import type { GameData } from "../src/data/types.ts";
-import { describeRarest, rarestPossible } from "../src/engine/rarity.ts";
+import { rarestLife, rarestPossible } from "../src/engine/rarity.ts";
 import { bestFor, recordBest, type BestByMode } from "../src/game/best.ts";
 import { MODES, stagesForMode } from "../src/modes.ts";
 import { createStages } from "../src/stages/index.ts";
@@ -17,17 +17,16 @@ beforeAll(async () => {
   data = await loadGameData(read);
 });
 
-describe("rarest possible life, described", () => {
+describe("rarest possible life as a card", () => {
   for (const mode of MODES.filter((m) => m.input === "roll" && m.ready)) {
-    it(`${mode.id}: the steps multiply to the rarest score`, () => {
+    it(`${mode.id}: the rarest life replays to the rarest score, one result per stage`, () => {
       const stages = stagesForMode(mode, createStages(data));
       const rarest = rarestPossible(stages);
-      const steps = describeRarest(stages, rarest);
-      expect(steps.length).toBeGreaterThan(2);
-      for (const s of steps) expect(s.label.length).toBeGreaterThan(0);
-      const sum = steps.reduce((t, s) => t + Math.log10(s.probability), 0);
-      expect(sum).toBeCloseTo(rarest.log10Odds, 6);
-      expect(steps.some((s) => s.stageId === "health" || s.stageId === "colourVision")).toBe(false);
+      const life = rarestLife(stages, rarest);
+      expect(life.results.map((r) => r.stageId)).toEqual(stages.map((s) => s.id));
+      for (const r of life.results) expect(r.label.length).toBeGreaterThan(0);
+      expect(life.log10Odds).toBeCloseTo(rarest.log10Odds, 6);
+      expect(life.state.country).toBeTruthy();
     });
   }
 });

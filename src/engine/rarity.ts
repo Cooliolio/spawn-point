@@ -1,3 +1,4 @@
+import type { Life, StageOutcome } from "./pipeline.ts";
 import type { LifeState, Outcome, Stage, StateKey } from "./types.ts";
 
 /** Rarity score = −log10(odds). 1 in a trillion → 12.0. */
@@ -114,30 +115,23 @@ export function rarestPossible(stages: Stage[]): RarestLife {
   return search(0, {});
 }
 
-/** One scored step of the rarest life, ready to show: "Born in Tuvalu · 1 in 120,000". */
-export interface RarestStep {
-  stageId: string;
-  label: string;
-  probability: number;
-}
-
 /**
- * The rarest life as readable steps. Replays the path through each stage's
- * `resultFor`, so labels match what a rolled life would show. Unscored stages
- * (health) are left out: they never change the score.
+ * The rarest life as a full Life, so it can be shown as a normal life card.
+ * Replays the path through each stage's `resultFor`, so labels match what a
+ * rolled life would show. Its seed is "rarest": it is built, not rolled.
  */
-export function describeRarest(stages: Stage[], rarest: RarestLife): RarestStep[] {
+export function rarestLife(stages: Stage[], rarest: RarestLife): Life {
   const byId = new Map(stages.map((s) => [s.id, s]));
-  let state: LifeState = {};
-  const steps: RarestStep[] = [];
+  const state: LifeState = {};
+  const results: StageOutcome[] = [];
+  let log10Odds = 0;
   for (const { stageId, outcome } of rarest.path) {
     const stage = byId.get(stageId);
     if (!stage) continue;
     const result = stage.resultFor(state, outcome);
-    if (stage.kind === "neutral" && result.kind === "neutral") {
-      steps.push({ stageId, label: result.short ?? result.label, probability: outcome.probability });
-    }
-    state = { ...state, [stage.key]: outcome.value };
+    (state as Record<string, unknown>)[stage.key] = outcome.value;
+    if (result.kind === "neutral") log10Odds += Math.log10(result.probability);
+    results.push({ ...result, stageId, chapter: stage.chapter, skippable: stage.skippable });
   }
-  return steps;
+  return { seed: "rarest", state, results, log10Odds };
 }
