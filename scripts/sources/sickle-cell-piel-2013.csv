@@ -1,0 +1,197 @@
+# Piel FB et al. (2013) Global burden of sickle cell anaemia in children under five, 2010-2050. PLoS Med 10(7): e1001484. Table S2.
+# https://doi.org/10.1371/journal.pmed.1001484.s003 (CC BY 4.0). Extracted with pdftotext -layout; births in thousands (UN WPP 2010 revision); sca = newborns with sickle cell anaemia (HbSS), median estimate.
+country,births_2010_thousands,sca_newborns_2010
+Afghanistan,1440,0
+Albania,41,30
+Algeria,703,197
+Angola,817,9017
+Argentina,692,5
+Armenia,47,0
+Aruba,1,1
+Australia,312,6
+Austria,73,1
+Azerbaijan,184,0
+Bahamas,5,8
+Bahrain,24,97
+Bangladesh,2998,15
+Barbados,3,5
+Belarus,106,0
+Belgium,122,29
+Belize,8,49
+Benin,363,4672
+Bhutan,15,0
+Bolivia (Plurinational State of),266,0
+Bosnia and Herzegovina,31,1
+Botswana,47,5
+Brazil,2978,3295
+Brunei Darussalam,8,0
+Bulgaria,73,17
+Burkina Faso,755,3423
+Burundi,294,920
+Cambodia,315,0
+Cameroon,722,7172
+Canada,393,46
+Cape Verde,10,17
+Central African Republic,159,1001
+Chad,521,2132
+Chile,245,0
+China,16170,0
+"China, Hong Kong SAR",64,0
+"China, Macao SAR",6,0
+Colombia,903,332
+Comoros,28,28
+Congo,148,1772
+Costa Rica,74,62
+Côte d'Ivoire,688,3447
+Croatia,43,1
+Cuba,108,240
+Cyprus,13,2
+Czech Republic,115,0
+Dem. People's Republic of Korea,350,0
+Democratic Republic of the Congo,2970,39743
+Denmark,63,0
+Djibouti,26,0
+Dominican Republic,214,247
+Ecuador,296,0
+Egypt,1888,1199
+El Salvador,125,81
+Equatorial Guinea,27,418
+Eritrea,195,9
+Estonia,16,0
+Ethiopia,2621,141
+Fiji,18,0
+Finland,61,0
+France,791,530
+French Guiana,6,5
+French Polynesia,5,0
+Gabon,43,911
+Gambia,68,443
+Georgia,49,0
+Germany,709,84
+Ghana,783,5815
+Greece,116,211
+Grenada,2,6
+Guadeloupe,6,14
+Guam,3,0
+Guatemala,484,269
+Guinea,401,5402
+Guinea-Bissau,60,186
+Guyana,13,17
+Haiti,266,1104
+Honduras,206,810
+Hungary,100,0
+Iceland,5,0
+India,26957,44425
+Indonesia,4270,1
+Iran (Islamic Republic of),1228,870
+Iraq,1170,687
+Ireland,72,0
+Israel,158,236
+Italy,552,92
+Jamaica,50,139
+Japan,1068,0
+Jordan,154,146
+Kazakhstan,340,0
+Kenya,1604,4762
+Kuwait,51,111
+Kyrgyzstan,132,0
+Lao People's Democratic Republic,140,0
+Latvia,24,0
+Lebanon,64,256
+Lesotho,60,0
+Liberia,161,586
+Libyan Arab Jamahiriya,141,187
+Lithuania,36,0
+Luxembourg,6,0
+Madagascar,771,3736
+Malawi,721,1743
+Malaysia,584,0
+Maldives,5,0
+Mali,746,3353
+Malta,4,3
+Martinique,5,12
+Mauritania,120,471
+Mauritius,16,0
+Mayotte,7,13
+Mexico,2158,676
+Micronesia (Fed. States of),3,0
+Mongolia,65,0
+Montenegro,8,1
+Morocco,613,42
+Mozambique,900,1742
+Myanmar,815,0
+Namibia,60,33
+Nepal,724,11
+Netherlands,180,82
+Netherlands Antilles,3,4
+New Caledonia,4,0
+New Zealand,64,0
+Nicaragua,137,210
+Niger,810,5310
+Nigeria,6645,91011
+Norway,61,0
+Oman,49,0
+Pakistan,4778,224
+Panama,70,146
+Papua New Guinea,210,0
+Paraguay,160,7
+Peru,585,0
+Philippines,2385,0
+Poland,417,0
+Portugal,94,43
+Puerto Rico,48,2
+Qatar,22,52
+Republic of Korea,481,0
+Republic of Moldova,42,0
+Réunion,15,0
+Romania,220,2
+Russian Federation,1685,0
+Rwanda,466,671
+Saint Lucia,3,12
+Saint Vincent and the Grenadines,2,6
+Samoa,4,0
+Sao Tome and Principe,5,43
+Saudi Arabia,620,763
+Senegal,478,2623
+Serbia,108,10
+Sierra Leone,226,3009
+Singapore,50,0
+Slovakia,59,0
+Slovenia,20,0
+Solomon Islands,17,0
+Somalia,429,14
+South Africa,1043,73
+Spain,496,154
+Sri Lanka,362,2
+Sudan,1475,4890
+Suriname,10,19
+Swaziland,35,4
+Sweden,114,0
+Switzerland,77,6
+Syria,465,846
+Tajikistan,197,0
+TFYR Macedonia,22,9
+Thailand,802,0
+Timor-Leste,46,0
+Togo,197,2037
+Tonga,3,0
+Trinidad and Tobago,19,56
+Tunisia,178,84
+Turkey,1269,327
+Turkmenistan,110,0
+Uganda,1591,10877
+Ukraine,489,0
+United Arab Emirates,97,7
+United Kingdom,764,302
+United Republic of Tanzania,1989,11877
+United States of America,4351,2842
+United States Virgin Islands,1,0
+Uruguay,49,1
+Uzbekistan,588,0
+Vanuatu,7,0
+Venezuela (Bolivarian Republic of),597,452
+Viet Nam,1434,0
+Western Sahara,12,4
+Yemen,969,86
+Zambia,659,6039
+Zimbabwe,381,507

@@ -1,0 +1,868 @@
+import { css } from "lit";
+
+/** Styles for the DOM the animators build inside the stage panel. */
+export const animStyles = css`
+  .big {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .muted {
+    opacity: 0.65;
+    font-size: 0.9rem;
+  }
+  .stage-info {
+    max-width: 32rem;
+    margin: 0.75rem auto 0;
+    font-size: 0.9rem;
+    opacity: 0.85;
+    text-align: center;
+  }
+  .anim > div {
+    width: 100%;
+  }
+
+  /* Banner */
+  .banner {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    padding: 0.2rem 0.7rem;
+    border-radius: 0.35rem;
+    font-weight: 800;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    opacity: 0;
+    z-index: 2;
+  }
+  .banner.common { display: none; }
+  .banner.rare { background: #2563eb; color: white; }
+  .banner.epic { background: #9333ea; color: white; }
+  .banner.legendary { background: linear-gradient(90deg, #f59e0b, #fbbf24, #f59e0b); color: #1f1300; }
+
+  /* Sperm race */
+  .sperm {
+    position: relative;
+  }
+  .sperm-canvas {
+    display: block;
+    width: 100%;
+  }
+  .sperm-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 1rem;
+    text-align: center;
+    opacity: 0;
+  }
+  .sperm-intro {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    gap: 0.25rem;
+    background: color-mix(in srgb, Canvas 70%, transparent);
+    opacity: 0;
+  }
+  .sperm-hud {
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    top: 0.5rem;
+    display: grid;
+    gap: 0.5rem;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .sperm-counter {
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .sperm-counter strong {
+    font-size: 1.15rem;
+  }
+  .sperm-track {
+    position: relative;
+    height: 1.4rem;
+    margin-right: 2.2rem;
+  }
+  .sperm-track-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    border-top: 2px dashed color-mix(in srgb, currentColor 35%, transparent);
+  }
+  .sperm-track-you {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 0 0.4rem;
+    border-radius: 0.6rem;
+    background: #fbbf24;
+    color: #1f1300;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+  .sperm-track-egg {
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    transform: translate(0.3rem, -50%);
+    width: 1.8rem;
+    height: 1.8rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #fde7c8;
+    border: 2px solid #fbbf24;
+    color: #7c4a03;
+    font-size: 0.6rem;
+    font-weight: 700;
+  }
+
+  /* Country */
+  .country {
+    position: relative;
+  }
+  .map {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 340px;
+  }
+  .map .land path {
+    fill: color-mix(in srgb, currentColor 14%, transparent);
+    stroke: color-mix(in srgb, currentColor 30%, transparent);
+    stroke-width: 0.6;
+    vector-effect: non-scaling-stroke;
+    transition: fill 0.08s;
+  }
+  .map .land path.hl {
+    fill: #38bdf8;
+  }
+  .map .land path.target {
+    fill: #fbbf24;
+  }
+  .map .dot {
+    fill: #38bdf8;
+  }
+  .map .pin .head {
+    fill: #ef4444;
+    stroke: white;
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+  }
+  .map .pin .pulse {
+    fill: none;
+    stroke: #ef4444;
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+  }
+  .ticker {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.5rem;
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+  .ticker .flag {
+    margin-right: 0.4rem;
+  }
+  .place {
+    position: absolute;
+    left: 50%;
+    bottom: 0.75rem;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.75rem;
+    background: color-mix(in srgb, Canvas 85%, transparent);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    white-space: nowrap;
+  }
+  .big-flag {
+    font-size: 2.5rem;
+    line-height: 1;
+  }
+
+  /* Sex */
+  .sex,
+  .typical,
+  .health {
+    text-align: center;
+    color: color-mix(in srgb, currentColor 85%, transparent);
+  }
+  .health-quiet {
+    font-size: 1.05rem;
+    opacity: 0.75;
+  }
+  .card-calm {
+    max-width: 30rem;
+    margin: 0 auto;
+    padding: 1rem 1.25rem;
+    border-radius: 0.9rem;
+    background: color-mix(in srgb, #64748b 14%, transparent);
+    border: 1px solid color-mix(in srgb, #94a3b8 25%, transparent);
+    display: grid;
+    gap: 0.9rem;
+  }
+  .health-head {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+  .health-name {
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+  .health-rate {
+    font-size: 0.85rem;
+    opacity: 0.7;
+  }
+  .health-lead {
+    margin: 0.3rem 0 0;
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+  .cv {
+    display: grid;
+    gap: 0.5rem;
+    justify-content: center;
+  }
+  .cv-row {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .cv-swatch {
+    width: 3rem;
+    height: 1.5rem;
+    border-radius: 0.35rem;
+  }
+  .variation,
+  .twins,
+  .birthday,
+  .total-reveal {
+    position: relative;
+    text-align: center;
+  }
+  .orbit-wrap {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 0.75rem;
+  }
+  .orbit {
+    position: absolute;
+    inset: 0;
+  }
+  .orb {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 34px;
+    height: 34px;
+    margin: -17px 0 0 -17px;
+    border-radius: 50%;
+  }
+  .orb.a { background: radial-gradient(circle at 35% 35%, #a5f3fc, #22d3ee 60%, #0e7490); box-shadow: 0 0 18px #22d3ee; }
+  .orb.b { background: radial-gradient(circle at 35% 35%, #fed7aa, #fb923c 60%, #c2410c); box-shadow: 0 0 18px #fb923c; }
+  .sex-symbol {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 6rem;
+    line-height: 1;
+    opacity: 0;
+  }
+  .sex-symbol.male { color: #22d3ee; text-shadow: 0 0 24px #22d3ee88; }
+  .sex-symbol.female { color: #fb923c; text-shadow: 0 0 24px #fb923c88; }
+
+  /* Variation */
+  .typical {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+  .check {
+    width: 48px;
+    height: 48px;
+  }
+  .check path {
+    fill: none;
+    stroke: #22c55e;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+  }
+  .strip-wrap {
+    position: relative;
+    width: fit-content;
+    margin: 0.5rem auto 1rem;
+    padding: 0.6rem 1rem;
+    overflow: hidden;
+    border-radius: 0.75rem;
+  }
+  .strip {
+    display: flex;
+    gap: 0.6rem;
+  }
+  .chromo {
+    width: 2.6rem;
+    height: 3.6rem;
+    display: grid;
+    place-items: center;
+    font-size: 1.6rem;
+    font-weight: 800;
+    border-radius: 1.3rem;
+    color: white;
+    /* pinch at the centromere */
+    clip-path: polygon(0 0, 100% 0, 100% 42%, 85% 50%, 100% 58%, 100% 100%, 0 100%, 0 58%, 15% 50%, 0 42%);
+  }
+  .chromo.x { background: linear-gradient(#a855f7, #7c3aed); }
+  .chromo.y { background: linear-gradient(#22d3ee, #0891b2); }
+  .zip {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: repeating-linear-gradient(90deg, #6b7280 0 6px, #9ca3af 6px 12px);
+  }
+  .zip.top { top: 0; }
+  .zip.bottom { bottom: 0; }
+  .sparkle-icon {
+    font-size: 3.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .info-card {
+    max-width: 30rem;
+    margin: 1rem auto 0;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+    background: color-mix(in srgb, currentColor 5%, transparent);
+    font-size: 0.9rem;
+    text-align: left;
+  }
+  .info-card p {
+    margin: 0 0 0.5rem;
+  }
+  .info-card .source {
+    font-size: 0.75rem;
+    opacity: 0.7;
+    color: inherit;
+  }
+
+  /* Twins */
+  .babies {
+    position: relative;
+    height: 130px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 0.75rem;
+  }
+  .baby {
+    position: absolute;
+    font-size: 4.5rem;
+    width: 100px;
+    height: 120px;
+    display: grid;
+    place-items: center;
+    border-radius: 0.75rem;
+    background: color-mix(in srgb, currentColor 7%, transparent);
+    border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  }
+  .stamp {
+    position: absolute;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #ef4444;
+    border: 4px solid #ef4444;
+    border-radius: 0.5rem;
+    padding: 0 0.5rem;
+    background: color-mix(in srgb, Canvas 70%, transparent);
+    opacity: 0;
+  }
+
+  /* Birthday */
+  .calendar {
+    perspective: 600px;
+    margin: 0 auto 1rem;
+    width: 140px;
+  }
+  .cal-page {
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background: Canvas;
+    border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    transform-origin: top center;
+    background-size: 300% 100%;
+  }
+  .cal-month {
+    background: #ef4444;
+    color: white;
+    font-weight: 700;
+    padding: 0.3rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .cal-day {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+  }
+  .cal-page.gold {
+    background-image: linear-gradient(110deg, #b45309 0%, #fbbf24 30%, #fff7d6 45%, #fbbf24 60%, #b45309 100%);
+    color: #3b2300;
+    border-color: #fbbf24;
+    box-shadow: 0 0 30px #fbbf2488;
+  }
+  .cal-page.gold .cal-month {
+    background: #92400e;
+  }
+
+  /* Total */
+  .total-reveal .tr-summary {
+    font-size: 1.1rem;
+    margin: 0.5rem 0 1rem;
+  }
+  .total-reveal .tr-odds {
+    font-size: 2rem;
+    font-weight: 800;
+  }
+  .total-reveal .tr-score {
+    font-size: 1.25rem;
+    margin: 0.25rem 0 1rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .tier-badge {
+    display: inline-block;
+    padding: 0.35rem 1.2rem;
+    border-radius: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 2px solid currentColor;
+  }
+
+  /* Wealth ladder */
+  .wealth {
+    width: min(34rem, 100%);
+    display: grid;
+    gap: 0.6rem;
+  }
+  .w-title {
+    font-size: 0.85rem;
+    text-align: center;
+  }
+  .w-body {
+    position: relative;
+    padding-left: 2.2rem;
+  }
+  .w-ladder {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    display: grid;
+    gap: 0.3rem;
+  }
+  .w-rung {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr 2.6rem;
+    gap: 0.6rem;
+    align-items: center;
+    padding: 0.35rem 0.6rem;
+    border: 1px solid color-mix(in srgb, CanvasText 12%, transparent);
+    border-radius: 0.5rem;
+    animation: none;
+  }
+  .w-rung.hit {
+    border-color: currentColor;
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
+  .w-extreme { color: #f87171; }
+  .w-low { color: #fb923c; }
+  .w-middle { color: #facc15; }
+  .w-upper { color: #4ade80; }
+  .w-top10 { color: #60a5fa; }
+  .w-top1 { color: #fbbf24; }
+  .w-name {
+    display: grid;
+    line-height: 1.15;
+  }
+  .w-name strong {
+    font-size: 0.85rem;
+  }
+  .w-name small {
+    color: color-mix(in srgb, CanvasText 55%, transparent);
+    font-size: 0.7rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .w-track {
+    position: relative;
+    height: 0.7rem;
+    border-radius: 0.35rem;
+    background: color-mix(in srgb, CanvasText 8%, transparent);
+  }
+  .w-bar {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--w);
+    border-radius: 0.35rem;
+    background: var(--c);
+    transform-origin: left center;
+  }
+  .w-world {
+    position: absolute;
+    top: -0.2rem;
+    bottom: -0.2rem;
+    left: var(--w);
+    width: 2px;
+    background: CanvasText;
+    opacity: 0.55;
+  }
+  .w-pct {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .w-marker {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: 1.4rem;
+    line-height: 1;
+  }
+  .w-legend {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    font-size: 0.7rem;
+  }
+  .w-legend-world::before {
+    content: "";
+    display: inline-block;
+    width: 2px;
+    height: 0.7rem;
+    margin-right: 0.35rem;
+    vertical-align: middle;
+    background: CanvasText;
+  }
+  .w-label {
+    text-align: center;
+  }
+  @media (max-width: 34rem) {
+    .w-rung {
+      grid-template-columns: 6.5rem 1fr 2.3rem;
+    }
+  }
+`;
+
+/** The life card. Cards are dark in both themes so the foil reads the same everywhere. */
+export const cardStyles = css`
+  .life-card,
+  .anim > .life-card {
+    --tier: #9ca3af;
+    --tier-soft: #9ca3af33;
+    width: min(300px, 100%);
+    perspective: 1000px;
+    margin: 1.75rem auto;
+  }
+  .life-card.tier-uncommon { --tier: #22c55e; --tier-soft: #22c55e33; }
+  .life-card.tier-rare { --tier: #3b82f6; --tier-soft: #3b82f666; }
+  .life-card.tier-epic { --tier: #a855f7; --tier-soft: #a855f788; }
+  .life-card.tier-legendary { --tier: #f59e0b; --tier-soft: #f59e0b99; }
+
+  .card-tilt {
+    position: relative;
+    transform-style: preserve-3d;
+  }
+  .card-glow {
+    position: absolute;
+    inset: -22px;
+    border-radius: 32px;
+    background: var(--tier-soft);
+    filter: blur(22px);
+    pointer-events: none;
+  }
+  .tier-common .card-glow,
+  .tier-uncommon .card-glow {
+    display: none;
+  }
+  .card-inner {
+    position: relative;
+    aspect-ratio: 300 / 470;
+    transform-style: preserve-3d;
+  }
+  .card-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    color: #f3f4f6;
+    background: #15171c;
+    border: 3px solid var(--tier);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+  }
+  .card-back {
+    transform: rotateY(180deg);
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at 50% 45%, #1f2937, #0b0c10);
+    border-color: #4b5563;
+  }
+  .back-rings {
+    position: absolute;
+    inset: 0;
+    background: repeating-radial-gradient(circle at 50% 45%, transparent 0 14px, rgba(251, 191, 36, 0.12) 14px 15px);
+  }
+  .back-logo {
+    position: relative;
+    text-align: center;
+  }
+  .back-title {
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: 0.18em;
+    color: #fbbf24;
+  }
+  .back-sub {
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.4rem 0.75rem;
+    background: var(--tier);
+    color: #0b0c10;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .card-no {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0;
+    text-transform: none;
+    opacity: 0.75;
+  }
+  .card-art-wrap {
+    position: relative;
+    margin: 0.6rem 0.6rem 0;
+    border-radius: 10px;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 50%, #263042, #10131a);
+    aspect-ratio: 2 / 1;
+    border: 1px solid #ffffff1a;
+  }
+  .card-art {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .art-land path {
+    fill: #ffffff14;
+    stroke: #ffffff22;
+    stroke-width: 0.6;
+    vector-effect: non-scaling-stroke;
+  }
+  .art-country {
+    stroke: #ffffffaa;
+    stroke-width: 1.2;
+    vector-effect: non-scaling-stroke;
+  }
+  .art-stop-a { stop-color: var(--tier); }
+  .art-stop-b { stop-color: color-mix(in srgb, var(--tier) 45%, #ffffff); }
+  .tier-common .art-stop-a { stop-color: #6b7280; }
+  .art-pin { fill: #ef4444; stroke: white; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  .art-pin-ring { fill: none; stroke: #ef4444aa; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  .card-flag {
+    position: absolute;
+    left: 0.45rem;
+    bottom: 0.3rem;
+    font-size: 1.8rem;
+    line-height: 1;
+    filter: drop-shadow(0 1px 2px #0008);
+  }
+  .card-rows li.card-skipped {
+    display: block;
+    text-align: center;
+    font-size: 0.65rem;
+    opacity: 0.5;
+  }
+  .card-raced {
+    position: absolute;
+    left: 0.5rem;
+    top: 0.5rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 0.3rem;
+    background: #7f1d1dcc;
+    border: 1px solid #f87171;
+    color: #fecaca;
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .card-x2 {
+    position: absolute;
+    right: 0.45rem;
+    top: 0.4rem;
+    padding: 0 0.35rem;
+    border: 2px solid #ef4444;
+    border-radius: 0.35rem;
+    color: #ef4444;
+    font-weight: 900;
+    transform: rotate(-10deg);
+    background: #15171ccc;
+  }
+  .card-title {
+    padding: 0.5rem 0.75rem 0.25rem;
+  }
+  .card-name {
+    font-size: 1.3rem;
+    font-weight: 800;
+    line-height: 1.15;
+  }
+  .card-sub {
+    font-size: 0.8rem;
+    opacity: 0.7;
+  }
+  .card-rows {
+    list-style: none;
+    margin: 0.2rem 0.6rem;
+    padding: 0;
+    font-size: 0.72rem;
+    flex: 1;
+  }
+  .card-rows li {
+    display: grid;
+    grid-template-columns: 4.6rem 1fr auto;
+    gap: 0.4rem;
+    padding: 0.18rem 0.15rem;
+    border-bottom: 1px solid #ffffff14;
+    animation: none;
+  }
+  .card-rows .k { opacity: 0.55; }
+  .card-rows .v { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .card-rows .p { opacity: 0.7; font-variant-numeric: tabular-nums; }
+  .card-rows .hint-rare .v { color: #60a5fa; }
+  .card-rows .hint-epic .v { color: #c084fc; }
+  .card-rows .hint-legendary .v { color: #fbbf24; }
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem 0.65rem;
+    background: linear-gradient(transparent, #00000055);
+  }
+  .card-odds {
+    font-size: 0.95rem;
+    font-weight: 800;
+  }
+  .card-label {
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.55;
+  }
+  .card-score {
+    text-align: right;
+  }
+  .card-score span {
+    font-size: 1.8rem;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--tier);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Light layers, driven by --mx / --my (pointer position, 0–100). */
+  .foil,
+  .sparkle,
+  .glare {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+  }
+  .glare {
+    background: radial-gradient(circle at calc(var(--mx, 50) * 1%) calc(var(--my, 30) * 1%), #ffffff40, transparent 50%);
+    mix-blend-mode: soft-light;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .card-tilt:hover .glare {
+    opacity: 1;
+  }
+  .foil,
+  .sparkle {
+    display: none;
+  }
+  /* Epic: one sheen sweep on reveal. */
+  .tier-epic .foil {
+    display: block;
+    background: linear-gradient(110deg, transparent calc(var(--sheen, -60%) - 15%), #ffffff55 var(--sheen, -60%), transparent calc(var(--sheen, -60%) + 15%));
+    mix-blend-mode: overlay;
+  }
+  /* Legendary: holographic foil and sparkles that follow the pointer or the phone's tilt. */
+  .tier-legendary .foil {
+    display: block;
+    background:
+      linear-gradient(110deg, transparent calc(var(--sheen, -60%) - 15%), #ffffff66 var(--sheen, -60%), transparent calc(var(--sheen, -60%) + 15%)),
+      repeating-linear-gradient(
+        115deg,
+        #ff5ea8 0%,
+        #ffd25e 6%,
+        #6dffb8 12%,
+        #5ec8ff 18%,
+        #b98bff 24%,
+        #ff5ea8 30%
+      );
+    background-size: 100% 100%, 400% 400%;
+    background-position: 0 0, calc(var(--mx, 50) * 1%) calc(var(--my, 50) * 1%);
+    mix-blend-mode: color-dodge;
+    opacity: 0.24;
+  }
+  .tier-legendary .sparkle {
+    display: block;
+    background-image: radial-gradient(circle, #ffffffcc 0 1px, transparent 1.6px), radial-gradient(circle, #ffffff99 0 0.8px, transparent 1.3px);
+    background-size: 23px 29px, 17px 13px;
+    background-position: calc(var(--mx, 50) * 0.4px) calc(var(--my, 50) * 0.3px), calc(var(--mx, 50) * -0.3px) calc(var(--my, 50) * 0.5px);
+    mix-blend-mode: overlay;
+    opacity: 0.5;
+    -webkit-mask-image: radial-gradient(circle at calc(var(--mx, 50) * 1%) calc(var(--my, 50) * 1%), black, transparent 60%);
+    mask-image: radial-gradient(circle at calc(var(--mx, 50) * 1%) calc(var(--my, 50) * 1%), black, transparent 60%);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .glare { transition: none; }
+  }
+`;

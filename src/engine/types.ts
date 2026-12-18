@@ -1,0 +1,84 @@
+import type { Country, HealthConditionId, Sex, Source, Variation, WealthClass } from "../data/types.ts";
+import type { Rng } from "./rng.ts";
+
+export type RarityHint = "common" | "rare" | "epic" | "legendary";
+export type Chapter = "birth" | "circumstances" | "traits" | "life";
+
+/**
+ * neutral: country, sex, twins, birthday, wealth … (scored)
+ * health: conditions at birth, disabilities, illnesses survived (shown, never scored)
+ * loss: pregnancy loss, stillbirth, death of a child or mother (shown, never scored)
+ */
+export type OutcomeKind = "neutral" | "health" | "loss";
+
+export interface Birthday {
+  month: number; // 1–12
+  day: number; // 1–31
+}
+
+/** Built up as stages run, so later stages can depend on earlier ones. */
+export interface LifeState {
+  /**
+   * Set only in the calculator: country shares, sex ratio and the calendar then use
+   * that year. Rolled lives are born today and leave it unset.
+   */
+  birthYear?: number;
+  sperm?: "won";
+  country?: Country;
+  sex?: Sex;
+  /** null = no variation (typical). */
+  variation?: Variation | null;
+  twin?: boolean;
+  birthday?: Birthday;
+  /** Global wealth class of the household you're born into. */
+  wealth?: WealthClass;
+  /** Conditions present at birth (Normal mode); empty = none of them. */
+  health?: HealthConditionId[];
+  /** Colour vision deficiency (Normal mode). */
+  colourVision?: boolean;
+}
+
+export type StateKey = keyof LifeState;
+
+export interface Outcome<T> {
+  value: T;
+  /** Chance of this outcome given earlier results (0..1). */
+  probability: number;
+}
+
+export interface StageResult<T = unknown> extends Outcome<T> {
+  label: string;
+  /** Shorter form for the life card, when the label is too long. */
+  short?: string;
+  /** Only neutral results count toward the rarity score and leaderboards. */
+  kind: OutcomeKind;
+  rarityHint?: RarityHint;
+  /** Optional short explainer shown on a card. */
+  info?: string;
+  sources?: Source[];
+}
+
+export interface Stage<T = unknown> {
+  id: string;
+  chapter: Chapter;
+  /** Where the value is stored in LifeState. */
+  key: StateKey;
+  /** Kind of every result this stage produces. Defaults to neutral. */
+  kind: OutcomeKind;
+  /** Skipping only skips the animation; the roll still happens and counts. */
+  skippable?: boolean;
+  /**
+   * A fixed stage has outcomes that deliberately do not sum to 1 (e.g. "you won
+   * the sperm race": 1 in 250M, with no other outcome in which you exist).
+   */
+  fixed?: boolean;
+  /**
+   * The LifeState keys this stage's outcomes depend on. Lets the rarest-possible
+   * search memoise. Leave undefined to mean "may depend on anything".
+   */
+  dependsOn?: StateKey[];
+  roll(state: LifeState, rng: Rng): StageResult<T>;
+  outcomes(state: LifeState): Outcome<T>[];
+  /** The full result for a given outcome: label, info, kind. Used by the calculator. */
+  resultFor(state: LifeState, outcome: Outcome<T>): StageResult<T>;
+}

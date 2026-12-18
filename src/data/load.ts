@@ -1,0 +1,31 @@
+import type { CountriesFile, GameData, HealthFile, HistoryFile, TwinsFile, VariationsFile, WealthFile } from "./types.ts";
+import type { TiersFile } from "../engine/tiers.ts";
+
+/** Loads the generated JSON. `read` fetches in the browser and reads files in Node. */
+export async function loadGameData(read: (file: string) => Promise<unknown>): Promise<GameData> {
+  const [countries, variations, twins, wealth, health, version] = await Promise.all([
+    read("countries.json") as Promise<CountriesFile>,
+    read("variations.json") as Promise<VariationsFile>,
+    read("twins.json") as Promise<TwinsFile>,
+    read("wealth.json") as Promise<WealthFile>,
+    read("health.json") as Promise<HealthFile>,
+    read("version.json") as Promise<{ dataVersion: string }>,
+  ]);
+  return { countries, variations, twins, wealth, health, dataVersion: version.dataVersion };
+}
+
+export const fetchFromPublic = (base = `${import.meta.env?.BASE_URL ?? "/"}data/`) => async (file: string) => {
+  const res = await fetch(base + file);
+  if (!res.ok) throw new Error(`Failed to load ${file}: HTTP ${res.status}`);
+  return res.json();
+};
+
+/** history.json is large and only the calculator needs it, so it loads on demand. */
+export async function loadHistory(read: (file: string) => Promise<unknown>): Promise<HistoryFile> {
+  return (await read("history.json")) as HistoryFile;
+}
+
+/** tiers.json is produced by `npm run simulate`, from the engine + data. */
+export async function loadTiers(read: (file: string) => Promise<unknown>): Promise<TiersFile> {
+  return (await read("tiers.json")) as TiersFile;
+}

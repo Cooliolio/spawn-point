@@ -1,0 +1,1288 @@
+{
+ "note": "Chance per live birth. Conditions are rolled independently of each other, though in reality some occur together. Down syndrome is left out until the mother's age is modelled.",
+ "conditions": [
+  {
+   "id": "chd",
+   "name": "Congenital heart defect",
+   "short": "Heart defect",
+   "stat": {
+    "global": 0.00941,
+    "globalNote": "worldwide, 2010–2017"
+   },
+   "info": "A difference in how the heart or its main vessels formed. It is the most common condition present at birth. Most are mild: small holes between the heart's chambers often close on their own, and many others are repaired with surgery.",
+   "year": "2010–2017",
+   "source": {
+    "title": "Liu Y et al. (2019) Global birth prevalence of congenital heart defects 1970–2017. Int J Epidemiol 48(2):455–463",
+    "url": "https://doi.org/10.1093/ije/dyz009"
+   }
+  },
+  {
+   "id": "cleft",
+   "name": "Cleft lip and/or palate",
+   "short": "Cleft lip/palate",
+   "stat": {
+    "global": 0.00108,
+    "globalNote": "worldwide, studies from 2000–2020"
+   },
+   "info": "A gap in the upper lip, the roof of the mouth, or both, from parts of the face not joining before birth. Surgery in the first year or so usually repairs it; how soon depends on access to care.",
+   "year": "2000–2020",
+   "source": {
+    "title": "Salari N et al. (2022) Global prevalence of cleft palate, cleft lip and cleft palate and lip. J Stomatol Oral Maxillofac Surg 123(2):110–120",
+    "url": "https://doi.org/10.1016/j.jormas.2021.05.008"
+   }
+  },
+  {
+   "id": "ntd",
+   "name": "Neural tube defect (e.g. spina bifida)",
+   "short": "Neural tube defect",
+   "stat": {
+    "global": 0.001024,
+    "regions": {
+     "IND": {
+      "rate": 0.0019010000000000001,
+      "region": "Southern Asia"
+     },
+     "CHN": {
+      "rate": 0.00045700000000000005,
+      "region": "East Asia"
+     },
+     "NGA": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "PAK": {
+      "rate": 0.0019010000000000001,
+      "region": "Southern Asia"
+     },
+     "COD": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "IDN": {
+      "rate": 0.0009050000000000001,
+      "region": "Southeast Asia"
+     },
+     "ETH": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "USA": {
+      "rate": 0.000207,
+      "region": "North America"
+     },
+     "BGD": {
+      "rate": 0.0019010000000000001,
+      "region": "Southern Asia"
+     },
+     "BRA": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "EGY": {
+      "rate": 0.000982,
+      "region": "Northern Africa and Western Asia"
+     },
+     "TZA": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "MEX": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "PHL": {
+      "rate": 0.0009050000000000001,
+      "region": "Southeast Asia"
+     },
+     "UGA": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "SDN": {
+      "rate": 0.000982,
+      "region": "Northern Africa and Western Asia"
+     },
+     "KEN": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "AFG": {
+      "rate": 0.0019010000000000001,
+      "region": "Southern Asia"
+     },
+     "AGO": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "YEM": {
+      "rate": 0.000982,
+      "region": "Northern Africa and Western Asia"
+     },
+     "VNM": {
+      "rate": 0.0009050000000000001,
+      "region": "Southeast Asia"
+     },
+     "MOZ": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "RUS": {
+      "rate": 0.00033,
+      "region": "Eastern Europe and Central Asia"
+     },
+     "IRQ": {
+      "rate": 0.000982,
+      "region": "Northern Africa and Western Asia"
+     },
+     "ZAF": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "IRN": {
+      "rate": 0.0019010000000000001,
+      "region": "Southern Asia"
+     },
+     "NER": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "MDG": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "CIV": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "CMR": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "MLI": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "UZB": {
+      "rate": 0.00033,
+      "region": "Eastern Europe and Central Asia"
+     },
+     "TUR": {
+      "rate": 0.000982,
+      "region": "Northern Africa and Western Asia"
+     },
+     "GHA": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "TCD": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "MMR": {
+      "rate": 0.0009050000000000001,
+      "region": "Southeast Asia"
+     },
+     "DZA": {
+      "rate": 0.000982,
+      "region": "Northern Africa and Western Asia"
+     },
+     "SOM": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "BFA": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "ZMB": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "COL": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "JPN": {
+      "rate": 0.00045700000000000005,
+      "region": "East Asia"
+     },
+     "MWI": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "GBR": {
+      "rate": 0.000204,
+      "region": "Europe"
+     },
+     "DEU": {
+      "rate": 0.000204,
+      "region": "Europe"
+     },
+     "FRA": {
+      "rate": 0.000204,
+      "region": "Europe"
+     },
+     "MAR": {
+      "rate": 0.000982,
+      "region": "Northern Africa and Western Asia"
+     },
+     "SAU": {
+      "rate": 0.000982,
+      "region": "Northern Africa and Western Asia"
+     },
+     "SYR": {
+      "rate": 0.000982,
+      "region": "Northern Africa and Western Asia"
+     },
+     "THA": {
+      "rate": 0.0009050000000000001,
+      "region": "Southeast Asia"
+     },
+     "NPL": {
+      "rate": 0.0019010000000000001,
+      "region": "Southern Asia"
+     },
+     "SEN": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "PER": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "ARG": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "ZWE": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "GIN": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "BEN": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "BDI": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "MYS": {
+      "rate": 0.0009050000000000001,
+      "region": "Southeast Asia"
+     },
+     "VEN": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "RWA": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "KAZ": {
+      "rate": 0.00033,
+      "region": "Eastern Europe and Central Asia"
+     },
+     "GTM": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "ITA": {
+      "rate": 0.000204,
+      "region": "Europe"
+     },
+     "CAN": {
+      "rate": 0.000207,
+      "region": "North America"
+     },
+     "KHM": {
+      "rate": 0.0009050000000000001,
+      "region": "Southeast Asia"
+     },
+     "SSD": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "PRK": {
+      "rate": 0.00045700000000000005,
+      "region": "East Asia"
+     },
+     "ESP": {
+      "rate": 0.000204,
+      "region": "Europe"
+     },
+     "AUS": {
+      "rate": 0.00048600000000000005,
+      "region": "Australasia and Oceania"
+     },
+     "TGO": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "TJK": {
+      "rate": 0.00033,
+      "region": "Eastern Europe and Central Asia"
+     },
+     "ECU": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "SLE": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "BOL": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "PNG": {
+      "rate": 0.00048600000000000005,
+      "region": "Australasia and Oceania"
+     },
+     "HTI": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "CAF": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "POL": {
+      "rate": 0.00033,
+      "region": "Eastern Europe and Central Asia"
+     },
+     "KOR": {
+      "rate": 0.00045700000000000005,
+      "region": "East Asia"
+     },
+     "HND": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "JOR": {
+      "rate": 0.000982,
+      "region": "Northern Africa and Western Asia"
+     },
+     "LKA": {
+      "rate": 0.0019010000000000001,
+      "region": "Southern Asia"
+     },
+     "UKR": {
+      "rate": 0.00033,
+      "region": "Eastern Europe and Central Asia"
+     },
+     "DOM": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "COG": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "ISR": {
+      "rate": 0.000982,
+      "region": "Northern Africa and Western Asia"
+     },
+     "MRT": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "LBR": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "CHL": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "NLD": {
+      "rate": 0.000204,
+      "region": "Europe"
+     },
+     "TUN": {
+      "rate": 0.000982,
+      "region": "Northern Africa and Western Asia"
+     },
+     "LAO": {
+      "rate": 0.0009050000000000001,
+      "region": "Southeast Asia"
+     },
+     "TKM": {
+      "rate": 0.00033,
+      "region": "Eastern Europe and Central Asia"
+     },
+     "PSE": {
+      "rate": 0.000982,
+      "region": "Northern Africa and Western Asia"
+     },
+     "ROU": {
+      "rate": 0.00033,
+      "region": "Eastern Europe and Central Asia"
+     },
+     "KGZ": {
+      "rate": 0.00033,
+      "region": "Eastern Europe and Central Asia"
+     },
+     "PRY": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "NIC": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "LBY": {
+      "rate": 0.000982,
+      "region": "Northern Africa and Western Asia"
+     },
+     "ARE": {
+      "rate": 0.000982,
+      "region": "Northern Africa and Western Asia"
+     },
+     "BEL": {
+      "rate": 0.000204,
+      "region": "Europe"
+     },
+     "ERI": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "AZE": {
+      "rate": 0.000982,
+      "region": "Northern Africa and Western Asia"
+     },
+     "SLV": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "SWE": {
+      "rate": 0.000204,
+      "region": "Europe"
+     },
+     "CUB": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "LBN": {
+      "rate": 0.000982,
+      "region": "Northern Africa and Western Asia"
+     },
+     "OMN": {
+      "rate": 0.000982,
+      "region": "Northern Africa and Western Asia"
+     },
+     "PRT": {
+      "rate": 0.000204,
+      "region": "Europe"
+     },
+     "GMB": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "CZE": {
+      "rate": 0.00033,
+      "region": "Eastern Europe and Central Asia"
+     },
+     "NAM": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "CHE": {
+      "rate": 0.000204,
+      "region": "Europe"
+     },
+     "HUN": {
+      "rate": 0.00033,
+      "region": "Eastern Europe and Central Asia"
+     },
+     "AUT": {
+      "rate": 0.000204,
+      "region": "Europe"
+     },
+     "PAN": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "GAB": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "GRC": {
+      "rate": 0.000204,
+      "region": "Europe"
+     },
+     "GNB": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "BLR": {
+      "rate": 0.00033,
+      "region": "Eastern Europe and Central Asia"
+     },
+     "BWA": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "MNG": {
+      "rate": 0.00045700000000000005,
+      "region": "East Asia"
+     },
+     "SRB": {
+      "rate": 0.000204,
+      "region": "Europe"
+     },
+     "NZL": {
+      "rate": 0.00048600000000000005,
+      "region": "Australasia and Oceania"
+     },
+     "GNQ": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "DNK": {
+      "rate": 0.000204,
+      "region": "Europe"
+     },
+     "LSO": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "IRL": {
+      "rate": 0.000204,
+      "region": "Europe"
+     },
+     "NOR": {
+      "rate": 0.000204,
+      "region": "Europe"
+     },
+     "BGR": {
+      "rate": 0.00033,
+      "region": "Eastern Europe and Central Asia"
+     },
+     "CRI": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "KWT": {
+      "rate": 0.000982,
+      "region": "Northern Africa and Western Asia"
+     },
+     "SVK": {
+      "rate": 0.00033,
+      "region": "Eastern Europe and Central Asia"
+     },
+     "SGP": {
+      "rate": 0.0009050000000000001,
+      "region": "Southeast Asia"
+     },
+     "GEO": {
+      "rate": 0.000982,
+      "region": "Northern Africa and Western Asia"
+     },
+     "FIN": {
+      "rate": 0.000204,
+      "region": "Europe"
+     },
+     "HKG": {
+      "rate": 0.00045700000000000005,
+      "region": "East Asia"
+     },
+     "ARM": {
+      "rate": 0.000982,
+      "region": "Northern Africa and Western Asia"
+     },
+     "URY": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "JAM": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "HRV": {
+      "rate": 0.000204,
+      "region": "Europe"
+     },
+     "TLS": {
+      "rate": 0.0009050000000000001,
+      "region": "Southeast Asia"
+     },
+     "SWZ": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "QAT": {
+      "rate": 0.000982,
+      "region": "Northern Africa and Western Asia"
+     },
+     "MDA": {
+      "rate": 0.00033,
+      "region": "Eastern Europe and Central Asia"
+     },
+     "COM": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "DJI": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "BIH": {
+      "rate": 0.000204,
+      "region": "Europe"
+     },
+     "ALB": {
+      "rate": 0.000204,
+      "region": "Europe"
+     },
+     "SLB": {
+      "rate": 0.00048600000000000005,
+      "region": "Australasia and Oceania"
+     },
+     "BHR": {
+      "rate": 0.000982,
+      "region": "Northern Africa and Western Asia"
+     },
+     "LTU": {
+      "rate": 0.000204,
+      "region": "Europe"
+     },
+     "XKX": {
+      "rate": 0.000204,
+      "region": "Europe"
+     },
+     "PRI": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "SVN": {
+      "rate": 0.000204,
+      "region": "Europe"
+     },
+     "FJI": {
+      "rate": 0.00048600000000000005,
+      "region": "Australasia and Oceania"
+     },
+     "GUY": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "MKD": {
+      "rate": 0.000204,
+      "region": "Europe"
+     },
+     "TTO": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "CYP": {
+      "rate": 0.000982,
+      "region": "Northern Africa and Western Asia"
+     },
+     "MUS": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "LVA": {
+      "rate": 0.000204,
+      "region": "Europe"
+     },
+     "SUR": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "BTN": {
+      "rate": 0.0019010000000000001,
+      "region": "Southern Asia"
+     },
+     "EST": {
+      "rate": 0.000204,
+      "region": "Europe"
+     },
+     "VUT": {
+      "rate": 0.00048600000000000005,
+      "region": "Australasia and Oceania"
+     },
+     "BLZ": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "MNE": {
+      "rate": 0.000204,
+      "region": "Europe"
+     },
+     "STP": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "LUX": {
+      "rate": 0.000204,
+      "region": "Europe"
+     },
+     "CPV": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "BRN": {
+      "rate": 0.0009050000000000001,
+      "region": "Southeast Asia"
+     },
+     "MDV": {
+      "rate": 0.0019010000000000001,
+      "region": "Southern Asia"
+     },
+     "WSM": {
+      "rate": 0.00048600000000000005,
+      "region": "Australasia and Oceania"
+     },
+     "MLT": {
+      "rate": 0.000204,
+      "region": "Europe"
+     },
+     "ISL": {
+      "rate": 0.000204,
+      "region": "Europe"
+     },
+     "BHS": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "NCL": {
+      "rate": 0.00048600000000000005,
+      "region": "Australasia and Oceania"
+     },
+     "MAC": {
+      "rate": 0.00045700000000000005,
+      "region": "East Asia"
+     },
+     "KIR": {
+      "rate": 0.00048600000000000005,
+      "region": "Australasia and Oceania"
+     },
+     "BRB": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "PYF": {
+      "rate": 0.00048600000000000005,
+      "region": "Australasia and Oceania"
+     },
+     "GUM": {
+      "rate": 0.00048600000000000005,
+      "region": "Australasia and Oceania"
+     },
+     "FSM": {
+      "rate": 0.00048600000000000005,
+      "region": "Australasia and Oceania"
+     },
+     "TON": {
+      "rate": 0.00048600000000000005,
+      "region": "Australasia and Oceania"
+     },
+     "LCA": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "CHI": {
+      "rate": 0.000204,
+      "region": "Europe"
+     },
+     "SYC": {
+      "rate": 0.000933,
+      "region": "Sub-Saharan Africa"
+     },
+     "GRD": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "VCT": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "VIR": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "CUW": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "ATG": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "CYM": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "ABW": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "MHL": {
+      "rate": 0.00048600000000000005,
+      "region": "Australasia and Oceania"
+     },
+     "DMA": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "IMN": {
+      "rate": 0.000204,
+      "region": "Europe"
+     },
+     "ASM": {
+      "rate": 0.00048600000000000005,
+      "region": "Australasia and Oceania"
+     },
+     "GRL": {
+      "rate": 0.000207,
+      "region": "North America"
+     },
+     "FRO": {
+      "rate": 0.000204,
+      "region": "Europe"
+     },
+     "AND": {
+      "rate": 0.000204,
+      "region": "Europe"
+     },
+     "KNA": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "MNP": {
+      "rate": 0.00048600000000000005,
+      "region": "Australasia and Oceania"
+     },
+     "BMU": {
+      "rate": 0.000207,
+      "region": "North America"
+     },
+     "TCA": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "GIB": {
+      "rate": 0.000204,
+      "region": "Europe"
+     },
+     "SXM": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "MAF": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "MCO": {
+      "rate": 0.000204,
+      "region": "Europe"
+     },
+     "LIE": {
+      "rate": 0.000204,
+      "region": "Europe"
+     },
+     "VGB": {
+      "rate": 0.000502,
+      "region": "Latin America and the Caribbean"
+     },
+     "NRU": {
+      "rate": 0.00048600000000000005,
+      "region": "Australasia and Oceania"
+     },
+     "TUV": {
+      "rate": 0.00048600000000000005,
+      "region": "Australasia and Oceania"
+     },
+     "PLW": {
+      "rate": 0.00048600000000000005,
+      "region": "Australasia and Oceania"
+     },
+     "SMR": {
+      "rate": 0.000204,
+      "region": "Europe"
+     }
+    },
+    "globalNote": "worldwide, 2015"
+   },
+   "info": "The spine or skull doesn't close fully in the first month of pregnancy; spina bifida is the most common form. Many cases can be prevented by enough folic acid around conception, which is why many countries add it to flour. Rates are much higher where that isn't done.",
+   "year": 2015,
+   "source": {
+    "title": "Blencowe H et al. (2018) Estimates of global and regional prevalence of neural tube defects for 2015. Ann N Y Acad Sci 1414(1):31–46 (results dataset, LSHTM Data Compass)",
+    "url": "https://datacompass.lshtm.ac.uk/id/eprint/563/"
+   }
+  },
+  {
+   "id": "sickle",
+   "name": "Sickle cell anaemia",
+   "short": "Sickle cell",
+   "stat": {
+    "global": 0.002257764158605922,
+    "countries": {
+     "IND": 0.001647994954928219,
+     "CHN": 0,
+     "NGA": 0.013696162528216704,
+     "PAK": 0.00004688154039347007,
+     "COD": 0.013381481481481482,
+     "IDN": 2.34192037470726e-7,
+     "ETH": 0.000053796260969095764,
+     "USA": 0.0006531831762813146,
+     "BGD": 0.000005003335557038025,
+     "BRA": 0.0011064472800537274,
+     "EGY": 0.000635063559322034,
+     "TZA": 0.005971342383107089,
+     "MEX": 0.0003132530120481928,
+     "PHL": 0,
+     "UGA": 0.006836580766813325,
+     "SDN": 0.0033152542372881354,
+     "KEN": 0.0029688279301745635,
+     "AFG": 0,
+     "AGO": 0.01103671970624235,
+     "YEM": 0.00008875128998968009,
+     "VNM": 0,
+     "MOZ": 0.0019355555555555556,
+     "RUS": 0,
+     "IRQ": 0.0005871794871794871,
+     "ZAF": 0.00006999041227229147,
+     "IRN": 0.0007084690553745928,
+     "NER": 0.006555555555555556,
+     "MDG": 0.004845654993514916,
+     "CIV": 0.005010174418604651,
+     "CMR": 0.009933518005540166,
+     "MLI": 0.004494638069705094,
+     "UZB": 0,
+     "TUR": 0.00025768321513002364,
+     "GHA": 0.007426564495530013,
+     "TCD": 0.004092130518234165,
+     "MMR": 0,
+     "DZA": 0.0002802275960170697,
+     "SOM": 0.000032634032634032635,
+     "BFA": 0.004533774834437086,
+     "ZMB": 0.009163884673748103,
+     "COL": 0.00036766334440753044,
+     "JPN": 0,
+     "MWI": 0.00241747572815534,
+     "GBR": 0.00039528795811518325,
+     "DEU": 0.00011847672778561354,
+     "FRA": 0.0006700379266750948,
+     "MAR": 0.00006851549755301794,
+     "SAU": 0.0012306451612903225,
+     "SYR": 0.0018193548387096775,
+     "THA": 0,
+     "NPL": 0.000015193370165745856,
+     "SEN": 0.00548744769874477,
+     "PER": 0,
+     "ARG": 0.0000072254335260115605,
+     "ZWE": 0.001330708661417323,
+     "GIN": 0.013471321695760598,
+     "BEN": 0.012870523415977962,
+     "BDI": 0.003129251700680272,
+     "MYS": 0,
+     "VEN": 0.0007571189279731994,
+     "RWA": 0.0014399141630901287,
+     "KAZ": 0,
+     "GTM": 0.0005557851239669421,
+     "ITA": 0.00016666666666666666,
+     "CAN": 0.00011704834605597964,
+     "KHM": 0,
+     "SSD": 0.0033152542372881354,
+     "PRK": 0,
+     "ESP": 0.00031048387096774195,
+     "AUS": 0.00001923076923076923,
+     "TGO": 0.01034010152284264,
+     "TJK": 0,
+     "ECU": 0,
+     "SLE": 0.013314159292035398,
+     "BOL": 0,
+     "PNG": 0,
+     "HTI": 0.004150375939849624,
+     "CAF": 0.00629559748427673,
+     "POL": 0,
+     "KOR": 0,
+     "HND": 0.003932038834951457,
+     "JOR": 0.000948051948051948,
+     "LKA": 0.000005524861878453038,
+     "UKR": 0,
+     "DOM": 0.0011542056074766356,
+     "COG": 0.011972972972972973,
+     "ISR": 0.0014936708860759493,
+     "MRT": 0.003925,
+     "LBR": 0.003639751552795031,
+     "CHL": 0,
+     "NLD": 0.00045555555555555556,
+     "TUN": 0.00047191011235955056,
+     "LAO": 0,
+     "TKM": 0,
+     "ROU": 0.000009090909090909091,
+     "KGZ": 0,
+     "PRY": 0.00004375,
+     "NIC": 0.001532846715328467,
+     "LBY": 0.001326241134751773,
+     "ARE": 0.00007216494845360825,
+     "BEL": 0.00023770491803278687,
+     "ERI": 0.00004615384615384615,
+     "AZE": 0,
+     "SLV": 0.000648,
+     "SWE": 0,
+     "CUB": 0.0022222222222222222,
+     "LBN": 0.004,
+     "OMN": 0,
+     "PRT": 0.0004574468085106383,
+     "GMB": 0.0065147058823529416,
+     "CZE": 0,
+     "NAM": 0.00055,
+     "CHE": 0.00007792207792207792,
+     "HUN": 0,
+     "AUT": 0.000013698630136986302,
+     "PAN": 0.002085714285714286,
+     "GAB": 0.021186046511627907,
+     "GRC": 0.0018189655172413794,
+     "GNB": 0.0031,
+     "BLR": 0,
+     "BWA": 0.00010638297872340425,
+     "MNG": 0,
+     "SRB": 0.00009259259259259259,
+     "NZL": 0,
+     "GNQ": 0.015481481481481481,
+     "DNK": 0,
+     "LSO": 0,
+     "IRL": 0,
+     "NOR": 0,
+     "BGR": 0.00023287671232876712,
+     "CRI": 0.0008378378378378379,
+     "KWT": 0.002176470588235294,
+     "SVK": 0,
+     "SGP": 0,
+     "GEO": 0,
+     "FIN": 0,
+     "HKG": 0,
+     "ARM": 0,
+     "URY": 0.000020408163265306123,
+     "JAM": 0.00278,
+     "HRV": 0.00002325581395348837,
+     "TLS": 0,
+     "SWZ": 0.00011428571428571428,
+     "QAT": 0.0023636363636363638,
+     "MDA": 0,
+     "COM": 0.001,
+     "DJI": 0,
+     "BIH": 0.000032258064516129034,
+     "ALB": 0.0007317073170731707,
+     "SLB": 0,
+     "BHR": 0.0040416666666666665,
+     "LTU": 0,
+     "PRI": 0.000041666666666666665,
+     "SVN": 0,
+     "FJI": 0,
+     "GUY": 0.0013076923076923077,
+     "MKD": 0.0004090909090909091,
+     "TTO": 0.0029473684210526317,
+     "CYP": 0.00015384615384615385,
+     "MUS": 0,
+     "LVA": 0,
+     "SUR": 0.0019,
+     "BTN": 0,
+     "EST": 0,
+     "VUT": 0,
+     "BLZ": 0.006125,
+     "MNE": 0.000125,
+     "STP": 0.0086,
+     "LUX": 0,
+     "CPV": 0.0017,
+     "BRN": 0,
+     "MDV": 0,
+     "WSM": 0,
+     "MLT": 0.00075,
+     "ISL": 0,
+     "BHS": 0.0016,
+     "NCL": 0,
+     "MAC": 0,
+     "BRB": 0.0016666666666666668,
+     "PYF": 0,
+     "GUM": 0,
+     "FSM": 0,
+     "TON": 0,
+     "LCA": 0.004,
+     "GRD": 0.003,
+     "VCT": 0.003,
+     "VIR": 0,
+     "CUW": 0.0013333333333333333,
+     "ABW": 0.001,
+     "SXM": 0.0013333333333333333
+    },
+    "regions": {
+     "PSE": {
+      "rate": 0.0006690101757631823,
+      "region": "Western Asia"
+     },
+     "XKX": {
+      "rate": 0.00036156351791530946,
+      "region": "Southern Europe"
+     },
+     "KIR": {
+      "rate": 0,
+      "region": "Micronesia"
+     },
+     "CHI": {
+      "rate": 0.00024835526315789474,
+      "region": "Northern Europe"
+     },
+     "SYC": {
+      "rate": 0.003392581508899039,
+      "region": "Eastern Africa"
+     },
+     "ATG": {
+      "rate": 0.0025217391304347826,
+      "region": "Caribbean"
+     },
+     "CYM": {
+      "rate": 0.0025217391304347826,
+      "region": "Caribbean"
+     },
+     "MHL": {
+      "rate": 0,
+      "region": "Micronesia"
+     },
+     "DMA": {
+      "rate": 0.0025217391304347826,
+      "region": "Caribbean"
+     },
+     "IMN": {
+      "rate": 0.00024835526315789474,
+      "region": "Northern Europe"
+     },
+     "ASM": {
+      "rate": 0,
+      "region": "Polynesia"
+     },
+     "GRL": {
+      "rate": 0.0006087689713322091,
+      "region": "Northern America"
+     },
+     "FRO": {
+      "rate": 0.00024835526315789474,
+      "region": "Northern Europe"
+     },
+     "AND": {
+      "rate": 0.00036156351791530946,
+      "region": "Southern Europe"
+     },
+     "KNA": {
+      "rate": 0.0025217391304347826,
+      "region": "Caribbean"
+     },
+     "MNP": {
+      "rate": 0,
+      "region": "Micronesia"
+     },
+     "BMU": {
+      "rate": 0.0006087689713322091,
+      "region": "Northern America"
+     },
+     "TCA": {
+      "rate": 0.0025217391304347826,
+      "region": "Caribbean"
+     },
+     "GIB": {
+      "rate": 0.00036156351791530946,
+      "region": "Southern Europe"
+     },
+     "MAF": {
+      "rate": 0.0025217391304347826,
+      "region": "Caribbean"
+     },
+     "MCO": {
+      "rate": 0.0003738508682328907,
+      "region": "Western Europe"
+     },
+     "LIE": {
+      "rate": 0.0003738508682328907,
+      "region": "Western Europe"
+     },
+     "VGB": {
+      "rate": 0.0025217391304347826,
+      "region": "Caribbean"
+     },
+     "NRU": {
+      "rate": 0,
+      "region": "Micronesia"
+     },
+     "TUV": {
+      "rate": 0,
+      "region": "Polynesia"
+     },
+     "PLW": {
+      "rate": 0,
+      "region": "Micronesia"
+     },
+     "SMR": {
+      "rate": 0.00036156351791530946,
+      "region": "Southern Europe"
+     }
+    },
+    "globalNote": "worldwide, 2010"
+   },
+   "info": "An inherited blood condition (two copies of the sickle haemoglobin gene) that makes red blood cells stiff and curved. The gene is common where malaria was, because one copy protects against it. Newborn screening, antibiotics and vaccines let most children with it grow up.",
+   "year": 2010,
+   "source": {
+    "title": "Piel FB et al. (2013) Global burden of sickle cell anaemia in children under five, 2010–2050. PLoS Med 10(7): e1001484, Table S2",
+    "url": "https://doi.org/10.1371/journal.pmed.1001484"
+   }
+  },
+  {
+   "id": "hearing",
+   "name": "Permanent hearing loss in both ears",
+   "short": "Hearing loss",
+   "stat": {
+    "global": 0.0011,
+    "globalNote": "screening programmes in very highly developed countries"
+   },
+   "info": "Hearing loss of 26 dB or more in both ears, found at newborn screening. Found early, hearing aids, cochlear implants or sign language from the first months support language. The figure comes from countries that screen every newborn; elsewhere many cases are found later or not at all.",
+   "year": 2019,
+   "source": {
+    "title": "Butcher E et al. (2019) Prevalence of permanent childhood hearing loss detected at the universal newborn hearing screen. PLoS One 14(7): e0219600",
+    "url": "https://doi.org/10.1371/journal.pone.0219600"
+   }
+  }
+ ],
+ "colourVision": {
+  "male": 0.0438,
+  "female": 0.0064,
+  "info": "Some colours, most often reds and greens, are harder to tell apart. It is inherited, mostly on the X chromosome, which is why it is far more common in boys. Most people adapt without noticing much.",
+  "source": {
+   "title": "Global prevalence of congenital color vision deficiency among children and adolescents, 1932–2022. Ophthalmology (2025)",
+   "url": "https://doi.org/10.1016/j.ophtha.2025.07.031"
+  }
+ },
+ "coverage": {
+  "chd": {
+   "country": 0,
+   "region": 0,
+   "global": 217
+  },
+  "cleft": {
+   "country": 0,
+   "region": 0,
+   "global": 217
+  },
+  "ntd": {
+   "country": 0,
+   "region": 217,
+   "global": 0
+  },
+  "sickle": {
+   "country": 190,
+   "region": 27,
+   "global": 0
+  },
+  "hearing": {
+   "country": 0,
+   "region": 0,
+   "global": 217
+  }
+ }
+}

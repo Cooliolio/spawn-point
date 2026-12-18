@@ -1,0 +1,83 @@
+{
+ "note": "Rates are within the sex already rolled (male or female as registered at birth). Conditions are treated as mutually exclusive. Rates for the sex chromosome conditions come from a newborn screening study that karyotyped every child, so they include the many people who are never diagnosed.",
+ "conditions": [
+  {
+   "id": "klinefelter",
+   "name": "Klinefelter syndrome",
+   "karyotype": "47,XXY",
+   "sex": "male",
+   "rate": 0.001736111111111111,
+   "rateText": "1 in 576 boys",
+   "info": "An extra X chromosome. Many people with it never find out; when it is noticed it is often because of fertility questions in adulthood. Most live ordinary lives.",
+   "source": {
+    "title": "Nielsen J, Wohlert M. Chromosome abnormalities found among 34,910 newborn children: results from a 13-year incidence study in Århus, Denmark. Hum Genet 1991;87(1):81-3.",
+    "url": "https://doi.org/10.1007/BF01213097"
+   }
+  },
+  {
+   "id": "xyy",
+   "name": "47,XYY",
+   "karyotype": "47,XYY",
+   "sex": "male",
+   "rate": 0.0011750881316098707,
+   "rateText": "1 in 851 boys",
+   "info": "An extra Y chromosome. It usually causes no obvious signs, apart from being somewhat taller on average, and most people with it are never diagnosed.",
+   "source": {
+    "title": "Nielsen J, Wohlert M. Chromosome abnormalities found among 34,910 newborn children: results from a 13-year incidence study in Århus, Denmark. Hum Genet 1991;87(1):81-3.",
+    "url": "https://doi.org/10.1007/BF01213097"
+   }
+  },
+  {
+   "id": "triple-x",
+   "name": "Triple X syndrome",
+   "karyotype": "47,XXX",
+   "sex": "female",
+   "rate": 0.0010559662090813093,
+   "rateText": "1 in 947 girls",
+   "info": "An extra X chromosome. Most people with it are never diagnosed and live ordinary lives; some are taller than average or have mild learning differences.",
+   "source": {
+    "title": "Nielsen J, Wohlert M. Chromosome abnormalities found among 34,910 newborn children: results from a 13-year incidence study in Århus, Denmark. Hum Genet 1991;87(1):81-3.",
+    "url": "https://doi.org/10.1007/BF01213097"
+   }
+  },
+  {
+   "id": "turner",
+   "name": "Turner syndrome",
+   "karyotype": "45,X",
+   "sex": "female",
+   "rate": 0.0005282620179609086,
+   "rateText": "1 in 1,893 girls",
+   "info": "One X chromosome instead of two (or part of one missing). It is usually diagnosed in childhood, often because of short stature, and is treated with growth and hormone therapy.",
+   "source": {
+    "title": "Nielsen J, Wohlert M. Chromosome abnormalities found among 34,910 newborn children: results from a 13-year incidence study in Århus, Denmark. Hum Genet 1991;87(1):81-3.",
+    "url": "https://doi.org/10.1007/BF01213097"
+   }
+  },
+  {
+   "id": "ais",
+   "name": "Androgen insensitivity syndrome",
+   "karyotype": "46,XY",
+   "sex": "female",
+   "rate": 0.000040999999999999994,
+   "rateText": "4.1 per 100,000 girls",
+   "info": "XY chromosomes, but the body does not respond (or responds only partly) to androgens, so it develops along female lines. It is often found at puberty. Most people with it grow up and live as women.",
+   "source": {
+    "title": "Berglund A, et al. Incidence, Prevalence, Diagnostic Delay, and Clinical Presentation of Female 46,XY Disorders of Sex Development. J Clin Endocrinol Metab 2016;101(12):4532-40.",
+    "url": "https://doi.org/10.1210/jc.2016-2248"
+   }
+  },
+  {
+   "id": "cah",
+   "name": "Congenital adrenal hyperplasia (classic)",
+   "karyotype": null,
+   "sex": "both",
+   "rate": 0.0001052853232259423,
+   "rateText": "1 in 9,498 births",
+   "info": "An inherited condition of the adrenal glands, which make too little cortisol. Many countries screen every newborn for it, and it is managed with daily medication. Pooled rate from 58 studies in 31 countries; it varies a lot between populations.",
+   "source": {
+    "title": "Navarro-Zambrana AN, Sheets LR. Ethnic and National Differences in Congenital Adrenal Hyperplasia Incidence: A Systematic Review and Meta-Analysis. Horm Res Paediatr 2023;96(3):249-58.",
+    "url": "https://doi.org/10.1159/000526401"
+   }
+  }
+ ]
+}

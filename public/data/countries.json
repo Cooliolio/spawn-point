@@ -1,0 +1,3956 @@
+{
+ "generatedAt": "2026-12-18T13:20:39.054Z",
+ "totalBirths": 134235054,
+ "notes": [
+  "births ≈ population × crude birth rate / 1000 (latest year per indicator; population and birth rate may be one year apart).",
+  "weight = births / totalBirths. The engine uses births directly, so weights are informational.",
+  "sexRatio = male births per female birth. P(male) = r / (1 + r).",
+  "CHI Channel Islands: not in M49, twin region set to Europe",
+  "CHI Channel Islands: no capital coordinates, using St Helier",
+  "CUW Curacao: no capital coordinates, using Willemstad",
+  "GIB Gibraltar: no capital coordinates, using Gibraltar",
+  "MAF St. Martin (French part): no capital coordinates, using Marigot",
+  "PSE West Bank and Gaza: no capital coordinates (map uses the country outline)",
+  "SXM Sint Maarten (Dutch part): no capital coordinates, using Philipsburg",
+  "XKX Kosovo: not in M49, twin region set to Europe"
+ ],
+ "dropped": [],
+ "sources": {
+  "population": {
+   "title": "World Bank SP.POP.TOTL",
+   "url": "https://api.worldbank.org/v2/indicator/SP.POP.TOTL",
+   "years": {
+    "min": 2025,
+    "max": 2025
+   }
+  },
+  "birthRate": {
+   "title": "World Bank SP.DYN.CBRT.IN",
+   "url": "https://api.worldbank.org/v2/indicator/SP.DYN.CBRT.IN",
+   "years": {
+    "min": 2024,
+    "max": 2024
+   }
+  },
+  "sexRatio": {
+   "title": "World Bank SP.POP.BRTH.MF",
+   "url": "https://api.worldbank.org/v2/indicator/SP.POP.BRTH.MF",
+   "years": {
+    "min": 2024,
+    "max": 2024
+   }
+  },
+  "regions": {
+   "title": "UN M49 standard country or area codes",
+   "url": "https://unstats.un.org/unsd/methodology/m49/overview/"
+  },
+  "capitals": {
+   "title": "World Bank country metadata (capital city coordinates)",
+   "url": "https://api.worldbank.org/v2/country"
+  }
+ },
+ "countries": [
+  {
+   "iso3": "IND",
+   "iso2": "IN",
+   "m49": "356",
+   "name": "India",
+   "capital": {
+    "name": "New Delhi",
+    "lat": 28.6353,
+    "lng": 77.225
+   },
+   "wbRegion": "South Asia",
+   "twinRegion": "Asia",
+   "population": 1463865525,
+   "birthRate": 15.981,
+   "births": 23394035,
+   "weight": 0.17427664609871577,
+   "sexRatio": 1.071
+  },
+  {
+   "iso3": "CHN",
+   "iso2": "CN",
+   "m49": "156",
+   "name": "China",
+   "capital": {
+    "name": "Beijing",
+    "lat": 40.0495,
+    "lng": 116.286
+   },
+   "wbRegion": "East Asia & Pacific",
+   "twinRegion": "Asia",
+   "population": 1406585000,
+   "birthRate": 6.77,
+   "births": 9522580,
+   "weight": 0.07093959227669398,
+   "sexRatio": 1.103
+  },
+  {
+   "iso3": "NGA",
+   "iso2": "NG",
+   "m49": "566",
+   "name": "Nigeria",
+   "capital": {
+    "name": "Abuja",
+    "lat": 9.05804,
+    "lng": 7.48906
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 237527782,
+   "birthRate": 32.493,
+   "births": 7717990,
+   "weight": 0.05749608444303975,
+   "sexRatio": 1.038
+  },
+  {
+   "iso3": "PAK",
+   "iso2": "PK",
+   "m49": "586",
+   "name": "Pakistan",
+   "capital": {
+    "name": "Islamabad",
+    "lat": 30.5167,
+    "lng": 72.8
+   },
+   "wbRegion": "Middle East, North Africa, Afghanistan & Pakistan",
+   "twinRegion": "Asia",
+   "population": 255219554,
+   "birthRate": 27.412,
+   "births": 6996078,
+   "weight": 0.052118115138539,
+   "sexRatio": 1.055
+  },
+  {
+   "iso3": "COD",
+   "iso2": "CD",
+   "m49": "180",
+   "name": "Congo, Dem. Rep.",
+   "capital": {
+    "name": "Kinshasa",
+    "lat": -4.325,
+    "lng": 15.3222
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 112832473,
+   "birthRate": 40.885,
+   "births": 4613156,
+   "weight": 0.03436625428705083,
+   "sexRatio": 1.023
+  },
+  {
+   "iso3": "IDN",
+   "iso2": "ID",
+   "m49": "360",
+   "name": "Indonesia",
+   "capital": {
+    "name": "Jakarta",
+    "lat": -6.19752,
+    "lng": 106.83
+   },
+   "wbRegion": "East Asia & Pacific",
+   "twinRegion": "Asia",
+   "population": 285721236,
+   "birthRate": 15.762,
+   "births": 4503538,
+   "weight": 0.03354964195864964,
+   "sexRatio": 1.06
+  },
+  {
+   "iso3": "ETH",
+   "iso2": "ET",
+   "m49": "231",
+   "name": "Ethiopia",
+   "capital": {
+    "name": "Addis Ababa",
+    "lat": 9.02274,
+    "lng": 38.7468
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 135472051,
+   "birthRate": 31.469,
+   "births": 4263170,
+   "weight": 0.03175899195451584,
+   "sexRatio": 1.055
+  },
+  {
+   "iso3": "USA",
+   "iso2": "US",
+   "m49": "840",
+   "name": "United States",
+   "capital": {
+    "name": "Washington D.C.",
+    "lat": 38.8895,
+    "lng": -77.032
+   },
+   "wbRegion": "North America",
+   "twinRegion": "North America",
+   "population": 341784857,
+   "birthRate": 10.6,
+   "births": 3622919,
+   "weight": 0.026989365981854488,
+   "sexRatio": 1.049
+  },
+  {
+   "iso3": "BGD",
+   "iso2": "BD",
+   "m49": "050",
+   "name": "Bangladesh",
+   "capital": {
+    "name": "Dhaka",
+    "lat": 23.7055,
+    "lng": 90.4113
+   },
+   "wbRegion": "South Asia",
+   "twinRegion": "Asia",
+   "population": 175686899,
+   "birthRate": 19.988,
+   "births": 3511630,
+   "weight": 0.026160305340213144,
+   "sexRatio": 1.049
+  },
+  {
+   "iso3": "BRA",
+   "iso2": "BR",
+   "m49": "076",
+   "name": "Brazil",
+   "capital": {
+    "name": "Brasilia",
+    "lat": -15.7801,
+    "lng": -47.9292
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 212812405,
+   "birthRate": 12.133,
+   "births": 2582053,
+   "weight": 0.019235310919605248,
+   "sexRatio": 1.045
+  },
+  {
+   "iso3": "EGY",
+   "iso2": "EG",
+   "m49": "818",
+   "name": "Egypt, Arab Rep.",
+   "capital": {
+    "name": "Cairo",
+    "lat": 30.0982,
+    "lng": 31.2461
+   },
+   "wbRegion": "Middle East, North Africa, Afghanistan & Pakistan",
+   "twinRegion": "Africa",
+   "population": 118365995,
+   "birthRate": 20.915,
+   "births": 2475625,
+   "weight": 0.018442462875606247,
+   "sexRatio": 1.055
+  },
+  {
+   "iso3": "TZA",
+   "iso2": "TZ",
+   "m49": "834",
+   "name": "Tanzania",
+   "capital": {
+    "name": "Dodoma",
+    "lat": -6.17486,
+    "lng": 35.7382
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 70545865,
+   "birthRate": 34.801,
+   "births": 2455067,
+   "weight": 0.018289313609543452,
+   "sexRatio": 1.031
+  },
+  {
+   "iso3": "MEX",
+   "iso2": "MX",
+   "m49": "484",
+   "name": "Mexico",
+   "capital": {
+    "name": "Mexico City",
+    "lat": 19.427,
+    "lng": -99.1276
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 131946900,
+   "birthRate": 15.464,
+   "births": 2040427,
+   "weight": 0.015200403614394195,
+   "sexRatio": 1.039
+  },
+  {
+   "iso3": "PHL",
+   "iso2": "PH",
+   "m49": "608",
+   "name": "Philippines",
+   "capital": {
+    "name": "Manila",
+    "lat": 14.5515,
+    "lng": 121.035
+   },
+   "wbRegion": "East Asia & Pacific",
+   "twinRegion": "Asia",
+   "population": 116786962,
+   "birthRate": 15.894,
+   "births": 1856212,
+   "weight": 0.013828072062309448,
+   "sexRatio": 1.077
+  },
+  {
+   "iso3": "UGA",
+   "iso2": "UG",
+   "m49": "800",
+   "name": "Uganda",
+   "capital": {
+    "name": "Kampala",
+    "lat": 0.314269,
+    "lng": 32.5729
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 51384894,
+   "birthRate": 34.436,
+   "births": 1769490,
+   "weight": 0.013182026209040748,
+   "sexRatio": 1.029
+  },
+  {
+   "iso3": "SDN",
+   "iso2": "SD",
+   "m49": "729",
+   "name": "Sudan",
+   "capital": {
+    "name": "Khartoum",
+    "lat": 15.5932,
+    "lng": 32.5363
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 51662147,
+   "birthRate": 32.996,
+   "births": 1704644,
+   "weight": 0.012698948219590988,
+   "sexRatio": 1.041
+  },
+  {
+   "iso3": "KEN",
+   "iso2": "KE",
+   "m49": "404",
+   "name": "Kenya",
+   "capital": {
+    "name": "Nairobi",
+    "lat": -1.27975,
+    "lng": 36.8126
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 57532493,
+   "birthRate": 26.968,
+   "births": 1551536,
+   "weight": 0.011558351963712847,
+   "sexRatio": 1.021
+  },
+  {
+   "iso3": "AFG",
+   "iso2": "AF",
+   "m49": "004",
+   "name": "Afghanistan",
+   "capital": {
+    "name": "Kabul",
+    "lat": 34.5228,
+    "lng": 69.1761
+   },
+   "wbRegion": "Middle East, North Africa, Afghanistan & Pakistan",
+   "twinRegion": "Asia",
+   "population": 43844111,
+   "birthRate": 35.007,
+   "births": 1534851,
+   "weight": 0.011434055071784752,
+   "sexRatio": 1.051
+  },
+  {
+   "iso3": "AGO",
+   "iso2": "AO",
+   "m49": "024",
+   "name": "Angola",
+   "capital": {
+    "name": "Luanda",
+    "lat": -8.81155,
+    "lng": 13.242
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 39040039,
+   "birthRate": 37.158,
+   "births": 1450650,
+   "weight": 0.010806789707850827,
+   "sexRatio": 1.028
+  },
+  {
+   "iso3": "YEM",
+   "iso2": "YE",
+   "m49": "887",
+   "name": "Yemen, Rep.",
+   "capital": {
+    "name": "Sana'a",
+    "lat": 15.352,
+    "lng": 44.2075
+   },
+   "wbRegion": "Middle East, North Africa, Afghanistan & Pakistan",
+   "twinRegion": "Asia",
+   "population": 41773878,
+   "birthRate": 34.359,
+   "births": 1435309,
+   "weight": 0.01069250510377118,
+   "sexRatio": 1.059
+  },
+  {
+   "iso3": "VNM",
+   "iso2": "VN",
+   "m49": "704",
+   "name": "Viet Nam",
+   "capital": {
+    "name": "Hanoi",
+    "lat": 21.0069,
+    "lng": 105.825
+   },
+   "wbRegion": "East Asia & Pacific",
+   "twinRegion": "Asia",
+   "population": 101598527,
+   "birthRate": 13.423,
+   "births": 1363757,
+   "weight": 0.010159469969744267,
+   "sexRatio": 1.106
+  },
+  {
+   "iso3": "MOZ",
+   "iso2": "MZ",
+   "m49": "508",
+   "name": "Mozambique",
+   "capital": {
+    "name": "Maputo",
+    "lat": -25.9664,
+    "lng": 32.5713
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 35631653,
+   "birthRate": 37.028,
+   "births": 1319369,
+   "weight": 0.009828796284463818,
+   "sexRatio": 1.02
+  },
+  {
+   "iso3": "RUS",
+   "iso2": "RU",
+   "m49": "643",
+   "name": "Russian Federation",
+   "capital": {
+    "name": "Moscow",
+    "lat": 55.7558,
+    "lng": 37.6176
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 143513328,
+   "birthRate": 8.4,
+   "births": 1205512,
+   "weight": 0.008980605021397765,
+   "sexRatio": 1.057
+  },
+  {
+   "iso3": "IRQ",
+   "iso2": "IQ",
+   "m49": "368",
+   "name": "Iraq",
+   "capital": {
+    "name": "Baghdad",
+    "lat": 33.3302,
+    "lng": 44.394
+   },
+   "wbRegion": "Middle East, North Africa, Afghanistan & Pakistan",
+   "twinRegion": "Asia",
+   "population": 47020774,
+   "birthRate": 25.58,
+   "births": 1202791,
+   "weight": 0.008960334608276017,
+   "sexRatio": 1.057
+  },
+  {
+   "iso3": "ZAF",
+   "iso2": "ZA",
+   "m49": "710",
+   "name": "South Africa",
+   "capital": {
+    "name": "Pretoria",
+    "lat": -25.746,
+    "lng": 28.1871
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 64747319,
+   "birthRate": 18.48,
+   "births": 1196530,
+   "weight": 0.008913692544124874,
+   "sexRatio": 1.04
+  },
+  {
+   "iso3": "IRN",
+   "iso2": "IR",
+   "m49": "364",
+   "name": "Iran, Islamic Rep.",
+   "capital": {
+    "name": "Tehran",
+    "lat": 35.6878,
+    "lng": 51.4447
+   },
+   "wbRegion": "Middle East, North Africa, Afghanistan & Pakistan",
+   "twinRegion": "Asia",
+   "population": 92417681,
+   "birthRate": 12.571,
+   "births": 1161783,
+   "weight": 0.008654840634995387,
+   "sexRatio": 1.052
+  },
+  {
+   "iso3": "NER",
+   "iso2": "NE",
+   "m49": "562",
+   "name": "Niger",
+   "capital": {
+    "name": "Niamey",
+    "lat": 13.514,
+    "lng": 2.1073
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 27917831,
+   "birthRate": 41.42,
+   "births": 1156357,
+   "weight": 0.00861441900265485,
+   "sexRatio": 1.04
+  },
+  {
+   "iso3": "MDG",
+   "iso2": "MG",
+   "m49": "450",
+   "name": "Madagascar",
+   "capital": {
+    "name": "Antananarivo",
+    "lat": -20.4667,
+    "lng": 45.7167
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 32740678,
+   "birthRate": 31.714,
+   "births": 1038338,
+   "weight": 0.00773522242558192,
+   "sexRatio": 1.038
+  },
+  {
+   "iso3": "CIV",
+   "iso2": "CI",
+   "m49": "384",
+   "name": "Cote d'Ivoire",
+   "capital": {
+    "name": "Yamoussoukro",
+    "lat": 5.332,
+    "lng": -4.0305
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 32711547,
+   "birthRate": 31.564,
+   "births": 1032507,
+   "weight": 0.007691783697572767,
+   "sexRatio": 1.03
+  },
+  {
+   "iso3": "CMR",
+   "iso2": "CM",
+   "m49": "120",
+   "name": "Cameroon",
+   "capital": {
+    "name": "Yaounde",
+    "lat": 3.8721,
+    "lng": 11.5174
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 29879337,
+   "birthRate": 33.344,
+   "births": 996297,
+   "weight": 0.007422032995941582,
+   "sexRatio": 1.03
+  },
+  {
+   "iso3": "MLI",
+   "iso2": "ML",
+   "m49": "466",
+   "name": "Mali",
+   "capital": {
+    "name": "Bamako",
+    "lat": 13.5667,
+    "lng": -7.50034
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 25198821,
+   "birthRate": 39.532,
+   "births": 996160,
+   "weight": 0.0074210123981475066,
+   "sexRatio": 1.033
+  },
+  {
+   "iso3": "UZB",
+   "iso2": "UZ",
+   "m49": "860",
+   "name": "Uzbekistan",
+   "capital": {
+    "name": "Tashkent",
+    "lat": 41.3052,
+    "lng": 69.269
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Asia",
+   "population": 37053428,
+   "birthRate": 25.557,
+   "births": 946974,
+   "weight": 0.007054595441217612,
+   "sexRatio": 1.078
+  },
+  {
+   "iso3": "TUR",
+   "iso2": "TR",
+   "m49": "792",
+   "name": "Turkiye",
+   "capital": {
+    "name": "Ankara",
+    "lat": 39.7153,
+    "lng": 32.3606
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Asia",
+   "population": 85878556,
+   "birthRate": 11,
+   "births": 944664,
+   "weight": 0.007037386821478092,
+   "sexRatio": 1.05
+  },
+  {
+   "iso3": "GHA",
+   "iso2": "GH",
+   "m49": "288",
+   "name": "Ghana",
+   "capital": {
+    "name": "Accra",
+    "lat": 5.57045,
+    "lng": -0.20795
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 35064272,
+   "birthRate": 25.92,
+   "births": 908866,
+   "weight": 0.006770705362848068,
+   "sexRatio": 1.038
+  },
+  {
+   "iso3": "TCD",
+   "iso2": "TD",
+   "m49": "148",
+   "name": "Chad",
+   "capital": {
+    "name": "N'Djamena",
+    "lat": 12.1048,
+    "lng": 15.0445
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 21003705,
+   "birthRate": 43.264,
+   "births": 908704,
+   "weight": 0.006769498524580621,
+   "sexRatio": 1.042
+  },
+  {
+   "iso3": "MMR",
+   "iso2": "MM",
+   "m49": "104",
+   "name": "Myanmar",
+   "capital": {
+    "name": "Naypyidaw",
+    "lat": 21.914,
+    "lng": 95.9562
+   },
+   "wbRegion": "East Asia & Pacific",
+   "twinRegion": "Asia",
+   "population": 54850648,
+   "birthRate": 16.464,
+   "births": 903061,
+   "weight": 0.006727460324931221,
+   "sexRatio": 1.066
+  },
+  {
+   "iso3": "DZA",
+   "iso2": "DZ",
+   "m49": "012",
+   "name": "Algeria",
+   "capital": {
+    "name": "Algiers",
+    "lat": 36.7397,
+    "lng": 3.05097
+   },
+   "wbRegion": "Middle East, North Africa, Afghanistan & Pakistan",
+   "twinRegion": "Africa",
+   "population": 47435312,
+   "birthRate": 18.837,
+   "births": 893539,
+   "weight": 0.006656525053433509,
+   "sexRatio": 1.046
+  },
+  {
+   "iso3": "SOM",
+   "iso2": "SO",
+   "m49": "706",
+   "name": "Somalia, Fed. Rep.",
+   "capital": {
+    "name": "Mogadishu",
+    "lat": 2.07515,
+    "lng": 45.3254
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 19654739,
+   "birthRate": 42.346,
+   "births": 832300,
+   "weight": 0.0062003178394817796,
+   "sexRatio": 1.044
+  },
+  {
+   "iso3": "BFA",
+   "iso2": "BF",
+   "m49": "854",
+   "name": "Burkina Faso",
+   "capital": {
+    "name": "Ouagadougou",
+    "lat": 12.3605,
+    "lng": -1.53395
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 24074580,
+   "birthRate": 31.336,
+   "births": 754401,
+   "weight": 0.005619999974075326,
+   "sexRatio": 1.042
+  },
+  {
+   "iso3": "ZMB",
+   "iso2": "ZM",
+   "m49": "894",
+   "name": "Zambia",
+   "capital": {
+    "name": "Lusaka",
+    "lat": -15.3982,
+    "lng": 28.2937
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 21913874,
+   "birthRate": 32.724,
+   "births": 717110,
+   "weight": 0.00534219623437556,
+   "sexRatio": 1.011
+  },
+  {
+   "iso3": "COL",
+   "iso2": "CO",
+   "m49": "170",
+   "name": "Colombia",
+   "capital": {
+    "name": "Bogota",
+    "lat": 4.60987,
+    "lng": -74.082
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 53425635,
+   "birthRate": 13.251,
+   "births": 707943,
+   "weight": 0.005273905577599723,
+   "sexRatio": 1.046
+  },
+  {
+   "iso3": "JPN",
+   "iso2": "JP",
+   "m49": "392",
+   "name": "Japan",
+   "capital": {
+    "name": "Tokyo",
+    "lat": 35.67,
+    "lng": 139.77
+   },
+   "wbRegion": "East Asia & Pacific",
+   "twinRegion": "Asia",
+   "population": 123366734,
+   "birthRate": 5.7,
+   "births": 703190,
+   "weight": 0.005238497538802346,
+   "sexRatio": 1.051
+  },
+  {
+   "iso3": "MWI",
+   "iso2": "MW",
+   "m49": "454",
+   "name": "Malawi",
+   "capital": {
+    "name": "Lilongwe",
+    "lat": -13.9899,
+    "lng": 33.7703
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 22216120,
+   "birthRate": 31.143,
+   "births": 691877,
+   "weight": 0.005154219999792304,
+   "sexRatio": 1.014
+  },
+  {
+   "iso3": "GBR",
+   "iso2": "GB",
+   "m49": "826",
+   "name": "United Kingdom",
+   "capital": {
+    "name": "London",
+    "lat": 51.5002,
+    "lng": -0.126236
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 69502000,
+   "birthRate": 9.892,
+   "births": 687514,
+   "weight": 0.005121717312379522,
+   "sexRatio": 1.055
+  },
+  {
+   "iso3": "DEU",
+   "iso2": "DE",
+   "m49": "276",
+   "name": "Germany",
+   "capital": {
+    "name": "Berlin",
+    "lat": 52.5235,
+    "lng": 13.4115
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 83522129,
+   "birthRate": 8.1,
+   "births": 676529,
+   "weight": 0.0050398832483801136,
+   "sexRatio": 1.056
+  },
+  {
+   "iso3": "FRA",
+   "iso2": "FR",
+   "m49": "250",
+   "name": "France",
+   "capital": {
+    "name": "Paris",
+    "lat": 48.8566,
+    "lng": 2.35097
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 68997455,
+   "birthRate": 9.7,
+   "births": 669275,
+   "weight": 0.004985843712626658,
+   "sexRatio": 1.05
+  },
+  {
+   "iso3": "MAR",
+   "iso2": "MA",
+   "m49": "504",
+   "name": "Morocco",
+   "capital": {
+    "name": "Rabat",
+    "lat": 33.9905,
+    "lng": -6.8704
+   },
+   "wbRegion": "Middle East, North Africa, Afghanistan & Pakistan",
+   "twinRegion": "Africa",
+   "population": 38430770,
+   "birthRate": 16.402,
+   "births": 630341,
+   "weight": 0.0046958002490169225,
+   "sexRatio": 1.047
+  },
+  {
+   "iso3": "SAU",
+   "iso2": "SA",
+   "m49": "682",
+   "name": "Saudi Arabia",
+   "capital": {
+    "name": "Riyadh",
+    "lat": 24.6748,
+    "lng": 46.6977
+   },
+   "wbRegion": "Middle East, North Africa, Afghanistan & Pakistan",
+   "twinRegion": "Asia",
+   "population": 36973555,
+   "birthRate": 16.495,
+   "births": 609879,
+   "weight": 0.004543366146371871,
+   "sexRatio": 1.051
+  },
+  {
+   "iso3": "SYR",
+   "iso2": "SY",
+   "m49": "760",
+   "name": "Syrian Arab Republic",
+   "capital": {
+    "name": "Damascus",
+    "lat": 33.5146,
+    "lng": 36.3119
+   },
+   "wbRegion": "Middle East, North Africa, Afghanistan & Pakistan",
+   "twinRegion": "Asia",
+   "population": 25731836,
+   "birthRate": 23.162,
+   "births": 596001,
+   "weight": 0.0044399803347939205,
+   "sexRatio": 1.053
+  },
+  {
+   "iso3": "THA",
+   "iso2": "TH",
+   "m49": "764",
+   "name": "Thailand",
+   "capital": {
+    "name": "Bangkok",
+    "lat": 13.7308,
+    "lng": 100.521
+   },
+   "wbRegion": "East Asia & Pacific",
+   "twinRegion": "Asia",
+   "population": 71619863,
+   "birthRate": 8.116,
+   "births": 581267,
+   "weight": 0.004330217649407732,
+   "sexRatio": 1.064
+  },
+  {
+   "iso3": "NPL",
+   "iso2": "NP",
+   "m49": "524",
+   "name": "Nepal",
+   "capital": {
+    "name": "Kathmandu",
+    "lat": 27.6939,
+    "lng": 85.3157
+   },
+   "wbRegion": "South Asia",
+   "twinRegion": "Asia",
+   "population": 29618118,
+   "birthRate": 18.962,
+   "births": 561619,
+   "weight": 0.004183847536575655,
+   "sexRatio": 1.049
+  },
+  {
+   "iso3": "SEN",
+   "iso2": "SN",
+   "m49": "686",
+   "name": "Senegal",
+   "capital": {
+    "name": "Dakar",
+    "lat": 14.7247,
+    "lng": -17.4734
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 18931966,
+   "birthRate": 29.184,
+   "births": 552510,
+   "weight": 0.004115988957698039,
+   "sexRatio": 1.031
+  },
+  {
+   "iso3": "PER",
+   "iso2": "PE",
+   "m49": "604",
+   "name": "Peru",
+   "capital": {
+    "name": "Lima",
+    "lat": -12.0931,
+    "lng": -77.0465
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 34576665,
+   "birthRate": 15.751,
+   "births": 544617,
+   "weight": 0.00405718911544521,
+   "sexRatio": 1.041
+  },
+  {
+   "iso3": "ARG",
+   "iso2": "AR",
+   "m49": "032",
+   "name": "Argentina",
+   "capital": {
+    "name": "Buenos Aires",
+    "lat": -34.6118,
+    "lng": -58.4173
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 45851378,
+   "birthRate": 11.086,
+   "births": 508308,
+   "weight": 0.003786700901539474,
+   "sexRatio": 1.051
+  },
+  {
+   "iso3": "ZWE",
+   "iso2": "ZW",
+   "m49": "716",
+   "name": "Zimbabwe",
+   "capital": {
+    "name": "Harare",
+    "lat": -17.8312,
+    "lng": 31.0672
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 16950795,
+   "birthRate": 29.891,
+   "births": 506676,
+   "weight": 0.003774543123437787,
+   "sexRatio": 1.025
+  },
+  {
+   "iso3": "GIN",
+   "iso2": "GN",
+   "m49": "324",
+   "name": "Guinea",
+   "capital": {
+    "name": "Conakry",
+    "lat": 9.51667,
+    "lng": -13.7
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 15099727,
+   "birthRate": 33.325,
+   "births": 503198,
+   "weight": 0.003748633348782353,
+   "sexRatio": 1.045
+  },
+  {
+   "iso3": "BEN",
+   "iso2": "BJ",
+   "m49": "204",
+   "name": "Benin",
+   "capital": {
+    "name": "Porto-Novo",
+    "lat": 6.4779,
+    "lng": 2.6323
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 14814460,
+   "birthRate": 33.419,
+   "births": 495084,
+   "weight": 0.0036881871407449204,
+   "sexRatio": 1.042
+  },
+  {
+   "iso3": "BDI",
+   "iso2": "BI",
+   "m49": "108",
+   "name": "Burundi",
+   "capital": {
+    "name": "Bujumbura",
+    "lat": -3.3784,
+    "lng": 29.3639
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 14390003,
+   "birthRate": 33.211,
+   "births": 477906,
+   "weight": 0.003560217586681941,
+   "sexRatio": 1.025
+  },
+  {
+   "iso3": "MYS",
+   "iso2": "MY",
+   "m49": "458",
+   "name": "Malaysia",
+   "capital": {
+    "name": "Kuala Lumpur",
+    "lat": 3.12433,
+    "lng": 101.684
+   },
+   "wbRegion": "East Asia & Pacific",
+   "twinRegion": "Asia",
+   "population": 35977838,
+   "birthRate": 12.362,
+   "births": 444758,
+   "weight": 0.0033132776182292893,
+   "sexRatio": 1.065
+  },
+  {
+   "iso3": "VEN",
+   "iso2": "VE",
+   "m49": "862",
+   "name": "Venezuela, RB",
+   "capital": {
+    "name": "Caracas",
+    "lat": 9.08165,
+    "lng": -69.8371
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 28516896,
+   "birthRate": 15.231,
+   "births": 434341,
+   "weight": 0.00323567493778488,
+   "sexRatio": 1.052
+  },
+  {
+   "iso3": "RWA",
+   "iso2": "RW",
+   "m49": "646",
+   "name": "Rwanda",
+   "capital": {
+    "name": "Kigali",
+    "lat": -1.95325,
+    "lng": 30.0587
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 14569341,
+   "birthRate": 28.062,
+   "births": 408845,
+   "weight": 0.0030457394534217567,
+   "sexRatio": 1.026
+  },
+  {
+   "iso3": "KAZ",
+   "iso2": "KZ",
+   "m49": "398",
+   "name": "Kazakhstan",
+   "capital": {
+    "name": "Astana",
+    "lat": 51.1879,
+    "lng": 71.4382
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Asia",
+   "population": 20843754,
+   "birthRate": 19.521,
+   "births": 406891,
+   "weight": 0.0030311828980230456,
+   "sexRatio": 1.064
+  },
+  {
+   "iso3": "GTM",
+   "iso2": "GT",
+   "m49": "320",
+   "name": "Guatemala",
+   "capital": {
+    "name": "Guatemala City",
+    "lat": 14.6248,
+    "lng": -90.5328
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 18687881,
+   "birthRate": 20.619,
+   "births": 385325,
+   "weight": 0.0028705244160739116,
+   "sexRatio": 1.039
+  },
+  {
+   "iso3": "ITA",
+   "iso2": "IT",
+   "m49": "380",
+   "name": "Italy",
+   "capital": {
+    "name": "Rome",
+    "lat": 41.8955,
+    "lng": 12.4823
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 58943146,
+   "birthRate": 6.3,
+   "births": 371342,
+   "weight": 0.002766356394507801,
+   "sexRatio": 1.059
+  },
+  {
+   "iso3": "CAN",
+   "iso2": "CA",
+   "m49": "124",
+   "name": "Canada",
+   "capital": {
+    "name": "Ottawa",
+    "lat": 45.4215,
+    "lng": -75.6919
+   },
+   "wbRegion": "North America",
+   "twinRegion": "North America",
+   "population": 41651653,
+   "birthRate": 8.9,
+   "births": 370700,
+   "weight": 0.002761573739151623,
+   "sexRatio": 1.055
+  },
+  {
+   "iso3": "KHM",
+   "iso2": "KH",
+   "m49": "116",
+   "name": "Cambodia",
+   "capital": {
+    "name": "Phnom Penh",
+    "lat": 11.5556,
+    "lng": 104.874
+   },
+   "wbRegion": "East Asia & Pacific",
+   "twinRegion": "Asia",
+   "population": 17847982,
+   "birthRate": 20.309,
+   "births": 362475,
+   "weight": 0.002700300623412421,
+   "sexRatio": 1.053
+  },
+  {
+   "iso3": "SSD",
+   "iso2": "SS",
+   "m49": "728",
+   "name": "South Sudan",
+   "capital": {
+    "name": "Juba",
+    "lat": 4.85,
+    "lng": 31.6
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 12188788,
+   "birthRate": 29.222,
+   "births": 356181,
+   "weight": 0.0026534127218364287,
+   "sexRatio": 1.035
+  },
+  {
+   "iso3": "PRK",
+   "iso2": "KP",
+   "m49": "408",
+   "name": "Korea, Dem. People's Rep.",
+   "capital": {
+    "name": "Pyongyang",
+    "lat": 39.0319,
+    "lng": 125.754
+   },
+   "wbRegion": "East Asia & Pacific",
+   "twinRegion": "Asia",
+   "population": 26571036,
+   "birthRate": 12.858,
+   "births": 341650,
+   "weight": 0.0025451623090940166,
+   "sexRatio": 1.06
+  },
+  {
+   "iso3": "ESP",
+   "iso2": "ES",
+   "m49": "724",
+   "name": "Spain",
+   "capital": {
+    "name": "Madrid",
+    "lat": 40.4167,
+    "lng": -3.70327
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 49359198,
+   "birthRate": 6.5,
+   "births": 320835,
+   "weight": 0.0023900984909649607,
+   "sexRatio": 1.065
+  },
+  {
+   "iso3": "AUS",
+   "iso2": "AU",
+   "m49": "036",
+   "name": "Australia",
+   "capital": {
+    "name": "Canberra",
+    "lat": -35.282,
+    "lng": 149.129
+   },
+   "wbRegion": "East Asia & Pacific",
+   "twinRegion": "Oceania",
+   "population": 27611026,
+   "birthRate": 10.7,
+   "births": 295438,
+   "weight": 0.0022009005188763885,
+   "sexRatio": 1.056
+  },
+  {
+   "iso3": "TGO",
+   "iso2": "TG",
+   "m49": "768",
+   "name": "Togo",
+   "capital": {
+    "name": "Lome",
+    "lat": 6.1228,
+    "lng": 1.2255
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 8591626,
+   "birthRate": 32.061,
+   "births": 275456,
+   "weight": 0.0020520422333200686,
+   "sexRatio": 1.028
+  },
+  {
+   "iso3": "TJK",
+   "iso2": "TJ",
+   "m49": "762",
+   "name": "Tajikistan",
+   "capital": {
+    "name": "Dushanbe",
+    "lat": 38.5878,
+    "lng": 68.7864
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Asia",
+   "population": 10786734,
+   "birthRate": 25.333,
+   "births": 273260,
+   "weight": 0.002035682870139122,
+   "sexRatio": 1.063
+  },
+  {
+   "iso3": "ECU",
+   "iso2": "EC",
+   "m49": "218",
+   "name": "Ecuador",
+   "capital": {
+    "name": "Quito",
+    "lat": -0.229498,
+    "lng": -78.5243
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 18289896,
+   "birthRate": 14.82,
+   "births": 271056,
+   "weight": 0.002019263910006696,
+   "sexRatio": 1.046
+  },
+  {
+   "iso3": "SLE",
+   "iso2": "SL",
+   "m49": "694",
+   "name": "Sierra Leone",
+   "capital": {
+    "name": "Freetown",
+    "lat": 8.4821,
+    "lng": -13.2134
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 8819794,
+   "birthRate": 30.108,
+   "births": 265546,
+   "weight": 0.001978216509675632,
+   "sexRatio": 1.034
+  },
+  {
+   "iso3": "BOL",
+   "iso2": "BO",
+   "m49": "068",
+   "name": "Bolivia",
+   "capital": {
+    "name": "La Paz",
+    "lat": -13.9908,
+    "lng": -66.1936
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 12581843,
+   "birthRate": 21.026,
+   "births": 264546,
+   "weight": 0.0019707668907407746,
+   "sexRatio": 1.042
+  },
+  {
+   "iso3": "PNG",
+   "iso2": "PG",
+   "m49": "598",
+   "name": "Papua New Guinea",
+   "capital": {
+    "name": "Port Moresby",
+    "lat": -9.47357,
+    "lng": 147.194
+   },
+   "wbRegion": "East Asia & Pacific",
+   "twinRegion": "Oceania",
+   "population": 10762817,
+   "birthRate": 24.291,
+   "births": 261440,
+   "weight": 0.0019476283743291077,
+   "sexRatio": 1.076
+  },
+  {
+   "iso3": "HTI",
+   "iso2": "HT",
+   "m49": "332",
+   "name": "Haiti",
+   "capital": {
+    "name": "Port-au-Prince",
+    "lat": 18.5392,
+    "lng": -72.3288
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 11906095,
+   "birthRate": 21.944,
+   "births": 261267,
+   "weight": 0.0019463395902533775,
+   "sexRatio": 1.031
+  },
+  {
+   "iso3": "CAF",
+   "iso2": "CF",
+   "m49": "140",
+   "name": "Central African Republic",
+   "capital": {
+    "name": "Bangui",
+    "lat": 5.63056,
+    "lng": 21.6407
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 5513282,
+   "birthRate": 46.193,
+   "births": 254675,
+   "weight": 0.0018972317022347977,
+   "sexRatio": 1.032
+  },
+  {
+   "iso3": "POL",
+   "iso2": "PL",
+   "m49": "616",
+   "name": "Poland",
+   "capital": {
+    "name": "Warsaw",
+    "lat": 52.26,
+    "lng": 21.02
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 36415130,
+   "birthRate": 6.9,
+   "births": 251264,
+   "weight": 0.0018718210520479992,
+   "sexRatio": 1.061
+  },
+  {
+   "iso3": "KOR",
+   "iso2": "KR",
+   "m49": "410",
+   "name": "Korea, Rep.",
+   "capital": {
+    "name": "Seoul",
+    "lat": 37.5323,
+    "lng": 126.957
+   },
+   "wbRegion": "East Asia & Pacific",
+   "twinRegion": "Asia",
+   "population": 51684564,
+   "birthRate": 4.7,
+   "births": 242917,
+   "weight": 0.001809639082798745,
+   "sexRatio": 1.059
+  },
+  {
+   "iso3": "HND",
+   "iso2": "HN",
+   "m49": "340",
+   "name": "Honduras",
+   "capital": {
+    "name": "Tegucigalpa",
+    "lat": 15.1333,
+    "lng": -87.4667
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 11005850,
+   "birthRate": 21.649,
+   "births": 238266,
+   "weight": 0.0017749909051327233,
+   "sexRatio": 1.051
+  },
+  {
+   "iso3": "JOR",
+   "iso2": "JO",
+   "m49": "400",
+   "name": "Jordan",
+   "capital": {
+    "name": "Amman",
+    "lat": 31.9497,
+    "lng": 35.9263
+   },
+   "wbRegion": "Middle East, North Africa, Afghanistan & Pakistan",
+   "twinRegion": "Asia",
+   "population": 11520684,
+   "birthRate": 20.452,
+   "births": 235621,
+   "weight": 0.0017552866630500257,
+   "sexRatio": 1.049
+  },
+  {
+   "iso3": "LKA",
+   "iso2": "LK",
+   "m49": "144",
+   "name": "Sri Lanka",
+   "capital": {
+    "name": "Colombo",
+    "lat": 6.92148,
+    "lng": 79.8528
+   },
+   "wbRegion": "South Asia",
+   "twinRegion": "Asia",
+   "population": 21756000,
+   "birthRate": 10.1,
+   "births": 219736,
+   "weight": 0.0016369494662698165,
+   "sexRatio": 1.044
+  },
+  {
+   "iso3": "UKR",
+   "iso2": "UA",
+   "m49": "804",
+   "name": "Ukraine",
+   "capital": {
+    "name": "Kiev",
+    "lat": 50.4536,
+    "lng": 30.5038
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 38980376,
+   "birthRate": 5.466,
+   "births": 213067,
+   "weight": 0.0015872679575932528,
+   "sexRatio": 1.062
+  },
+  {
+   "iso3": "DOM",
+   "iso2": "DO",
+   "m49": "214",
+   "name": "Dominican Republic",
+   "capital": {
+    "name": "Santo Domingo",
+    "lat": 18.479,
+    "lng": -69.8908
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 11520487,
+   "birthRate": 17.62,
+   "births": 202991,
+   "weight": 0.00151220559720563,
+   "sexRatio": 1.044
+  },
+  {
+   "iso3": "COG",
+   "iso2": "CG",
+   "m49": "178",
+   "name": "Congo, Rep.",
+   "capital": {
+    "name": "Brazzaville",
+    "lat": -4.2767,
+    "lng": 15.2662
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 6484437,
+   "birthRate": 30.424,
+   "births": 197283,
+   "weight": 0.0014696831723254643,
+   "sexRatio": 1.026
+  },
+  {
+   "iso3": "ISR",
+   "iso2": "IL",
+   "m49": "376",
+   "name": "Israel",
+   "capital": {
+    "name": "",
+    "lat": 31.7717,
+    "lng": 35.2035
+   },
+   "wbRegion": "Middle East, North Africa, Afghanistan & Pakistan",
+   "twinRegion": "Asia",
+   "population": 10122800,
+   "birthRate": 18.6,
+   "births": 188284,
+   "weight": 0.001402644051530683,
+   "sexRatio": 1.055
+  },
+  {
+   "iso3": "MRT",
+   "iso2": "MR",
+   "m49": "478",
+   "name": "Mauritania",
+   "capital": {
+    "name": "Nouakchott",
+    "lat": 18.2367,
+    "lng": -15.9824
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 5315065,
+   "birthRate": 34.03,
+   "births": 180872,
+   "weight": 0.00134742747598552,
+   "sexRatio": 1.033
+  },
+  {
+   "iso3": "LBR",
+   "iso2": "LR",
+   "m49": "430",
+   "name": "Liberia",
+   "capital": {
+    "name": "Monrovia",
+    "lat": 6.30039,
+    "lng": -10.7957
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 5731206,
+   "birthRate": 30.577,
+   "births": 175243,
+   "weight": 0.0013054935710012081,
+   "sexRatio": 1.038
+  },
+  {
+   "iso3": "CHL",
+   "iso2": "CL",
+   "m49": "152",
+   "name": "Chile",
+   "capital": {
+    "name": "Santiago",
+    "lat": -33.475,
+    "lng": -70.6475
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 19859921,
+   "birthRate": 8.723,
+   "births": 173238,
+   "weight": 0.001290557085036819,
+   "sexRatio": 1.043
+  },
+  {
+   "iso3": "NLD",
+   "iso2": "NL",
+   "m49": "528",
+   "name": "Netherlands",
+   "capital": {
+    "name": "Amsterdam",
+    "lat": 52.3738,
+    "lng": 4.89095
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 18087118,
+   "birthRate": 9.2,
+   "births": 166401,
+   "weight": 0.0012396240403791993,
+   "sexRatio": 1.053
+  },
+  {
+   "iso3": "TUN",
+   "iso2": "TN",
+   "m49": "788",
+   "name": "Tunisia",
+   "capital": {
+    "name": "Tunis",
+    "lat": 36.7899,
+    "lng": 10.21
+   },
+   "wbRegion": "Middle East, North Africa, Afghanistan & Pakistan",
+   "twinRegion": "Africa",
+   "population": 12348573,
+   "birthRate": 13.37,
+   "births": 165100,
+   "weight": 0.0012299320861449499,
+   "sexRatio": 1.05
+  },
+  {
+   "iso3": "LAO",
+   "iso2": "LA",
+   "m49": "418",
+   "name": "Lao PDR",
+   "capital": {
+    "name": "Vientiane",
+    "lat": 18.5826,
+    "lng": 102.177
+   },
+   "wbRegion": "East Asia & Pacific",
+   "twinRegion": "Asia",
+   "population": 7873046,
+   "birthRate": 20.933,
+   "births": 164806,
+   "weight": 0.0012277418981781018,
+   "sexRatio": 1.053
+  },
+  {
+   "iso3": "TKM",
+   "iso2": "TM",
+   "m49": "795",
+   "name": "Turkmenistan",
+   "capital": {
+    "name": "Ashgabat",
+    "lat": 37.9509,
+    "lng": 58.3794
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Asia",
+   "population": 7618847,
+   "birthRate": 20.906,
+   "births": 159280,
+   "weight": 0.00118657530394408,
+   "sexRatio": 1.067
+  },
+  {
+   "iso3": "PSE",
+   "iso2": "PS",
+   "m49": "275",
+   "name": "West Bank and Gaza",
+   "capital": null,
+   "wbRegion": "Middle East, North Africa, Afghanistan & Pakistan",
+   "twinRegion": "Asia",
+   "population": 5413596,
+   "birthRate": 26.465,
+   "births": 143271,
+   "weight": 0.0010673143544159486,
+   "sexRatio": 1.051
+  },
+  {
+   "iso3": "ROU",
+   "iso2": "RO",
+   "m49": "642",
+   "name": "Romania",
+   "capital": {
+    "name": "Bucharest",
+    "lat": 44.4479,
+    "lng": 26.0979
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 19042237,
+   "birthRate": 7.5,
+   "births": 142817,
+   "weight": 0.0010639322274195234,
+   "sexRatio": 1.056
+  },
+  {
+   "iso3": "KGZ",
+   "iso2": "KG",
+   "m49": "417",
+   "name": "Kyrgyz Republic",
+   "capital": {
+    "name": "Bishkek",
+    "lat": 42.8851,
+    "lng": 74.6057
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Asia",
+   "population": 7343064,
+   "birthRate": 19.4,
+   "births": 142455,
+   "weight": 0.001061235465365105,
+   "sexRatio": 1.056
+  },
+  {
+   "iso3": "PRY",
+   "iso2": "PY",
+   "m49": "600",
+   "name": "Paraguay",
+   "capital": {
+    "name": "Asuncion",
+    "lat": -25.3005,
+    "lng": -57.6362
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 7013078,
+   "birthRate": 19.728,
+   "births": 138354,
+   "weight": 0.001030684578113255,
+   "sexRatio": 1.05
+  },
+  {
+   "iso3": "NIC",
+   "iso2": "NI",
+   "m49": "558",
+   "name": "Nicaragua",
+   "capital": {
+    "name": "Managua",
+    "lat": 12.1475,
+    "lng": -86.2734
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 7007502,
+   "birthRate": 19.141,
+   "births": 134131,
+   "weight": 0.0009992248373513523,
+   "sexRatio": 1.035
+  },
+  {
+   "iso3": "LBY",
+   "iso2": "LY",
+   "m49": "434",
+   "name": "Libya",
+   "capital": {
+    "name": "Tripoli",
+    "lat": 32.8578,
+    "lng": 13.1072
+   },
+   "wbRegion": "Middle East, North Africa, Afghanistan & Pakistan",
+   "twinRegion": "Africa",
+   "population": 7458555,
+   "birthRate": 16.495,
+   "births": 123029,
+   "weight": 0.000916519167936566,
+   "sexRatio": 1.057
+  },
+  {
+   "iso3": "ARE",
+   "iso2": "AE",
+   "m49": "784",
+   "name": "United Arab Emirates",
+   "capital": {
+    "name": "Abu Dhabi",
+    "lat": 24.4764,
+    "lng": 54.3705
+   },
+   "wbRegion": "Middle East, North Africa, Afghanistan & Pakistan",
+   "twinRegion": "Asia",
+   "population": 11513149,
+   "birthRate": 9.819,
+   "births": 113048,
+   "weight": 0.0008421645213477546,
+   "sexRatio": 1.045
+  },
+  {
+   "iso3": "BEL",
+   "iso2": "BE",
+   "m49": "056",
+   "name": "Belgium",
+   "capital": {
+    "name": "Brussels",
+    "lat": 50.8371,
+    "lng": 4.36761
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 11919402,
+   "birthRate": 9.2,
+   "births": 109658,
+   "weight": 0.0008169103131585883,
+   "sexRatio": 1.049
+  },
+  {
+   "iso3": "ERI",
+   "iso2": "ER",
+   "m49": "232",
+   "name": "Eritrea",
+   "capital": {
+    "name": "Asmara",
+    "lat": 15.3315,
+    "lng": 38.9183
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 3607003,
+   "birthRate": 28.719,
+   "births": 103590,
+   "weight": 0.0007717060254618738,
+   "sexRatio": 1.032
+  },
+  {
+   "iso3": "AZE",
+   "iso2": "AZ",
+   "m49": "031",
+   "name": "Azerbaijan",
+   "capital": {
+    "name": "Baku",
+    "lat": 40.3834,
+    "lng": 49.8932
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Asia",
+   "population": 10243620,
+   "birthRate": 10,
+   "births": 102436,
+   "weight": 0.0007631091652110484,
+   "sexRatio": 1.113
+  },
+  {
+   "iso3": "SLV",
+   "iso2": "SV",
+   "m49": "222",
+   "name": "El Salvador",
+   "capital": {
+    "name": "San Salvador",
+    "lat": 13.7034,
+    "lng": -89.2073
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 6365503,
+   "birthRate": 15.597,
+   "births": 99283,
+   "weight": 0.0007396205167094431,
+   "sexRatio": 1.048
+  },
+  {
+   "iso3": "SWE",
+   "iso2": "SE",
+   "m49": "752",
+   "name": "Sweden",
+   "capital": {
+    "name": "Stockholm",
+    "lat": 59.3327,
+    "lng": 18.0645
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 10596620,
+   "birthRate": 9.3,
+   "births": 98549,
+   "weight": 0.0007341524964112579,
+   "sexRatio": 1.056
+  },
+  {
+   "iso3": "CUB",
+   "iso2": "CU",
+   "m49": "192",
+   "name": "Cuba",
+   "capital": {
+    "name": "Havana",
+    "lat": 23.1333,
+    "lng": -82.3667
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 10937203,
+   "birthRate": 8.62,
+   "births": 94279,
+   "weight": 0.0007023426235594169,
+   "sexRatio": 1.07
+  },
+  {
+   "iso3": "LBN",
+   "iso2": "LB",
+   "m49": "422",
+   "name": "Lebanon",
+   "capital": {
+    "name": "Beirut",
+    "lat": 33.8872,
+    "lng": 35.5134
+   },
+   "wbRegion": "Middle East, North Africa, Afghanistan & Pakistan",
+   "twinRegion": "Asia",
+   "population": 5849421,
+   "birthRate": 15.958,
+   "births": 93345,
+   "weight": 0.0006953846794742601,
+   "sexRatio": 1.053
+  },
+  {
+   "iso3": "OMN",
+   "iso2": "OM",
+   "m49": "512",
+   "name": "Oman",
+   "capital": {
+    "name": "Muscat",
+    "lat": 23.6105,
+    "lng": 58.5874
+   },
+   "wbRegion": "Middle East, North Africa, Afghanistan & Pakistan",
+   "twinRegion": "Asia",
+   "population": 5494691,
+   "birthRate": 16.778,
+   "births": 92190,
+   "weight": 0.0006867803696044999,
+   "sexRatio": 1.044
+  },
+  {
+   "iso3": "PRT",
+   "iso2": "PT",
+   "m49": "620",
+   "name": "Portugal",
+   "capital": {
+    "name": "Lisbon",
+    "lat": 38.7072,
+    "lng": -9.13552
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 11405627,
+   "birthRate": 7.9,
+   "births": 90104,
+   "weight": 0.0006712404645063874,
+   "sexRatio": 1.057
+  },
+  {
+   "iso3": "GMB",
+   "iso2": "GM",
+   "m49": "270",
+   "name": "Gambia, The",
+   "capital": {
+    "name": "Banjul",
+    "lat": 13.4495,
+    "lng": -16.5885
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 2822093,
+   "birthRate": 29.857,
+   "births": 84259,
+   "weight": 0.0006276974418321462,
+   "sexRatio": 1.032
+  },
+  {
+   "iso3": "CZE",
+   "iso2": "CZ",
+   "m49": "203",
+   "name": "Czechia",
+   "capital": {
+    "name": "Prague",
+    "lat": 50.0878,
+    "lng": 14.4205
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 10912670,
+   "birthRate": 7.7,
+   "births": 84028,
+   "weight": 0.0006259765798581941,
+   "sexRatio": 1.054
+  },
+  {
+   "iso3": "NAM",
+   "iso2": "NA",
+   "m49": "516",
+   "name": "Namibia",
+   "capital": {
+    "name": "Windhoek",
+    "lat": -22.5648,
+    "lng": 17.0931
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 3092816,
+   "birthRate": 25.891,
+   "births": 80076,
+   "weight": 0.0005965356858276379,
+   "sexRatio": 1.011
+  },
+  {
+   "iso3": "CHE",
+   "iso2": "CH",
+   "m49": "756",
+   "name": "Switzerland",
+   "capital": {
+    "name": "Bern",
+    "lat": 46.948,
+    "lng": 7.44821
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 9087659,
+   "birthRate": 8.7,
+   "births": 79063,
+   "weight": 0.0005889892218466274,
+   "sexRatio": 1.051
+  },
+  {
+   "iso3": "HUN",
+   "iso2": "HU",
+   "m49": "348",
+   "name": "Hungary",
+   "capital": {
+    "name": "Budapest",
+    "lat": 47.4984,
+    "lng": 19.0408
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 9513965,
+   "birthRate": 8.2,
+   "births": 78015,
+   "weight": 0.0005811820212028968,
+   "sexRatio": 1.059
+  },
+  {
+   "iso3": "AUT",
+   "iso2": "AT",
+   "m49": "040",
+   "name": "Austria",
+   "capital": {
+    "name": "Vienna",
+    "lat": 48.2201,
+    "lng": 16.3798
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 9206585,
+   "birthRate": 8.4,
+   "births": 77335,
+   "weight": 0.0005761162803271939,
+   "sexRatio": 1.055
+  },
+  {
+   "iso3": "PAN",
+   "iso2": "PA",
+   "m49": "591",
+   "name": "Panama",
+   "capital": {
+    "name": "Panama City",
+    "lat": 8.99427,
+    "lng": -79.5188
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 4571189,
+   "birthRate": 15.867,
+   "births": 72531,
+   "weight": 0.0005403283109641391,
+   "sexRatio": 1.053
+  },
+  {
+   "iso3": "GAB",
+   "iso2": "GA",
+   "m49": "266",
+   "name": "Gabon",
+   "capital": {
+    "name": "Libreville",
+    "lat": 0.38832,
+    "lng": 9.45162
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 2593130,
+   "birthRate": 27.127,
+   "births": 70344,
+   "weight": 0.000524035994353606,
+   "sexRatio": 1.021
+  },
+  {
+   "iso3": "GRC",
+   "iso2": "GR",
+   "m49": "300",
+   "name": "Greece",
+   "capital": {
+    "name": "Athens",
+    "lat": 37.9792,
+    "lng": 23.7166
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 10369461,
+   "birthRate": 6.6,
+   "births": 68438,
+   "weight": 0.0005098370206637679,
+   "sexRatio": 1.064
+  },
+  {
+   "iso3": "GNB",
+   "iso2": "GW",
+   "m49": "624",
+   "name": "Guinea-Bissau",
+   "capital": {
+    "name": "Bissau",
+    "lat": 11.8037,
+    "lng": -15.1804
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 2249515,
+   "birthRate": 29.56,
+   "births": 66496,
+   "weight": 0.0004953698606922749,
+   "sexRatio": 1.04
+  },
+  {
+   "iso3": "BLR",
+   "iso2": "BY",
+   "m49": "112",
+   "name": "Belarus",
+   "capital": {
+    "name": "Minsk",
+    "lat": 53.9678,
+    "lng": 27.5766
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 9082690,
+   "birthRate": 7.031,
+   "births": 63860,
+   "weight": 0.00047573266517999093,
+   "sexRatio": 1.059
+  },
+  {
+   "iso3": "BWA",
+   "iso2": "BW",
+   "m49": "072",
+   "name": "Botswana",
+   "capital": {
+    "name": "Gaborone",
+    "lat": -24.6544,
+    "lng": 25.9201
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 2562122,
+   "birthRate": 24.361,
+   "births": 62416,
+   "weight": 0.0004649754154380569,
+   "sexRatio": 1.032
+  },
+  {
+   "iso3": "MNG",
+   "iso2": "MN",
+   "m49": "496",
+   "name": "Mongolia",
+   "capital": {
+    "name": "Ulaanbaatar",
+    "lat": 47.9129,
+    "lng": 106.937
+   },
+   "wbRegion": "East Asia & Pacific",
+   "twinRegion": "Asia",
+   "population": 3572835,
+   "birthRate": 16.9,
+   "births": 60381,
+   "weight": 0.0004498154409056222,
+   "sexRatio": 1.044
+  },
+  {
+   "iso3": "SRB",
+   "iso2": "RS",
+   "m49": "688",
+   "name": "Serbia",
+   "capital": {
+    "name": "Belgrade",
+    "lat": 44.8024,
+    "lng": 20.4656
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 6549901,
+   "birthRate": 9.2,
+   "births": 60259,
+   "weight": 0.0004489065873955696,
+   "sexRatio": 1.069
+  },
+  {
+   "iso3": "NZL",
+   "iso2": "NZ",
+   "m49": "554",
+   "name": "New Zealand",
+   "capital": {
+    "name": "Wellington",
+    "lat": -41.2865,
+    "lng": 174.776
+   },
+   "wbRegion": "East Asia & Pacific",
+   "twinRegion": "Oceania",
+   "population": 5324700,
+   "birthRate": 11.03,
+   "births": 58731,
+   "weight": 0.00043752356966310753,
+   "sexRatio": 1.053
+  },
+  {
+   "iso3": "GNQ",
+   "iso2": "GQ",
+   "m49": "226",
+   "name": "Equatorial Guinea",
+   "capital": {
+    "name": "Malabo",
+    "lat": 3.7523,
+    "lng": 8.7741
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 1938431,
+   "birthRate": 29.994,
+   "births": 58141,
+   "weight": 0.0004331282944915417,
+   "sexRatio": 1.032
+  },
+  {
+   "iso3": "DNK",
+   "iso2": "DK",
+   "m49": "208",
+   "name": "Denmark",
+   "capital": {
+    "name": "Copenhagen",
+    "lat": 55.6763,
+    "lng": 12.5681
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 6009169,
+   "birthRate": 9.5,
+   "births": 57087,
+   "weight": 0.00042527639613420203,
+   "sexRatio": 1.056
+  },
+  {
+   "iso3": "LSO",
+   "iso2": "LS",
+   "m49": "426",
+   "name": "Lesotho",
+   "capital": {
+    "name": "Maseru",
+    "lat": -29.5208,
+    "lng": 27.7167
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 2363325,
+   "birthRate": 23.762,
+   "births": 56157,
+   "weight": 0.0004183482505247847,
+   "sexRatio": 1.028
+  },
+  {
+   "iso3": "IRL",
+   "iso2": "IE",
+   "m49": "372",
+   "name": "Ireland",
+   "capital": {
+    "name": "Dublin",
+    "lat": 53.3441,
+    "lng": -6.26749
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 5475422,
+   "birthRate": 10,
+   "births": 54754,
+   "weight": 0.0004078964351591798,
+   "sexRatio": 1.056
+  },
+  {
+   "iso3": "NOR",
+   "iso2": "NO",
+   "m49": "578",
+   "name": "Norway",
+   "capital": {
+    "name": "Oslo",
+    "lat": 59.9138,
+    "lng": 10.7387
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 5610870,
+   "birthRate": 9.7,
+   "births": 54425,
+   "weight": 0.00040544551052961174,
+   "sexRatio": 1.061
+  },
+  {
+   "iso3": "BGR",
+   "iso2": "BG",
+   "m49": "100",
+   "name": "Bulgaria",
+   "capital": {
+    "name": "Sofia",
+    "lat": 42.7105,
+    "lng": 23.3238
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 6430284,
+   "birthRate": 8.3,
+   "births": 53371,
+   "weight": 0.0003975936121722721,
+   "sexRatio": 1.06
+  },
+  {
+   "iso3": "CRI",
+   "iso2": "CR",
+   "m49": "188",
+   "name": "Costa Rica",
+   "capital": {
+    "name": "San Jose",
+    "lat": 9.63701,
+    "lng": -84.0089
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 5152950,
+   "birthRate": 9.991,
+   "births": 51483,
+   "weight": 0.0003835287316232614,
+   "sexRatio": 1.046
+  },
+  {
+   "iso3": "KWT",
+   "iso2": "KW",
+   "m49": "414",
+   "name": "Kuwait",
+   "capital": {
+    "name": "Kuwait City",
+    "lat": 29.3721,
+    "lng": 47.9824
+   },
+   "wbRegion": "Middle East, North Africa, Afghanistan & Pakistan",
+   "twinRegion": "Asia",
+   "population": 4865298,
+   "birthRate": 10.02,
+   "births": 48750,
+   "weight": 0.00036316892307429623,
+   "sexRatio": 1.047
+  },
+  {
+   "iso3": "SVK",
+   "iso2": "SK",
+   "m49": "703",
+   "name": "Slovak Republic",
+   "capital": {
+    "name": "Bratislava",
+    "lat": 48.1484,
+    "lng": 17.1073
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 5414429,
+   "birthRate": 8.5,
+   "births": 46023,
+   "weight": 0.00034285381223894023,
+   "sexRatio": 1.055
+  },
+  {
+   "iso3": "SGP",
+   "iso2": "SG",
+   "m49": "702",
+   "name": "Singapore",
+   "capital": {
+    "name": "Singapore",
+    "lat": 1.28941,
+    "lng": 103.85
+   },
+   "wbRegion": "East Asia & Pacific",
+   "twinRegion": "Asia",
+   "population": 6111175,
+   "birthRate": 7.4,
+   "births": 45223,
+   "weight": 0.0003368941170910543,
+   "sexRatio": 1.06
+  },
+  {
+   "iso3": "GEO",
+   "iso2": "GE",
+   "m49": "268",
+   "name": "Georgia",
+   "capital": {
+    "name": "Tbilisi",
+    "lat": 41.71,
+    "lng": 44.793
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Asia",
+   "population": 3935766,
+   "birthRate": 11.289,
+   "births": 44431,
+   "weight": 0.0003309940188946473,
+   "sexRatio": 1.066
+  },
+  {
+   "iso3": "FIN",
+   "iso2": "FI",
+   "m49": "246",
+   "name": "Finland",
+   "capital": {
+    "name": "Helsinki",
+    "lat": 60.1608,
+    "lng": 24.9525
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 5644426,
+   "birthRate": 7.8,
+   "births": 44027,
+   "weight": 0.00032798437284496494,
+   "sexRatio": 1.052
+  },
+  {
+   "iso3": "HKG",
+   "iso2": "HK",
+   "m49": "344",
+   "name": "Hong Kong SAR, China",
+   "capital": {
+    "name": "",
+    "lat": 22.3964,
+    "lng": 114.109
+   },
+   "wbRegion": "East Asia & Pacific",
+   "twinRegion": "Asia",
+   "population": 7498900,
+   "birthRate": 4.9,
+   "births": 36745,
+   "weight": 0.00027373624776133365,
+   "sexRatio": 1.077
+  },
+  {
+   "iso3": "ARM",
+   "iso2": "AM",
+   "m49": "051",
+   "name": "Armenia",
+   "capital": {
+    "name": "Yerevan",
+    "lat": 40.1596,
+    "lng": 44.509
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Asia",
+   "population": 3086600,
+   "birthRate": 11.1,
+   "births": 34261,
+   "weight": 0.00025523139432714794,
+   "sexRatio": 1.083
+  },
+  {
+   "iso3": "URY",
+   "iso2": "UY",
+   "m49": "858",
+   "name": "Uruguay",
+   "capital": {
+    "name": "Montevideo",
+    "lat": -34.8941,
+    "lng": -56.0675
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 3384688,
+   "birthRate": 9.802,
+   "births": 33177,
+   "weight": 0.0002471560074017626,
+   "sexRatio": 1.055
+  },
+  {
+   "iso3": "JAM",
+   "iso2": "JM",
+   "m49": "388",
+   "name": "Jamaica",
+   "capital": {
+    "name": "Kingston",
+    "lat": 17.9927,
+    "lng": -76.792
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 2837077,
+   "birthRate": 11.45,
+   "births": 32485,
+   "weight": 0.00024200087109884128,
+   "sexRatio": 1.039
+  },
+  {
+   "iso3": "HRV",
+   "iso2": "HR",
+   "m49": "191",
+   "name": "Croatia",
+   "capital": {
+    "name": "Zagreb",
+    "lat": 45.8069,
+    "lng": 15.9614
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 3874993,
+   "birthRate": 8.3,
+   "births": 32162,
+   "weight": 0.00023959464418288237,
+   "sexRatio": 1.06
+  },
+  {
+   "iso3": "TLS",
+   "iso2": "TL",
+   "m49": "626",
+   "name": "Timor-Leste",
+   "capital": {
+    "name": "Dili",
+    "lat": -8.56667,
+    "lng": 125.567
+   },
+   "wbRegion": "East Asia & Pacific",
+   "twinRegion": "Asia",
+   "population": 1418517,
+   "birthRate": 21.768,
+   "births": 30878,
+   "weight": 0.00023002933347052553,
+   "sexRatio": 1.071
+  },
+  {
+   "iso3": "SWZ",
+   "iso2": "SZ",
+   "m49": "748",
+   "name": "Eswatini",
+   "capital": {
+    "name": "Mbabane",
+    "lat": -26.5225,
+    "lng": 31.4659
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 1256174,
+   "birthRate": 23.648,
+   "births": 29706,
+   "weight": 0.00022129838007887268,
+   "sexRatio": 1.029
+  },
+  {
+   "iso3": "QAT",
+   "iso2": "QA",
+   "m49": "634",
+   "name": "Qatar",
+   "capital": {
+    "name": "Doha",
+    "lat": 25.2948,
+    "lng": 51.5082
+   },
+   "wbRegion": "Middle East, North Africa, Afghanistan & Pakistan",
+   "twinRegion": "Asia",
+   "population": 2873401,
+   "birthRate": 9.524,
+   "births": 27366,
+   "weight": 0.00020386627177130647,
+   "sexRatio": 1.041
+  },
+  {
+   "iso3": "MDA",
+   "iso2": "MD",
+   "m49": "498",
+   "name": "Moldova",
+   "capital": {
+    "name": "Chisinau",
+    "lat": 47.0167,
+    "lng": 28.8497
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 2377108,
+   "birthRate": 10.59,
+   "births": 25174,
+   "weight": 0.00018753670706609914,
+   "sexRatio": 1.062
+  },
+  {
+   "iso3": "COM",
+   "iso2": "KM",
+   "m49": "174",
+   "name": "Comoros",
+   "capital": {
+    "name": "Moroni",
+    "lat": -11.6986,
+    "lng": 43.2418
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 882847,
+   "birthRate": 28.232,
+   "births": 24925,
+   "weight": 0.00018568175195131966,
+   "sexRatio": 1.032
+  },
+  {
+   "iso3": "DJI",
+   "iso2": "DJ",
+   "m49": "262",
+   "name": "Djibouti",
+   "capital": {
+    "name": "Djibouti",
+    "lat": 11.5806,
+    "lng": 43.1425
+   },
+   "wbRegion": "Middle East, North Africa, Afghanistan & Pakistan",
+   "twinRegion": "Africa",
+   "population": 1184076,
+   "birthRate": 20.931,
+   "births": 24784,
+   "weight": 0.00018463135568150477,
+   "sexRatio": 1.037
+  },
+  {
+   "iso3": "BIH",
+   "iso2": "BA",
+   "m49": "070",
+   "name": "Bosnia and Herzegovina",
+   "capital": {
+    "name": "Sarajevo",
+    "lat": 43.8607,
+    "lng": 18.4214
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 3140095,
+   "birthRate": 7.72,
+   "births": 24242,
+   "weight": 0.0001805936622188121,
+   "sexRatio": 1.067
+  },
+  {
+   "iso3": "ALB",
+   "iso2": "AL",
+   "m49": "008",
+   "name": "Albania",
+   "capital": {
+    "name": "Tirane",
+    "lat": 41.3317,
+    "lng": 19.8172
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 2349622,
+   "birthRate": 10.131,
+   "births": 23804,
+   "weight": 0.00017733072912534456,
+   "sexRatio": 1.068
+  },
+  {
+   "iso3": "SLB",
+   "iso2": "SB",
+   "m49": "090",
+   "name": "Solomon Islands",
+   "capital": {
+    "name": "Honiara",
+    "lat": -9.42676,
+    "lng": 159.949
+   },
+   "wbRegion": "East Asia & Pacific",
+   "twinRegion": "Oceania",
+   "population": 838645,
+   "birthRate": 26.707,
+   "births": 22398,
+   "weight": 0.00016685656490293512,
+   "sexRatio": 1.07
+  },
+  {
+   "iso3": "BHR",
+   "iso2": "BH",
+   "m49": "048",
+   "name": "Bahrain",
+   "capital": {
+    "name": "Manama",
+    "lat": 26.1921,
+    "lng": 50.5354
+   },
+   "wbRegion": "Middle East, North Africa, Afghanistan & Pakistan",
+   "twinRegion": "Asia",
+   "population": 1603260,
+   "birthRate": 12.033,
+   "births": 19292,
+   "weight": 0.00014371804849126817,
+   "sexRatio": 1.038
+  },
+  {
+   "iso3": "LTU",
+   "iso2": "LT",
+   "m49": "440",
+   "name": "Lithuania",
+   "capital": {
+    "name": "Vilnius",
+    "lat": 54.6896,
+    "lng": 25.2799
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 2889128,
+   "birthRate": 6.6,
+   "births": 19068,
+   "weight": 0.0001420493338498601,
+   "sexRatio": 1.052
+  },
+  {
+   "iso3": "XKX",
+   "iso2": "XK",
+   "m49": null,
+   "name": "Kosovo",
+   "capital": {
+    "name": "Pristina",
+    "lat": 42.565,
+    "lng": 20.926
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 1583956,
+   "birthRate": 11.852,
+   "births": 18773,
+   "weight": 0.00013985169626407718,
+   "sexRatio": 1.069
+  },
+  {
+   "iso3": "PRI",
+   "iso2": "PR",
+   "m49": "630",
+   "name": "Puerto Rico (US)",
+   "capital": {
+    "name": "San Juan",
+    "lat": 18.23,
+    "lng": -66
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 3184835,
+   "birthRate": 5.7,
+   "births": 18154,
+   "weight": 0.0001352403821434005,
+   "sexRatio": 1.052
+  },
+  {
+   "iso3": "SVN",
+   "iso2": "SI",
+   "m49": "705",
+   "name": "Slovenia",
+   "capital": {
+    "name": "Ljubljana",
+    "lat": 46.0546,
+    "lng": 14.5044
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 2132979,
+   "birthRate": 7.9,
+   "births": 16851,
+   "weight": 0.00012553352867128136,
+   "sexRatio": 1.063
+  },
+  {
+   "iso3": "FJI",
+   "iso2": "FJ",
+   "m49": "242",
+   "name": "Fiji",
+   "capital": {
+    "name": "Suva",
+    "lat": -18.1149,
+    "lng": 178.399
+   },
+   "wbRegion": "East Asia & Pacific",
+   "twinRegion": "Oceania",
+   "population": 933154,
+   "birthRate": 17.864,
+   "births": 16670,
+   "weight": 0.00012418514764407217,
+   "sexRatio": 1.071
+  },
+  {
+   "iso3": "GUY",
+   "iso2": "GY",
+   "m49": "328",
+   "name": "Guyana",
+   "capital": {
+    "name": "Georgetown",
+    "lat": 6.80461,
+    "lng": -58.1548
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 835986,
+   "birthRate": 19.883,
+   "births": 16622,
+   "weight": 0.000123827565935199,
+   "sexRatio": 1.037
+  },
+  {
+   "iso3": "MKD",
+   "iso2": "MK",
+   "m49": "807",
+   "name": "North Macedonia",
+   "capital": {
+    "name": "Skopje",
+    "lat": 42.0024,
+    "lng": 21.4361
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 1820509,
+   "birthRate": 8.8,
+   "births": 16020,
+   "weight": 0.00011934289533641488,
+   "sexRatio": 1.076
+  },
+  {
+   "iso3": "TTO",
+   "iso2": "TT",
+   "m49": "780",
+   "name": "Trinidad and Tobago",
+   "capital": {
+    "name": "Port-of-Spain",
+    "lat": 10.6596,
+    "lng": -61.4789
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 1367764,
+   "birthRate": 10.543,
+   "births": 14420,
+   "weight": 0.00010742350504064311,
+   "sexRatio": 1.04
+  },
+  {
+   "iso3": "CYP",
+   "iso2": "CY",
+   "m49": "196",
+   "name": "Cyprus",
+   "capital": {
+    "name": "Nicosia",
+    "lat": 35.1676,
+    "lng": 33.3736
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Asia",
+   "population": 1370754,
+   "birthRate": 10.517,
+   "births": 14416,
+   "weight": 0.00010739370656490368,
+   "sexRatio": 1.065
+  },
+  {
+   "iso3": "MUS",
+   "iso2": "MU",
+   "m49": "480",
+   "name": "Mauritius",
+   "capital": {
+    "name": "Port Louis",
+    "lat": -20.1605,
+    "lng": 57.4977
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 1243741,
+   "birthRate": 10.3,
+   "births": 12811,
+   "weight": 0.00009543706817445762,
+   "sexRatio": 1.035
+  },
+  {
+   "iso3": "LVA",
+   "iso2": "LV",
+   "m49": "428",
+   "name": "Latvia",
+   "capital": {
+    "name": "Riga",
+    "lat": 56.9465,
+    "lng": 24.1048
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 1852831,
+   "birthRate": 6.9,
+   "births": 12785,
+   "weight": 0.00009524337808215133,
+   "sexRatio": 1.063
+  },
+  {
+   "iso3": "SUR",
+   "iso2": "SR",
+   "m49": "740",
+   "name": "Suriname",
+   "capital": {
+    "name": "Paramaribo",
+    "lat": 5.8232,
+    "lng": -55.1679
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 639850,
+   "birthRate": 17.152,
+   "births": 10975,
+   "weight": 0.00008175956781005951,
+   "sexRatio": 1.04
+  },
+  {
+   "iso3": "BTN",
+   "iso2": "BT",
+   "m49": "064",
+   "name": "Bhutan",
+   "capital": {
+    "name": "Thimphu",
+    "lat": 27.5768,
+    "lng": 89.6177
+   },
+   "wbRegion": "South Asia",
+   "twinRegion": "Asia",
+   "population": 796682,
+   "birthRate": 12.525,
+   "births": 9978,
+   "weight": 0.00007433229773200673,
+   "sexRatio": 1.048
+  },
+  {
+   "iso3": "EST",
+   "iso2": "EE",
+   "m49": "233",
+   "name": "Estonia",
+   "capital": {
+    "name": "Tallinn",
+    "lat": 59.4392,
+    "lng": 24.7586
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 1365370,
+   "birthRate": 7.1,
+   "births": 9694,
+   "weight": 0.00007221660595450723,
+   "sexRatio": 1.061
+  },
+  {
+   "iso3": "VUT",
+   "iso2": "VU",
+   "m49": "548",
+   "name": "Vanuatu",
+   "capital": {
+    "name": "Port-Vila",
+    "lat": -17.7404,
+    "lng": 168.321
+   },
+   "wbRegion": "East Asia & Pacific",
+   "twinRegion": "Oceania",
+   "population": 335169,
+   "birthRate": 27.651,
+   "births": 9268,
+   "weight": 0.00006904306828825799,
+   "sexRatio": 1.07
+  },
+  {
+   "iso3": "BLZ",
+   "iso2": "BZ",
+   "m49": "084",
+   "name": "Belize",
+   "capital": {
+    "name": "Belmopan",
+    "lat": 17.2534,
+    "lng": -88.7713
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 422924,
+   "birthRate": 18.051,
+   "births": 7634,
+   "weight": 0.000056870390948701075,
+   "sexRatio": 1.051
+  },
+  {
+   "iso3": "MNE",
+   "iso2": "ME",
+   "m49": "499",
+   "name": "Montenegro",
+   "capital": {
+    "name": "Podgorica",
+    "lat": 42.4602,
+    "lng": 19.2595
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 623115,
+   "birthRate": 11.2,
+   "births": 6979,
+   "weight": 0.000051990890546369505,
+   "sexRatio": 1.067
+  },
+  {
+   "iso3": "STP",
+   "iso2": "ST",
+   "m49": "678",
+   "name": "Sao Tome and Principe",
+   "capital": {
+    "name": "Sao Tome",
+    "lat": 0.20618,
+    "lng": 6.6071
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 240254,
+   "birthRate": 28.094,
+   "births": 6750,
+   "weight": 0.00005028492781028717,
+   "sexRatio": 1.027
+  },
+  {
+   "iso3": "LUX",
+   "iso2": "LU",
+   "m49": "442",
+   "name": "Luxembourg",
+   "capital": {
+    "name": "Luxembourg",
+    "lat": 49.61,
+    "lng": 6.1296
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 686466,
+   "birthRate": 9.5,
+   "births": 6521,
+   "weight": 0.00004857896507420484,
+   "sexRatio": 1.053
+  },
+  {
+   "iso3": "CPV",
+   "iso2": "CV",
+   "m49": "132",
+   "name": "Cabo Verde",
+   "capital": {
+    "name": "Praia",
+    "lat": 14.9218,
+    "lng": -23.5087
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 527326,
+   "birthRate": 12.222,
+   "births": 6445,
+   "weight": 0.000048012794035155675,
+   "sexRatio": 1.033
+  },
+  {
+   "iso3": "BRN",
+   "iso2": "BN",
+   "m49": "096",
+   "name": "Brunei Darussalam",
+   "capital": {
+    "name": "Bandar Seri Begawan",
+    "lat": 4.94199,
+    "lng": 114.946
+   },
+   "wbRegion": "East Asia & Pacific",
+   "twinRegion": "Asia",
+   "population": 466330,
+   "birthRate": 13.328,
+   "births": 6215,
+   "weight": 0.00004629938168013848,
+   "sexRatio": 1.076
+  },
+  {
+   "iso3": "MDV",
+   "iso2": "MV",
+   "m49": "462",
+   "name": "Maldives",
+   "capital": {
+    "name": "Male",
+    "lat": 4.1742,
+    "lng": 73.5109
+   },
+   "wbRegion": "South Asia",
+   "twinRegion": "Asia",
+   "population": 529676,
+   "birthRate": 10.587,
+   "births": 5608,
+   "weight": 0.000041777462986680065,
+   "sexRatio": 1.051
+  },
+  {
+   "iso3": "WSM",
+   "iso2": "WS",
+   "m49": "882",
+   "name": "Samoa",
+   "capital": {
+    "name": "Apia",
+    "lat": -13.8314,
+    "lng": -171.752
+   },
+   "wbRegion": "East Asia & Pacific",
+   "twinRegion": "Oceania",
+   "population": 219306,
+   "birthRate": 24.969,
+   "births": 5476,
+   "weight": 0.00004079411328727889,
+   "sexRatio": 1.076
+  },
+  {
+   "iso3": "MLT",
+   "iso2": "MT",
+   "m49": "470",
+   "name": "Malta",
+   "capital": {
+    "name": "Valletta",
+    "lat": 35.9042,
+    "lng": 14.5189
+   },
+   "wbRegion": "Middle East, North Africa, Afghanistan & Pakistan",
+   "twinRegion": "Europe",
+   "population": 581252,
+   "birthRate": 7.7,
+   "births": 4476,
+   "weight": 0.00003334449435242154,
+   "sexRatio": 1.068
+  },
+  {
+   "iso3": "ISL",
+   "iso2": "IS",
+   "m49": "352",
+   "name": "Iceland",
+   "capital": {
+    "name": "Reykjavik",
+    "lat": 64.1353,
+    "lng": -21.8952
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 391884,
+   "birthRate": 11.2,
+   "births": 4389,
+   "weight": 0.00003269637750508895,
+   "sexRatio": 1.059
+  },
+  {
+   "iso3": "BHS",
+   "iso2": "BS",
+   "m49": "044",
+   "name": "Bahamas, The",
+   "capital": {
+    "name": "Nassau",
+    "lat": 25.0661,
+    "lng": -77.339
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 403033,
+   "birthRate": 10.817,
+   "births": 4360,
+   "weight": 0.00003248033855597808,
+   "sexRatio": 1.028
+  },
+  {
+   "iso3": "NCL",
+   "iso2": "NC",
+   "m49": "540",
+   "name": "New Caledonia",
+   "capital": {
+    "name": "Noum'ea",
+    "lat": -22.2677,
+    "lng": 166.464
+   },
+   "wbRegion": "East Asia & Pacific",
+   "twinRegion": "Oceania",
+   "population": 295333,
+   "birthRate": 14.03,
+   "births": 4144,
+   "weight": 0.000030871220866048896,
+   "sexRatio": 1.059
+  },
+  {
+   "iso3": "MAC",
+   "iso2": "MO",
+   "m49": "446",
+   "name": "Macao SAR, China",
+   "capital": {
+    "name": "",
+    "lat": 22.1667,
+    "lng": 113.55
+   },
+   "wbRegion": "East Asia & Pacific",
+   "twinRegion": "Asia",
+   "population": 685900,
+   "birthRate": 5.3,
+   "births": 3635,
+   "weight": 0.000027079364828206497,
+   "sexRatio": 1.079
+  },
+  {
+   "iso3": "KIR",
+   "iso2": "KI",
+   "m49": "296",
+   "name": "Kiribati",
+   "capital": {
+    "name": "Tarawa",
+    "lat": 1.32905,
+    "lng": 172.979
+   },
+   "wbRegion": "East Asia & Pacific",
+   "twinRegion": "Oceania",
+   "population": 136488,
+   "birthRate": 25.309,
+   "births": 3454,
+   "weight": 0.000025730983800997315,
+   "sexRatio": 1.071
+  },
+  {
+   "iso3": "BRB",
+   "iso2": "BB",
+   "m49": "052",
+   "name": "Barbados",
+   "capital": {
+    "name": "Bridgetown",
+    "lat": 13.0935,
+    "lng": -59.6105
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 282623,
+   "birthRate": 11.117,
+   "births": 3142,
+   "weight": 0.00002340670269332182,
+   "sexRatio": 1.035
+  },
+  {
+   "iso3": "PYF",
+   "iso2": "PF",
+   "m49": "258",
+   "name": "French Polynesia",
+   "capital": {
+    "name": "Papeete",
+    "lat": -17.535,
+    "lng": -149.57
+   },
+   "wbRegion": "East Asia & Pacific",
+   "twinRegion": "Oceania",
+   "population": 282465,
+   "birthRate": 10.688,
+   "births": 3019,
+   "weight": 0.000022490399564334364,
+   "sexRatio": 1.059
+  },
+  {
+   "iso3": "GUM",
+   "iso2": "GU",
+   "m49": "316",
+   "name": "Guam",
+   "capital": {
+    "name": "Agana",
+    "lat": 13.4443,
+    "lng": 144.794
+   },
+   "wbRegion": "East Asia & Pacific",
+   "twinRegion": "Oceania",
+   "population": 168999,
+   "birthRate": 17.342,
+   "births": 2931,
+   "weight": 0.000021834833098066917,
+   "sexRatio": 1.07
+  },
+  {
+   "iso3": "FSM",
+   "iso2": "FM",
+   "m49": "583",
+   "name": "Micronesia, Fed. Sts.",
+   "capital": {
+    "name": "Palikir",
+    "lat": 6.91771,
+    "lng": 158.185
+   },
+   "wbRegion": "East Asia & Pacific",
+   "twinRegion": "Oceania",
+   "population": 113683,
+   "birthRate": 22.318,
+   "births": 2537,
+   "weight": 0.000018899683237733117,
+   "sexRatio": 1.07
+  },
+  {
+   "iso3": "TON",
+   "iso2": "TO",
+   "m49": "776",
+   "name": "Tonga",
+   "capital": {
+    "name": "Nuku'alofa",
+    "lat": -21.136,
+    "lng": -175.216
+   },
+   "wbRegion": "East Asia & Pacific",
+   "twinRegion": "Oceania",
+   "population": 103742,
+   "birthRate": 23.04,
+   "births": 2390,
+   "weight": 0.000017804589254309088,
+   "sexRatio": 1.081
+  },
+  {
+   "iso3": "LCA",
+   "iso2": "LC",
+   "m49": "662",
+   "name": "St. Lucia",
+   "capital": {
+    "name": "Castries",
+    "lat": 14,
+    "lng": -60.9832
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 180149,
+   "birthRate": 11.209,
+   "births": 2019,
+   "weight": 0.000015040780629477007,
+   "sexRatio": 1.031
+  },
+  {
+   "iso3": "CHI",
+   "iso2": "JG",
+   "m49": null,
+   "name": "Channel Islands",
+   "capital": {
+    "name": "St Helier",
+    "lat": 49.186,
+    "lng": -2.106
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 168466,
+   "birthRate": 8.2,
+   "births": 1381,
+   "weight": 0.000010287923749038011,
+   "sexRatio": 1.054
+  },
+  {
+   "iso3": "SYC",
+   "iso2": "SC",
+   "m49": "690",
+   "name": "Seychelles",
+   "capital": {
+    "name": "Victoria",
+    "lat": -4.6309,
+    "lng": 55.4466
+   },
+   "wbRegion": "Sub-Saharan Africa ",
+   "twinRegion": "Africa",
+   "population": 122730,
+   "birthRate": 11,
+   "births": 1350,
+   "weight": 0.000010056985562057434,
+   "sexRatio": 1.036
+  },
+  {
+   "iso3": "GRD",
+   "iso2": "GD",
+   "m49": "308",
+   "name": "Grenada",
+   "capital": {
+    "name": "Saint George's",
+    "lat": 12.0653,
+    "lng": -61.7449
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 117303,
+   "birthRate": 11.477,
+   "births": 1346,
+   "weight": 0.000010027187086318004,
+   "sexRatio": 1.039
+  },
+  {
+   "iso3": "VCT",
+   "iso2": "VC",
+   "m49": "670",
+   "name": "St. Vincent and the Grenadines",
+   "capital": {
+    "name": "Kingstown",
+    "lat": 13.2035,
+    "lng": -61.2653
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 99924,
+   "birthRate": 11.955,
+   "births": 1195,
+   "weight": 0.000008902294627154544,
+   "sexRatio": 1.033
+  },
+  {
+   "iso3": "VIR",
+   "iso2": "VI",
+   "m49": "850",
+   "name": "Virgin Islands (U.S.)",
+   "capital": {
+    "name": "Charlotte Amalie",
+    "lat": 18.3358,
+    "lng": -64.8963
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 103792,
+   "birthRate": 11.1,
+   "births": 1152,
+   "weight": 0.000008581961012955677,
+   "sexRatio": 1.039
+  },
+  {
+   "iso3": "CUW",
+   "iso2": "CW",
+   "m49": "531",
+   "name": "Curacao",
+   "capital": {
+    "name": "Willemstad",
+    "lat": 12.108,
+    "lng": -68.934
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 157060,
+   "birthRate": 7.2,
+   "births": 1131,
+   "weight": 0.000008425519015323673,
+   "sexRatio": 1.047
+  },
+  {
+   "iso3": "ATG",
+   "iso2": "AG",
+   "m49": "028",
+   "name": "Antigua and Barbuda",
+   "capital": {
+    "name": "Saint John's",
+    "lat": 17.1175,
+    "lng": -61.8456
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 94209,
+   "birthRate": 11.747,
+   "births": 1107,
+   "weight": 0.000008246728160887097,
+   "sexRatio": 1.032
+  },
+  {
+   "iso3": "CYM",
+   "iso2": "KY",
+   "m49": "136",
+   "name": "Cayman Islands",
+   "capital": {
+    "name": "George Town",
+    "lat": 19.3022,
+    "lng": -81.3857
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 75844,
+   "birthRate": 11.56,
+   "births": 877,
+   "weight": 0.000006533315805869903,
+   "sexRatio": 1.036
+  },
+  {
+   "iso3": "ABW",
+   "iso2": "AW",
+   "m49": "533",
+   "name": "Aruba",
+   "capital": {
+    "name": "Oranjestad",
+    "lat": 12.5167,
+    "lng": -70.0167
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 109545,
+   "birthRate": 7.593,
+   "births": 832,
+   "weight": 0.000006198082953801322,
+   "sexRatio": 1.043
+  },
+  {
+   "iso3": "MHL",
+   "iso2": "MH",
+   "m49": "584",
+   "name": "Marshall Islands",
+   "capital": {
+    "name": "Majuro",
+    "lat": 7.11046,
+    "lng": 171.135
+   },
+   "wbRegion": "East Asia & Pacific",
+   "twinRegion": "Oceania",
+   "population": 36282,
+   "birthRate": 20.087,
+   "births": 729,
+   "weight": 0.000005430772203511014,
+   "sexRatio": 1.07
+  },
+  {
+   "iso3": "DMA",
+   "iso2": "DM",
+   "m49": "212",
+   "name": "Dominica",
+   "capital": {
+    "name": "Roseau",
+    "lat": 15.2976,
+    "lng": -61.39
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 65871,
+   "birthRate": 10.98,
+   "births": 723,
+   "weight": 0.00000538607448990187,
+   "sexRatio": 1.035
+  },
+  {
+   "iso3": "IMN",
+   "iso2": "IM",
+   "m49": "833",
+   "name": "Isle of Man",
+   "capital": {
+    "name": "Douglas",
+    "lat": 54.1509,
+    "lng": -4.47928
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 84118,
+   "birthRate": 8.277,
+   "births": 696,
+   "weight": 0.000005184934778660721,
+   "sexRatio": 1.05
+  },
+  {
+   "iso3": "ASM",
+   "iso2": "AS",
+   "m49": "016",
+   "name": "American Samoa",
+   "capital": {
+    "name": "Pago Pago",
+    "lat": -14.2846,
+    "lng": -170.691
+   },
+   "wbRegion": "East Asia & Pacific",
+   "twinRegion": "Oceania",
+   "population": 46029,
+   "birthRate": 14.994,
+   "births": 690,
+   "weight": 0.000005140237065051577,
+   "sexRatio": 1.06
+  },
+  {
+   "iso3": "GRL",
+   "iso2": "GL",
+   "m49": "304",
+   "name": "Greenland",
+   "capital": {
+    "name": "Nuuk",
+    "lat": 64.1836,
+    "lng": -51.7214
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "North America",
+   "population": 56831,
+   "birthRate": 12,
+   "births": 682,
+   "weight": 0.000005080640113572718,
+   "sexRatio": 1.05
+  },
+  {
+   "iso3": "FRO",
+   "iso2": "FO",
+   "m49": "234",
+   "name": "Faroe Islands",
+   "capital": {
+    "name": "Torshavn",
+    "lat": 61.8926,
+    "lng": -6.91181
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 54862,
+   "birthRate": 10.8,
+   "births": 593,
+   "weight": 0.000004417624028370414,
+   "sexRatio": 1.067
+  },
+  {
+   "iso3": "AND",
+   "iso2": "AD",
+   "m49": "020",
+   "name": "Andorra",
+   "capital": {
+    "name": "Andorra la Vella",
+    "lat": 42.5075,
+    "lng": 1.5218
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 82904,
+   "birthRate": 6.852,
+   "births": 568,
+   "weight": 0.00000423138355499898,
+   "sexRatio": 1.063
+  },
+  {
+   "iso3": "KNA",
+   "iso2": "KN",
+   "m49": "659",
+   "name": "St. Kitts and Nevis",
+   "capital": {
+    "name": "Basseterre",
+    "lat": 17.3,
+    "lng": -62.7309
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 46922,
+   "birthRate": 11.741,
+   "births": 551,
+   "weight": 0.000004104740033106405,
+   "sexRatio": 1.037
+  },
+  {
+   "iso3": "MNP",
+   "iso2": "MP",
+   "m49": "580",
+   "name": "Northern Mariana Islands",
+   "capital": {
+    "name": "Saipan",
+    "lat": 15.1935,
+    "lng": 145.765
+   },
+   "wbRegion": "East Asia & Pacific",
+   "twinRegion": "Oceania",
+   "population": 43541,
+   "birthRate": 12.107,
+   "births": 527,
+   "weight": 0.000003925949178669828,
+   "sexRatio": 1.151
+  },
+  {
+   "iso3": "BMU",
+   "iso2": "BM",
+   "m49": "060",
+   "name": "Bermuda",
+   "capital": {
+    "name": "Hamilton",
+    "lat": 32.3293,
+    "lng": -64.706
+   },
+   "wbRegion": "North America",
+   "twinRegion": "North America",
+   "population": 64555,
+   "birthRate": 7.92,
+   "births": 511,
+   "weight": 0.00000380675527571211,
+   "sexRatio": 1.04
+  },
+  {
+   "iso3": "TCA",
+   "iso2": "TC",
+   "m49": "796",
+   "name": "Turks and Caicos Islands",
+   "capital": {
+    "name": "Grand Turk",
+    "lat": 21.4602778,
+    "lng": -71.141389
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 46855,
+   "birthRate": 10.539,
+   "births": 494,
+   "weight": 0.000003680111753819535,
+   "sexRatio": 1.049
+  },
+  {
+   "iso3": "GIB",
+   "iso2": "GI",
+   "m49": "292",
+   "name": "Gibraltar",
+   "capital": {
+    "name": "Gibraltar",
+    "lat": 36.141,
+    "lng": -5.354
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 40126,
+   "birthRate": 12.205,
+   "births": 490,
+   "weight": 0.0000036503132780801057,
+   "sexRatio": 1.065
+  },
+  {
+   "iso3": "SXM",
+   "iso2": "SX",
+   "m49": "534",
+   "name": "Sint Maarten (Dutch part)",
+   "capital": {
+    "name": "Philipsburg",
+    "lat": 18.026,
+    "lng": -63.046
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 43923,
+   "birthRate": 9.085,
+   "births": 399,
+   "weight": 0.000002972397955008086,
+   "sexRatio": 1.039
+  },
+  {
+   "iso3": "MAF",
+   "iso2": "MF",
+   "m49": "663",
+   "name": "St. Martin (French part)",
+   "capital": {
+    "name": "Marigot",
+    "lat": 18.068,
+    "lng": -63.083
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 24941,
+   "birthRate": 15.045,
+   "births": 375,
+   "weight": 0.0000027936071005715094,
+   "sexRatio": 1.04
+  },
+  {
+   "iso3": "MCO",
+   "iso2": "MC",
+   "m49": "492",
+   "name": "Monaco",
+   "capital": {
+    "name": "Monaco",
+    "lat": 43.7325,
+    "lng": 7.41891
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 38341,
+   "birthRate": 9.558,
+   "births": 366,
+   "weight": 0.0000027265605301577934,
+   "sexRatio": 1.049
+  },
+  {
+   "iso3": "LIE",
+   "iso2": "LI",
+   "m49": "438",
+   "name": "Liechtenstein",
+   "capital": {
+    "name": "Vaduz",
+    "lat": 47.1411,
+    "lng": 9.52148
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 41057,
+   "birthRate": 8.4,
+   "births": 345,
+   "weight": 0.0000025701185325257886,
+   "sexRatio": 1.163
+  },
+  {
+   "iso3": "VGB",
+   "iso2": "VG",
+   "m49": "092",
+   "name": "British Virgin Islands",
+   "capital": {
+    "name": "Road Town",
+    "lat": 18.431389,
+    "lng": -64.623056
+   },
+   "wbRegion": "Latin America & Caribbean ",
+   "twinRegion": "South America",
+   "population": 39732,
+   "birthRate": 8.218,
+   "births": 327,
+   "weight": 0.000002436025391698356,
+   "sexRatio": 1.053
+  },
+  {
+   "iso3": "NRU",
+   "iso2": "NR",
+   "m49": "520",
+   "name": "Naoero",
+   "capital": {
+    "name": "Yaren District",
+    "lat": -0.5477,
+    "lng": 166.920867
+   },
+   "wbRegion": "East Asia & Pacific",
+   "twinRegion": "Oceania",
+   "population": 12025,
+   "birthRate": 24.562,
+   "births": 295,
+   "weight": 0.000002197637585782921,
+   "sexRatio": 1.072
+  },
+  {
+   "iso3": "TUV",
+   "iso2": "TV",
+   "m49": "798",
+   "name": "Tuvalu",
+   "capital": {
+    "name": "Funafuti",
+    "lat": -8.6314877,
+    "lng": 179.089567
+   },
+   "wbRegion": "East Asia & Pacific",
+   "twinRegion": "Oceania",
+   "population": 9492,
+   "birthRate": 21.969,
+   "births": 209,
+   "weight": 0.0000015569703573851878,
+   "sexRatio": 1.07
+  },
+  {
+   "iso3": "PLW",
+   "iso2": "PW",
+   "m49": "585",
+   "name": "Palau",
+   "capital": {
+    "name": "Koror",
+    "lat": 7.34194,
+    "lng": 134.479
+   },
+   "wbRegion": "East Asia & Pacific",
+   "twinRegion": "Oceania",
+   "population": 17663,
+   "birthRate": 10.687,
+   "births": 189,
+   "weight": 0.0000014079779786880407,
+   "sexRatio": 1.077
+  },
+  {
+   "iso3": "SMR",
+   "iso2": "SM",
+   "m49": "674",
+   "name": "San Marino",
+   "capital": {
+    "name": "San Marino",
+    "lat": 43.9322,
+    "lng": 12.4486
+   },
+   "wbRegion": "Europe & Central Asia",
+   "twinRegion": "Europe",
+   "population": 34109,
+   "birthRate": 4.2,
+   "births": 143,
+   "weight": 0.0000010652955076846022,
+   "sexRatio": 1.065
+  }
+ ]
+}

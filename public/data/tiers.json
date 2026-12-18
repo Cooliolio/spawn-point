@@ -1,0 +1,61 @@
+{
+ "gameVersion": "3+bf5749c2e8",
+ "generatedAt": "2026-12-18T14:24:04.650Z",
+ "lives": 100000,
+ "modes": {
+  "arcade": {
+   "thresholds": {
+    "uncommon": 13.4,
+    "rare": 14,
+    "epic": 14.8,
+    "legendary": 15.7
+   },
+   "shares": {
+    "common": 0.4874,
+    "uncommon": 0.3008,
+    "rare": 0.1553,
+    "epic": 0.046,
+    "legendary": 0.0105
+   },
+   "percentiles": {
+    "p0": 12.1,
+    "p1": 12.1,
+    "p10": 12.2,
+    "p25": 12.8,
+    "p50": 13.4,
+    "p75": 13.9,
+    "p90": 14.4,
+    "p99": 15.7,
+    "p99.9": 16.9,
+    "max": 19.1
+   }
+  },
+  "normal": {
+   "thresholds": {
+    "uncommon": 13.4,
+    "rare": 14,
+    "epic": 14.8,
+    "legendary": 15.7
+   },
+   "shares": {
+    "common": 0.4874,
+    "uncommon": 0.3008,
+    "rare": 0.1553,
+    "epic": 0.046,
+    "legendary": 0.0105
+   },
+   "percentiles": {
+    "p0": 12.1,
+    "p1": 12.1,
+    "p10": 12.2,
+    "p25": 12.8,
+    "p50": 13.4,
+    "p75": 13.9,
+    "p90": 14.4,
+    "p99": 15.7,
+    "p99.9": 16.9,
+    "max": 19.1
+   }
+  }
+ }
+}

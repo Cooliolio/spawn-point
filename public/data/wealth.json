@@ -1,0 +1,3102 @@
+{
+ "year": 2024,
+ "pppVersion": "2021",
+ "pipVersion": "20260922_2021_01_02_PROD",
+ "unit": "income or consumption per person per day, 2021 PPP dollars",
+ "note": "Each country's household survey distribution (income in some countries, consumption in others) is cut at global lines. Top 10% and top 1% lines are the world's 90th and 99th percentiles in PIP for the same year. Surveys miss the very richest households, so the top classes are conservative. Newborns use their country's whole-population distribution.",
+ "globalMedian": 9.2,
+ "classes": [
+  {
+   "id": "extreme",
+   "name": "Extreme poverty",
+   "from": null,
+   "to": 3,
+   "globalShare": 0.1012,
+   "basis": "below the World Bank's international poverty line"
+  },
+  {
+   "id": "low",
+   "name": "Low income",
+   "from": 3,
+   "to": 8.3,
+   "globalShare": 0.3604,
+   "basis": "below the World Bank's poverty line for upper-middle-income countries"
+  },
+  {
+   "id": "middle",
+   "name": "Middle",
+   "from": 8.3,
+   "to": 28,
+   "globalShare": 0.3324,
+   "basis": "below the World Bank's prosperity standard"
+  },
+  {
+   "id": "upper",
+   "name": "Upper-middle",
+   "from": 28,
+   "to": 54,
+   "globalShare": 0.1059,
+   "basis": "above the World Bank's prosperity standard"
+  },
+  {
+   "id": "top10",
+   "name": "Global top 10%",
+   "from": 54,
+   "to": 162,
+   "globalShare": 0.09,
+   "basis": "the richest 10% of the world"
+  },
+  {
+   "id": "top1",
+   "name": "Global top 1%",
+   "from": 162,
+   "to": null,
+   "globalShare": 0.0101,
+   "basis": "the richest 1% of the world"
+  }
+ ],
+ "countries": {
+  "IND": {
+   "probs": [
+    0.0229,
+    0.7649,
+    0.2104,
+    0.0017,
+    0.0001,
+    0
+   ],
+   "median": 6.04,
+   "mean": 6.77,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "CHN": {
+   "probs": [
+    0,
+    0.1654,
+    0.6718,
+    0.1294,
+    0.0332,
+    0.0002
+   ],
+   "median": 14.92,
+   "mean": 19.1,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "NGA": {
+   "probs": [
+    0.4089,
+    0.5171,
+    0.0731,
+    0.0005,
+    0.0003,
+    0.0001
+   ],
+   "median": 3.44,
+   "mean": 4.22,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "PAK": {
+   "probs": [
+    0.2232,
+    0.6488,
+    0.1222,
+    0.0048,
+    0.001,
+    0
+   ],
+   "median": 4.33,
+   "mean": 5.43,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "COD": {
+   "probs": [
+    0.8234,
+    0.152,
+    0.023,
+    0.0014,
+    0.0002,
+    0
+   ],
+   "median": 1.48,
+   "mean": 2.19,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "IDN": {
+   "probs": [
+    0.054,
+    0.6272,
+    0.2984,
+    0.0172,
+    0.0031,
+    0.0001
+   ],
+   "median": 6.34,
+   "mean": 8.26,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "ETH": {
+   "probs": [
+    0.3212,
+    0.594,
+    0.0838,
+    0.001,
+    0,
+    0
+   ],
+   "median": 3.81,
+   "mean": 4.55,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "USA": {
+   "probs": [
+    0.0102,
+    0.0076,
+    0.0948,
+    0.2422,
+    0.5098,
+    0.1354
+   ],
+   "median": 72.12,
+   "mean": 95.6,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "BGD": {
+   "probs": [
+    0.0481,
+    0.6367,
+    0.3028,
+    0.0116,
+    0.0008,
+    0
+   ],
+   "median": 6.48,
+   "mean": 7.88,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "BRA": {
+   "probs": [
+    0.0301,
+    0.1763,
+    0.5251,
+    0.1681,
+    0.0888,
+    0.0116
+   ],
+   "median": 16.91,
+   "mean": 26.55,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "EGY": {
+   "probs": [
+    0.0118,
+    0.5576,
+    0.4157,
+    0.0123,
+    0.0026,
+    0
+   ],
+   "median": 7.75,
+   "mean": 9.19,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "TZA": {
+   "probs": [
+    0.4702,
+    0.4341,
+    0.0897,
+    0.005,
+    0.0008,
+    0.0002
+   ],
+   "median": 3.16,
+   "mean": 4.46,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "MEX": {
+   "probs": [
+    0.0164,
+    0.1976,
+    0.6098,
+    0.1298,
+    0.0438,
+    0.0026
+   ],
+   "median": 14.29,
+   "mean": 20.02,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "PHL": {
+   "probs": [
+    0.1024,
+    0.6181,
+    0.2658,
+    0.0117,
+    0.0019,
+    0.0001
+   ],
+   "median": 5.86,
+   "mean": 7.5,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "UGA": {
+   "probs": [
+    0.5314,
+    0.4014,
+    0.0654,
+    0.0018,
+    0,
+    0
+   ],
+   "median": 2.85,
+   "mean": 3.75,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "SDN": {
+   "probs": [
+    0.4136,
+    0.5172,
+    0.0655,
+    0.0025,
+    0.0012,
+    0
+   ],
+   "median": 3.41,
+   "mean": 4.24,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "KEN": {
+   "probs": [
+    0.4336,
+    0.4626,
+    0.1009,
+    0.0019,
+    0.001,
+    0
+   ],
+   "median": 3.3,
+   "mean": 4.56,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "AFG": {
+   "probs": [
+    0.4667,
+    0.4762,
+    0.0553,
+    0.0015,
+    0.0003,
+    0
+   ],
+   "median": 3.14,
+   "mean": 3.86,
+   "welfareType": "consumption",
+   "modelled": true
+  },
+  "AGO": {
+   "probs": [
+    0.4212,
+    0.4022,
+    0.1627,
+    0.0101,
+    0.0032,
+    0.0006
+   ],
+   "median": 3.59,
+   "mean": 5.76,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "YEM": {
+   "probs": [
+    0.7208,
+    0.2513,
+    0.0269,
+    0.0009,
+    0.0001,
+    0
+   ],
+   "median": 2.11,
+   "mean": 2.76,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "VNM": {
+   "probs": [
+    0.0132,
+    0.1691,
+    0.6821,
+    0.1144,
+    0.0205,
+    0.0007
+   ],
+   "median": 14.34,
+   "mean": 17.86,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "MOZ": {
+   "probs": [
+    0.8112,
+    0.151,
+    0.0346,
+    0.0026,
+    0.0006,
+    0
+   ],
+   "median": 1.49,
+   "mean": 2.4,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "RUS": {
+   "probs": [
+    0.0009,
+    0.0069,
+    0.33,
+    0.4142,
+    0.2426,
+    0.0054
+   ],
+   "median": 35.51,
+   "mean": 43.42,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "IRQ": {
+   "probs": [
+    0.0059,
+    0.2943,
+    0.6561,
+    0.0396,
+    0.0041,
+    0
+   ],
+   "median": 10.61,
+   "mean": 12.63,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "ZAF": {
+   "probs": [
+    0.1756,
+    0.4218,
+    0.3011,
+    0.0709,
+    0.03,
+    0.0006
+   ],
+   "median": 6.54,
+   "mean": 12.24,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "IRN": {
+   "probs": [
+    0.0239,
+    0.3306,
+    0.5867,
+    0.0506,
+    0.0074,
+    0.0008
+   ],
+   "median": 10.3,
+   "mean": 12.92,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "NER": {
+   "probs": [
+    0.5496,
+    0.4034,
+    0.045,
+    0.0018,
+    0.0002,
+    0
+   ],
+   "median": 2.83,
+   "mean": 3.58,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "MDG": {
+   "probs": [
+    0.6765,
+    0.2871,
+    0.0356,
+    0.0008,
+    0,
+    0
+   ],
+   "median": 2.3,
+   "mean": 2.99,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "CIV": {
+   "probs": [
+    0.176,
+    0.6078,
+    0.2073,
+    0.0086,
+    0.0003,
+    0
+   ],
+   "median": 5.04,
+   "mean": 6.44,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "CMR": {
+   "probs": [
+    0.259,
+    0.4753,
+    0.2493,
+    0.0149,
+    0.0015,
+    0
+   ],
+   "median": 5.05,
+   "mean": 6.94,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "MLI": {
+   "probs": [
+    0.3438,
+    0.5354,
+    0.1172,
+    0.0036,
+    0,
+    0
+   ],
+   "median": 3.77,
+   "mean": 4.91,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "UZB": {
+   "probs": [
+    0.0272,
+    0.1795,
+    0.6683,
+    0.1069,
+    0.0181,
+    0
+   ],
+   "median": 13.78,
+   "mean": 16.58,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "TUR": {
+   "probs": [
+    0.0016,
+    0.035,
+    0.447,
+    0.3208,
+    0.1772,
+    0.0184
+   ],
+   "median": 28.88,
+   "mean": 41.04,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "GHA": {
+   "probs": [
+    0.3325,
+    0.4791,
+    0.1788,
+    0.0076,
+    0.002,
+    0
+   ],
+   "median": 4.22,
+   "mean": 5.74,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "TCD": {
+   "probs": [
+    0.3994,
+    0.4979,
+    0.0999,
+    0.0026,
+    0.0002,
+    0
+   ],
+   "median": 3.62,
+   "mean": 4.53,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "MMR": {
+   "probs": [
+    0.1396,
+    0.6961,
+    0.1595,
+    0.0038,
+    0.0008,
+    0.0002
+   ],
+   "median": 5,
+   "mean": 6.01,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "DZA": {
+   "probs": [
+    0,
+    0.3292,
+    0.6405,
+    0.0297,
+    0.0006,
+    0
+   ],
+   "median": 10.17,
+   "mean": 11.67,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "SOM": {
+   "probs": [
+    0.6346,
+    0.3202,
+    0.0428,
+    0.0019,
+    0.0005,
+    0
+   ],
+   "median": 2.4,
+   "mean": 3.2,
+   "welfareType": "consumption",
+   "modelled": true
+  },
+  "BFA": {
+   "probs": [
+    0.4056,
+    0.4944,
+    0.095,
+    0.0046,
+    0.0004,
+    0
+   ],
+   "median": 3.44,
+   "mean": 4.56,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "ZMB": {
+   "probs": [
+    0.7088,
+    0.2288,
+    0.0594,
+    0.0026,
+    0.0004,
+    0
+   ],
+   "median": 1.72,
+   "mean": 2.93,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "COL": {
+   "probs": [
+    0.085,
+    0.285,
+    0.455,
+    0.1092,
+    0.0582,
+    0.0076
+   ],
+   "median": 11.28,
+   "mean": 19.71,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "JPN": {
+   "probs": [
+    0.0096,
+    0.0216,
+    0.1831,
+    0.4251,
+    0.3504,
+    0.0102
+   ],
+   "median": 44.94,
+   "mean": 51.24,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "MWI": {
+   "probs": [
+    0.7614,
+    0.2102,
+    0.0278,
+    0.0004,
+    0.0002,
+    0
+   ],
+   "median": 1.89,
+   "mean": 2.54,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "GBR": {
+   "probs": [
+    0.0034,
+    0.0049,
+    0.1077,
+    0.3546,
+    0.4936,
+    0.0358
+   ],
+   "median": 56.24,
+   "mean": 66.27,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "DEU": {
+   "probs": [
+    0.0069,
+    0.0087,
+    0.084,
+    0.279,
+    0.5769,
+    0.0445
+   ],
+   "median": 63.21,
+   "mean": 74.61,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "FRA": {
+   "probs": [
+    0.0007,
+    0.0021,
+    0.1075,
+    0.3385,
+    0.5178,
+    0.0334
+   ],
+   "median": 57.74,
+   "mean": 67.42,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "MAR": {
+   "probs": [
+    0.0243,
+    0.3946,
+    0.5087,
+    0.056,
+    0.0158,
+    0.0006
+   ],
+   "median": 9.38,
+   "mean": 12.85,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "SAU": {
+   "probs": [
+    0.0003,
+    0.0051,
+    0.1488,
+    0.3941,
+    0.4183,
+    0.0334
+   ],
+   "median": 50.49,
+   "mean": 62.01,
+   "welfareType": "income",
+   "modelled": true
+  },
+  "SYR": {
+   "probs": [
+    0.2113,
+    0.6981,
+    0.0906,
+    0,
+    0,
+    0
+   ],
+   "median": 4.36,
+   "mean": 4.87,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "THA": {
+   "probs": [
+    0.0001,
+    0.1166,
+    0.7069,
+    0.15,
+    0.0259,
+    0.0005
+   ],
+   "median": 15.72,
+   "mean": 19.54,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "NPL": {
+   "probs": [
+    0.0197,
+    0.4776,
+    0.4859,
+    0.0154,
+    0.0014,
+    0
+   ],
+   "median": 8.33,
+   "mean": 9.82,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "SEN": {
+   "probs": [
+    0.163,
+    0.6063,
+    0.2183,
+    0.0112,
+    0.0012,
+    0
+   ],
+   "median": 5.24,
+   "mean": 6.78,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "PER": {
+   "probs": [
+    0.0514,
+    0.3106,
+    0.5532,
+    0.0684,
+    0.0158,
+    0.0006
+   ],
+   "median": 10.67,
+   "mean": 13.86,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "ARG": {
+   "probs": [
+    0.0096,
+    0.1422,
+    0.5357,
+    0.2193,
+    0.09,
+    0.0032
+   ],
+   "median": 19.13,
+   "mean": 25.94,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "ZWE": {
+   "probs": [
+    0.4792,
+    0.3749,
+    0.1283,
+    0.014,
+    0.0034,
+    0.0002
+   ],
+   "median": 3.15,
+   "mean": 5.34,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "GIN": {
+   "probs": [
+    0.0878,
+    0.6228,
+    0.2863,
+    0.0031,
+    0,
+    0
+   ],
+   "median": 6.22,
+   "mean": 7.19,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "BEN": {
+   "probs": [
+    0.2325,
+    0.6127,
+    0.1497,
+    0.0043,
+    0.0008,
+    0
+   ],
+   "median": 4.48,
+   "mean": 5.62,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "BDI": {
+   "probs": [
+    0.7352,
+    0.238,
+    0.0259,
+    0.0009,
+    0,
+    0
+   ],
+   "median": 2.03,
+   "mean": 2.65,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "MYS": {
+   "probs": [
+    0,
+    0.0174,
+    0.3892,
+    0.3406,
+    0.2336,
+    0.0192
+   ],
+   "median": 33.36,
+   "mean": 44.81,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "VEN": {
+   "probs": [
+    0.0415,
+    0.2089,
+    0.543,
+    0.1415,
+    0.0575,
+    0.0076
+   ],
+   "median": 14.33,
+   "mean": 22.33,
+   "welfareType": "consumption",
+   "modelled": true
+  },
+  "RWA": {
+   "probs": [
+    0.3784,
+    0.5174,
+    0.0938,
+    0.0084,
+    0.0019,
+    0.0001
+   ],
+   "median": 3.55,
+   "mean": 4.95,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "KAZ": {
+   "probs": [
+    0.0002,
+    0.0906,
+    0.8108,
+    0.0864,
+    0.0114,
+    0.0006
+   ],
+   "median": 13.45,
+   "mean": 16.59,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "GTM": {
+   "probs": [
+    0.0911,
+    0.3601,
+    0.4614,
+    0.0684,
+    0.0185,
+    0.0005
+   ],
+   "median": 9.08,
+   "mean": 13.01,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "ITA": {
+   "probs": [
+    0.0092,
+    0.0094,
+    0.1732,
+    0.3714,
+    0.4117,
+    0.0251
+   ],
+   "median": 49.15,
+   "mean": 57.94,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "CAN": {
+   "probs": [
+    0.0022,
+    0.0038,
+    0.0742,
+    0.303,
+    0.5729,
+    0.0439
+   ],
+   "median": 63.1,
+   "mean": 73.77,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "KHM": {
+   "probs": [
+    0.0829,
+    0.5475,
+    0.3524,
+    0.0146,
+    0.0025,
+    0.0001
+   ],
+   "median": 6.9,
+   "mean": 8.47,
+   "welfareType": "consumption",
+   "modelled": true
+  },
+  "SSD": {
+   "probs": [
+    0.8954,
+    0.0968,
+    0.0074,
+    0.0004,
+    0,
+    0
+   ],
+   "median": 1.1,
+   "mean": 1.56,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "PRK": {
+   "probs": [
+    0.059,
+    0.4853,
+    0.4315,
+    0.0205,
+    0.0035,
+    0.0002
+   ],
+   "median": 7.81,
+   "mean": 9.57,
+   "welfareType": "consumption",
+   "modelled": true
+  },
+  "ESP": {
+   "probs": [
+    0.008,
+    0.014,
+    0.1732,
+    0.3805,
+    0.4065,
+    0.0178
+   ],
+   "median": 48.44,
+   "mean": 56.17,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "AUS": {
+   "probs": [
+    0.0084,
+    0.0056,
+    0.0696,
+    0.3036,
+    0.5564,
+    0.0564
+   ],
+   "median": 63.49,
+   "mean": 77.24,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "TGO": {
+   "probs": [
+    0.3104,
+    0.54,
+    0.1428,
+    0.0059,
+    0.0009,
+    0
+   ],
+   "median": 4.11,
+   "mean": 5.37,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "TJK": {
+   "probs": [
+    0.0613,
+    0.4931,
+    0.4249,
+    0.0169,
+    0.003,
+    0.0008
+   ],
+   "median": 7.61,
+   "mean": 9.54,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "ECU": {
+   "probs": [
+    0.0732,
+    0.253,
+    0.5278,
+    0.111,
+    0.0336,
+    0.0014
+   ],
+   "median": 12.09,
+   "mean": 16.93,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "SLE": {
+   "probs": [
+    0.3546,
+    0.5423,
+    0.0979,
+    0.0045,
+    0.0007,
+    0
+   ],
+   "median": 3.64,
+   "mean": 4.78,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "BOL": {
+   "probs": [
+    0.0205,
+    0.1531,
+    0.5932,
+    0.1774,
+    0.0537,
+    0.0021
+   ],
+   "median": 16.82,
+   "mean": 22.14,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "PNG": {
+   "probs": [
+    0.449,
+    0.4433,
+    0.104,
+    0.0034,
+    0.0003,
+    0
+   ],
+   "median": 3.34,
+   "mean": 4.43,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "HTI": {
+   "probs": [
+    0.4634,
+    0.4468,
+    0.0856,
+    0.0036,
+    0.0006,
+    0
+   ],
+   "median": 3.17,
+   "mean": 4.2,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "CAF": {
+   "probs": [
+    0.7204,
+    0.241,
+    0.0376,
+    0.0009,
+    0.0001,
+    0
+   ],
+   "median": 1.9,
+   "mean": 2.72,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "POL": {
+   "probs": [
+    0.0024,
+    0.0076,
+    0.2109,
+    0.52,
+    0.2533,
+    0.0058
+   ],
+   "median": 40.14,
+   "mean": 45.54,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "KOR": {
+   "probs": [
+    0.0006,
+    0.0032,
+    0.1102,
+    0.3339,
+    0.5137,
+    0.0384
+   ],
+   "median": 58.36,
+   "mean": 69.22,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "HND": {
+   "probs": [
+    0.1572,
+    0.3405,
+    0.4298,
+    0.0615,
+    0.011,
+    0
+   ],
+   "median": 8.35,
+   "mean": 11.55,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "JOR": {
+   "probs": [
+    0.0023,
+    0.2065,
+    0.6922,
+    0.081,
+    0.0178,
+    0.0002
+   ],
+   "median": 12.44,
+   "mean": 15.72,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "LKA": {
+   "probs": [
+    0.0342,
+    0.5292,
+    0.3992,
+    0.0293,
+    0.0077,
+    0.0004
+   ],
+   "median": 7.58,
+   "mean": 10.14,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "UKR": {
+   "probs": [
+    0.0004,
+    0.1139,
+    0.8205,
+    0.061,
+    0.0042,
+    0
+   ],
+   "median": 13.63,
+   "mean": 15.48,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "DOM": {
+   "probs": [
+    0.0078,
+    0.1318,
+    0.6119,
+    0.1924,
+    0.0529,
+    0.0032
+   ],
+   "median": 17.48,
+   "mean": 22.73,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "COG": {
+   "probs": [
+    0.5099,
+    0.3851,
+    0.095,
+    0.0072,
+    0.0028,
+    0
+   ],
+   "median": 2.93,
+   "mean": 4.52,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "ISR": {
+   "probs": [
+    0.0039,
+    0.0439,
+    0.332,
+    0.3527,
+    0.2559,
+    0.0116
+   ],
+   "median": 36.02,
+   "mean": 43.37,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "MRT": {
+   "probs": [
+    0.0874,
+    0.5953,
+    0.3093,
+    0.008,
+    0,
+    0
+   ],
+   "median": 6.37,
+   "mean": 7.57,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "LBR": {
+   "probs": [
+    0.3373,
+    0.5457,
+    0.1145,
+    0.0018,
+    0.0007,
+    0
+   ],
+   "median": 3.86,
+   "mean": 4.85,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "CHL": {
+   "probs": [
+    0.004,
+    0.0412,
+    0.5336,
+    0.2692,
+    0.1366,
+    0.0154
+   ],
+   "median": 24.57,
+   "mean": 35.36,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "NLD": {
+   "probs": [
+    0.0007,
+    0.0022,
+    0.0353,
+    0.2031,
+    0.7225,
+    0.0362
+   ],
+   "median": 72.8,
+   "mean": 79.56,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "TUN": {
+   "probs": [
+    0.0061,
+    0.194,
+    0.7067,
+    0.0812,
+    0.0107,
+    0.0013
+   ],
+   "median": 13.24,
+   "mean": 16.13,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "LAO": {
+   "probs": [
+    0.0712,
+    0.6317,
+    0.2815,
+    0.0116,
+    0.0038,
+    0.0002
+   ],
+   "median": 6.17,
+   "mean": 7.88,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "TKM": {
+   "probs": [
+    0.024,
+    0.3164,
+    0.552,
+    0.0862,
+    0.0198,
+    0.0016
+   ],
+   "median": 10.79,
+   "mean": 15,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "PSE": {
+   "probs": [
+    0.0454,
+    0.3704,
+    0.5312,
+    0.0474,
+    0.0053,
+    0.0003
+   ],
+   "median": 9.66,
+   "mean": 12.05,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "ROU": {
+   "probs": [
+    0.0068,
+    0.0396,
+    0.353,
+    0.4684,
+    0.1314,
+    0.0008
+   ],
+   "median": 31.57,
+   "mean": 34.54,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "KGZ": {
+   "probs": [
+    0.0218,
+    0.6302,
+    0.3416,
+    0.0056,
+    0.0008,
+    0
+   ],
+   "median": 6.86,
+   "mean": 8.03,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "PRY": {
+   "probs": [
+    0.021,
+    0.1837,
+    0.6029,
+    0.1429,
+    0.0439,
+    0.0056
+   ],
+   "median": 14.92,
+   "mean": 21.27,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "NIC": {
+   "probs": [
+    0.0528,
+    0.3507,
+    0.5047,
+    0.0652,
+    0.0231,
+    0.0035
+   ],
+   "median": 10.16,
+   "mean": 14.74,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "LBY": {
+   "probs": [
+    0.0244,
+    0.296,
+    0.6199,
+    0.0503,
+    0.009,
+    0.0004
+   ],
+   "median": 10.77,
+   "mean": 13.23,
+   "welfareType": "consumption",
+   "modelled": true
+  },
+  "ARE": {
+   "probs": [
+    0,
+    0.0024,
+    0.0384,
+    0.0934,
+    0.75,
+    0.1158
+   ],
+   "median": 99.56,
+   "mean": 105.63,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "BEL": {
+   "probs": [
+    0.0008,
+    0.0017,
+    0.0561,
+    0.2879,
+    0.6316,
+    0.0219
+   ],
+   "median": 63.14,
+   "mean": 70.2,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "ERI": {
+   "probs": [
+    0.25,
+    0.5478,
+    0.1891,
+    0.0104,
+    0.0025,
+    0.0002
+   ],
+   "median": 4.72,
+   "mean": 6.34,
+   "welfareType": "consumption",
+   "modelled": true
+  },
+  "AZE": {
+   "probs": [
+    0,
+    0.0106,
+    0.8591,
+    0.1104,
+    0.0184,
+    0.0015
+   ],
+   "median": 16.46,
+   "mean": 19.86,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "SLV": {
+   "probs": [
+    0.0434,
+    0.2445,
+    0.5903,
+    0.101,
+    0.02,
+    0.0008
+   ],
+   "median": 12.21,
+   "mean": 15.88,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "SWE": {
+   "probs": [
+    0.0083,
+    0.0064,
+    0.0961,
+    0.359,
+    0.5155,
+    0.0147
+   ],
+   "median": 55.88,
+   "mean": 63.15,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "CUB": {
+   "probs": [
+    0.0226,
+    0.1287,
+    0.5208,
+    0.2125,
+    0.1012,
+    0.0142
+   ],
+   "median": 19.59,
+   "mean": 30.52,
+   "welfareType": "consumption",
+   "modelled": true
+  },
+  "LBN": {
+   "probs": [
+    0.0687,
+    0.4709,
+    0.4444,
+    0.0148,
+    0.0012,
+    0
+   ],
+   "median": 7.74,
+   "mean": 9.51,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "OMN": {
+   "probs": [
+    0.0013,
+    0.0218,
+    0.4181,
+    0.3989,
+    0.152,
+    0.0079
+   ],
+   "median": 30.39,
+   "mean": 37.32,
+   "welfareType": "income",
+   "modelled": true
+  },
+  "PRT": {
+   "probs": [
+    0.0041,
+    0.0172,
+    0.3291,
+    0.4513,
+    0.1877,
+    0.0106
+   ],
+   "median": 34.03,
+   "mean": 41.49,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "GMB": {
+   "probs": [
+    0.1763,
+    0.5695,
+    0.2407,
+    0.0113,
+    0.0021,
+    0.0001
+   ],
+   "median": 5.29,
+   "mean": 7.04,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "CZE": {
+   "probs": [
+    0,
+    0.0083,
+    0.1992,
+    0.5717,
+    0.2164,
+    0.0044
+   ],
+   "median": 39.4,
+   "mean": 43.72,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "NAM": {
+   "probs": [
+    0.2272,
+    0.3801,
+    0.2935,
+    0.0604,
+    0.0358,
+    0.003
+   ],
+   "median": 6.25,
+   "mean": 12.82,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "CHE": {
+   "probs": [
+    0.0006,
+    0.0028,
+    0.0384,
+    0.2618,
+    0.6209,
+    0.0755
+   ],
+   "median": 71.8,
+   "mean": 86.92,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "HUN": {
+   "probs": [
+    0.0071,
+    0.0319,
+    0.4952,
+    0.3916,
+    0.0714,
+    0.0028
+   ],
+   "median": 27.1,
+   "mean": 30.38,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "AUT": {
+   "probs": [
+    0.0052,
+    0.0052,
+    0.0528,
+    0.2444,
+    0.6424,
+    0.05
+   ],
+   "median": 70.6,
+   "mean": 80.68,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "PAN": {
+   "probs": [
+    0.0312,
+    0.1667,
+    0.4775,
+    0.205,
+    0.1091,
+    0.0105
+   ],
+   "median": 18.58,
+   "mean": 28.7,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "GAB": {
+   "probs": [
+    0.0492,
+    0.3312,
+    0.5442,
+    0.0676,
+    0.0078,
+    0
+   ],
+   "median": 10.25,
+   "mean": 13.08,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "GRC": {
+   "probs": [
+    0.005,
+    0.0253,
+    0.4279,
+    0.4125,
+    0.1231,
+    0.0062
+   ],
+   "median": 29.52,
+   "mean": 34.96,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "GNB": {
+   "probs": [
+    0.3716,
+    0.531,
+    0.0963,
+    0.0011,
+    0,
+    0
+   ],
+   "median": 3.6,
+   "mean": 4.5,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "BLR": {
+   "probs": [
+    0,
+    0.0074,
+    0.7045,
+    0.2615,
+    0.0263,
+    0.0003
+   ],
+   "median": 22.19,
+   "mean": 24.8,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "BWA": {
+   "probs": [
+    0.1832,
+    0.413,
+    0.3136,
+    0.0661,
+    0.0221,
+    0.002
+   ],
+   "median": 6.39,
+   "mean": 12.15,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "MNG": {
+   "probs": [
+    0.0026,
+    0.17,
+    0.7231,
+    0.0925,
+    0.0118,
+    0
+   ],
+   "median": 13.77,
+   "mean": 16.4,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "SRB": {
+   "probs": [
+    0.0098,
+    0.0694,
+    0.5938,
+    0.2787,
+    0.0464,
+    0.0019
+   ],
+   "median": 22.27,
+   "mean": 25.49,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "NZL": {
+   "probs": [
+    0.0004,
+    0.0067,
+    0.1858,
+    0.4212,
+    0.3602,
+    0.0257
+   ],
+   "median": 45.97,
+   "mean": 56.45,
+   "welfareType": "income",
+   "modelled": true
+  },
+  "GNQ": {
+   "probs": [
+    0.095,
+    0.504,
+    0.3728,
+    0.0251,
+    0.0031,
+    0
+   ],
+   "median": 6.95,
+   "mean": 9.2,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "DNK": {
+   "probs": [
+    0.0035,
+    0.0027,
+    0.0412,
+    0.313,
+    0.6108,
+    0.0288
+   ],
+   "median": 62.52,
+   "mean": 74.82,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "LSO": {
+   "probs": [
+    0.4489,
+    0.4127,
+    0.1325,
+    0.0049,
+    0.001,
+    0
+   ],
+   "median": 3.35,
+   "mean": 4.8,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "IRL": {
+   "probs": [
+    0.0008,
+    0.0018,
+    0.0951,
+    0.4543,
+    0.4342,
+    0.0138
+   ],
+   "median": 50.99,
+   "mean": 59.75,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "NOR": {
+   "probs": [
+    0.0019,
+    0.0016,
+    0.0256,
+    0.1709,
+    0.7474,
+    0.0526
+   ],
+   "median": 78.64,
+   "mean": 87.72,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "BGR": {
+   "probs": [
+    0.01,
+    0.0314,
+    0.3722,
+    0.3888,
+    0.1821,
+    0.0155
+   ],
+   "median": 31.7,
+   "mean": 41.39,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "CRI": {
+   "probs": [
+    0.0128,
+    0.1129,
+    0.5071,
+    0.232,
+    0.1258,
+    0.0094
+   ],
+   "median": 20.91,
+   "mean": 30.73,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "KWT": {
+   "probs": [
+    0.0005,
+    0.0093,
+    0.239,
+    0.4391,
+    0.2934,
+    0.0187
+   ],
+   "median": 41.06,
+   "mean": 50.42,
+   "welfareType": "income",
+   "modelled": true
+  },
+  "SVK": {
+   "probs": [
+    0.0045,
+    0.0354,
+    0.5747,
+    0.3661,
+    0.0193,
+    0
+   ],
+   "median": 24.96,
+   "mean": 25.96,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "SGP": {
+   "probs": [
+    0,
+    0.0004,
+    0.0115,
+    0.0626,
+    0.5827,
+    0.3428
+   ],
+   "median": 129.28,
+   "mean": 158.76,
+   "welfareType": "income",
+   "modelled": true
+  },
+  "GEO": {
+   "probs": [
+    0.0423,
+    0.414,
+    0.5106,
+    0.0296,
+    0.0035,
+    0
+   ],
+   "median": 8.77,
+   "mean": 10.71,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "FIN": {
+   "probs": [
+    0.002,
+    0.0024,
+    0.0688,
+    0.3856,
+    0.524,
+    0.0172
+   ],
+   "median": 56.35,
+   "mean": 64.32,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "HKG": {
+   "probs": [
+    0.0001,
+    0.0017,
+    0.0544,
+    0.2275,
+    0.6205,
+    0.0958
+   ],
+   "median": 74.42,
+   "mean": 91.4,
+   "welfareType": "income",
+   "modelled": true
+  },
+  "ARM": {
+   "probs": [
+    0.0078,
+    0.4663,
+    0.5096,
+    0.0137,
+    0.0025,
+    0.0001
+   ],
+   "median": 8.54,
+   "mean": 9.8,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "URY": {
+   "probs": [
+    0.0016,
+    0.0569,
+    0.4667,
+    0.3122,
+    0.1539,
+    0.0087
+   ],
+   "median": 26.84,
+   "mean": 35.21,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "JAM": {
+   "probs": [
+    0.0118,
+    0.1882,
+    0.6018,
+    0.1544,
+    0.0428,
+    0.001
+   ],
+   "median": 15.16,
+   "mean": 20.09,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "HRV": {
+   "probs": [
+    0.0026,
+    0.0164,
+    0.2542,
+    0.4773,
+    0.2447,
+    0.0048
+   ],
+   "median": 38.88,
+   "mean": 43.77,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "TLS": {
+   "probs": [
+    0.5046,
+    0.4625,
+    0.0323,
+    0.0004,
+    0.0002,
+    0
+   ],
+   "median": 2.99,
+   "mean": 3.54,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "SWZ": {
+   "probs": [
+    0.4146,
+    0.3634,
+    0.1878,
+    0.0262,
+    0.0078,
+    0.0002
+   ],
+   "median": 3.62,
+   "mean": 6.9,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "QAT": {
+   "probs": [
+    0,
+    0,
+    0.0998,
+    0.2433,
+    0.561,
+    0.0959
+   ],
+   "median": 70.75,
+   "mean": 85.15,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "MDA": {
+   "probs": [
+    0,
+    0.2142,
+    0.7386,
+    0.0451,
+    0.0021,
+    0
+   ],
+   "median": 11.64,
+   "mean": 13.38,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "COM": {
+   "probs": [
+    0.0506,
+    0.6312,
+    0.3092,
+    0.0078,
+    0.0012,
+    0
+   ],
+   "median": 6.48,
+   "mean": 7.79,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "DJI": {
+   "probs": [
+    0.1971,
+    0.5287,
+    0.2546,
+    0.0155,
+    0.004,
+    0.0001
+   ],
+   "median": 5.56,
+   "mean": 7.41,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "BIH": {
+   "probs": [
+    0.0022,
+    0.0801,
+    0.727,
+    0.168,
+    0.0225,
+    0.0002
+   ],
+   "median": 17.66,
+   "mean": 20.57,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "ALB": {
+   "probs": [
+    0.0006,
+    0.1251,
+    0.7487,
+    0.1186,
+    0.007,
+    0
+   ],
+   "median": 15.07,
+   "mean": 17.44,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "SLB": {
+   "probs": [
+    0.4842,
+    0.4438,
+    0.0693,
+    0.0023,
+    0.0004,
+    0
+   ],
+   "median": 3.06,
+   "mean": 3.97,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "BHR": {
+   "probs": [
+    0.0003,
+    0.0044,
+    0.1321,
+    0.3765,
+    0.4484,
+    0.0383
+   ],
+   "median": 53.01,
+   "mean": 65.1,
+   "welfareType": "income",
+   "modelled": true
+  },
+  "LTU": {
+   "probs": [
+    0.0108,
+    0.0211,
+    0.2628,
+    0.4183,
+    0.2698,
+    0.0172
+   ],
+   "median": 38.41,
+   "mean": 47.54,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "XKX": {
+   "probs": [
+    0.0791,
+    0.2201,
+    0.5884,
+    0.1076,
+    0.0048,
+    0
+   ],
+   "median": 12.61,
+   "mean": 14.89,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "PRI": {
+   "probs": [
+    0.0051,
+    0.0336,
+    0.2814,
+    0.3197,
+    0.3026,
+    0.0576
+   ],
+   "median": 40.64,
+   "mean": 62.94,
+   "welfareType": "income",
+   "modelled": true
+  },
+  "SVN": {
+   "probs": [
+    0,
+    0.0007,
+    0.0843,
+    0.4886,
+    0.4198,
+    0.0066
+   ],
+   "median": 49.93,
+   "mean": 55.48,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "FJI": {
+   "probs": [
+    0.0364,
+    0.5406,
+    0.4106,
+    0.0117,
+    0.0007,
+    0
+   ],
+   "median": 7.56,
+   "mean": 9,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "GUY": {
+   "probs": [
+    0.0261,
+    0.0132,
+    0.0943,
+    0.2396,
+    0.5022,
+    0.1246
+   ],
+   "median": 68.62,
+   "mean": 95.07,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "MKD": {
+   "probs": [
+    0.031,
+    0.125,
+    0.6094,
+    0.2178,
+    0.0168,
+    0
+   ],
+   "median": 18.31,
+   "mean": 20.31,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "TTO": {
+   "probs": [
+    0,
+    0.0533,
+    0.4213,
+    0.3326,
+    0.1797,
+    0.0131
+   ],
+   "median": 29.32,
+   "mean": 38.12,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "CYP": {
+   "probs": [
+    0.0001,
+    0.0005,
+    0.0863,
+    0.4203,
+    0.4639,
+    0.0289
+   ],
+   "median": 53.36,
+   "mean": 64.86,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "MUS": {
+   "probs": [
+    0.0048,
+    0.1706,
+    0.6928,
+    0.103,
+    0.027,
+    0.0018
+   ],
+   "median": 13.97,
+   "mean": 18.12,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "LVA": {
+   "probs": [
+    0.0044,
+    0.0227,
+    0.3457,
+    0.4324,
+    0.187,
+    0.0078
+   ],
+   "median": 33.24,
+   "mean": 40.38,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "SUR": {
+   "probs": [
+    0.0216,
+    0.1784,
+    0.6356,
+    0.1292,
+    0.0332,
+    0.002
+   ],
+   "median": 14.67,
+   "mean": 19,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "BTN": {
+   "probs": [
+    0,
+    0.0762,
+    0.7642,
+    0.1449,
+    0.0145,
+    0.0002
+   ],
+   "median": 17.36,
+   "mean": 19.74,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "EST": {
+   "probs": [
+    0.0032,
+    0.0097,
+    0.2725,
+    0.463,
+    0.2465,
+    0.0051
+   ],
+   "median": 36.44,
+   "mean": 43.69,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "VUT": {
+   "probs": [
+    0.2225,
+    0.6161,
+    0.1586,
+    0.0026,
+    0.0002,
+    0
+   ],
+   "median": 4.87,
+   "mean": 5.66,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "BLZ": {
+   "probs": [
+    0.0064,
+    0.1678,
+    0.6059,
+    0.1686,
+    0.0495,
+    0.0018
+   ],
+   "median": 16.1,
+   "mean": 21.47,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "MNE": {
+   "probs": [
+    0.0188,
+    0.059,
+    0.5208,
+    0.3257,
+    0.0747,
+    0.001
+   ],
+   "median": 23.9,
+   "mean": 27.74,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "STP": {
+   "probs": [
+    0.1316,
+    0.5694,
+    0.2716,
+    0.0224,
+    0.0048,
+    0.0002
+   ],
+   "median": 5.94,
+   "mean": 8.1,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "LUX": {
+   "probs": [
+    0.0008,
+    0.0013,
+    0.0389,
+    0.1774,
+    0.6269,
+    0.1547
+   ],
+   "median": 88.4,
+   "mean": 104.81,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "CPV": {
+   "probs": [
+    0.093,
+    0.4516,
+    0.4008,
+    0.0452,
+    0.0094,
+    0
+   ],
+   "median": 7.6,
+   "mean": 10.74,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "BRN": {
+   "probs": [
+    0.0002,
+    0.004,
+    0.1198,
+    0.3612,
+    0.4722,
+    0.0426
+   ],
+   "median": 55.12,
+   "mean": 67.69,
+   "welfareType": "income",
+   "modelled": true
+  },
+  "MDV": {
+   "probs": [
+    0,
+    0.0503,
+    0.7327,
+    0.1901,
+    0.0269,
+    0
+   ],
+   "median": 18.3,
+   "mean": 21.61,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "WSM": {
+   "probs": [
+    0.0192,
+    0.372,
+    0.5358,
+    0.0573,
+    0.0148,
+    0.0009
+   ],
+   "median": 9.68,
+   "mean": 13.04,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "MLT": {
+   "probs": [
+    0.0038,
+    0.007,
+    0.0872,
+    0.3484,
+    0.5211,
+    0.0325
+   ],
+   "median": 57.81,
+   "mean": 67.15,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "ISL": {
+   "probs": [
+    0.0008,
+    0.0024,
+    0.0403,
+    0.3043,
+    0.6282,
+    0.024
+   ],
+   "median": 63.15,
+   "mean": 71.17,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "BHS": {
+   "probs": [
+    0.0116,
+    0.0728,
+    0.434,
+    0.284,
+    0.1716,
+    0.026
+   ],
+   "median": 27,
+   "mean": 41.81,
+   "welfareType": "income",
+   "modelled": true
+  },
+  "NCL": {
+   "probs": [
+    0.0011,
+    0.0198,
+    0.3981,
+    0.4095,
+    0.163,
+    0.0085
+   ],
+   "median": 31.34,
+   "mean": 38.44,
+   "welfareType": "income",
+   "modelled": true
+  },
+  "MAC": {
+   "probs": [
+    0,
+    0.0007,
+    0.0218,
+    0.1101,
+    0.652,
+    0.2154
+   ],
+   "median": 103.51,
+   "mean": 127.12,
+   "welfareType": "income",
+   "modelled": true
+  },
+  "KIR": {
+   "probs": [
+    0.0061,
+    0.5051,
+    0.4838,
+    0.0049,
+    0.0001,
+    0
+   ],
+   "median": 8.17,
+   "mean": 9.17,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "BRB": {
+   "probs": [
+    0.0153,
+    0.1311,
+    0.689,
+    0.1392,
+    0.0254,
+    0
+   ],
+   "median": 16.04,
+   "mean": 19.08,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "PYF": {
+   "probs": [
+    0.0006,
+    0.0111,
+    0.2746,
+    0.4425,
+    0.256,
+    0.0152
+   ],
+   "median": 38.38,
+   "mean": 47.07,
+   "welfareType": "income",
+   "modelled": true
+  },
+  "GUM": {
+   "probs": [
+    0.0007,
+    0.0131,
+    0.3069,
+    0.4391,
+    0.2272,
+    0.013
+   ],
+   "median": 36.28,
+   "mean": 44.49,
+   "welfareType": "income",
+   "modelled": true
+  },
+  "FSM": {
+   "probs": [
+    0.2464,
+    0.5238,
+    0.2204,
+    0.0082,
+    0.0011,
+    0.0001
+   ],
+   "median": 4.84,
+   "mean": 6.36,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "TON": {
+   "probs": [
+    0.0039,
+    0.2128,
+    0.7357,
+    0.0446,
+    0.003,
+    0
+   ],
+   "median": 11.97,
+   "mean": 13.71,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "LCA": {
+   "probs": [
+    0.0002,
+    0.0594,
+    0.4878,
+    0.2717,
+    0.1595,
+    0.0214
+   ],
+   "median": 25.48,
+   "mean": 37.54,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "CHI": {
+   "probs": [
+    0.0012,
+    0.026,
+    0.5215,
+    0.3544,
+    0.0934,
+    0.0035
+   ],
+   "median": 26.29,
+   "mean": 31.38,
+   "welfareType": "income",
+   "modelled": true
+  },
+  "SYC": {
+   "probs": [
+    0.0066,
+    0.0774,
+    0.6083,
+    0.2627,
+    0.045,
+    0
+   ],
+   "median": 21.11,
+   "mean": 24.09,
+   "welfareType": "income",
+   "modelled": false
+  },
+  "GRD": {
+   "probs": [
+    0.0074,
+    0.1802,
+    0.5849,
+    0.1587,
+    0.0662,
+    0.0026
+   ],
+   "median": 14.41,
+   "mean": 21.84,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "VCT": {
+   "probs": [
+    0.061,
+    0.2761,
+    0.5188,
+    0.1014,
+    0.0379,
+    0.0048
+   ],
+   "median": 11.6,
+   "mean": 17.96,
+   "welfareType": "consumption",
+   "modelled": true
+  },
+  "VIR": {
+   "probs": [
+    0.0048,
+    0.0308,
+    0.2623,
+    0.3156,
+    0.3216,
+    0.0649
+   ],
+   "median": 42.9,
+   "mean": 66.86,
+   "welfareType": "income",
+   "modelled": true
+  },
+  "CUW": {
+   "probs": [
+    0.0143,
+    0.0877,
+    0.4682,
+    0.2633,
+    0.1453,
+    0.0212
+   ],
+   "median": 24.35,
+   "mean": 37.71,
+   "welfareType": "income",
+   "modelled": true
+  },
+  "ATG": {
+   "probs": [
+    0.0189,
+    0.1124,
+    0.5071,
+    0.2311,
+    0.1145,
+    0.016
+   ],
+   "median": 21.13,
+   "mean": 32.73,
+   "welfareType": "income",
+   "modelled": true
+  },
+  "CYM": {
+   "probs": [
+    0.0019,
+    0.0125,
+    0.1296,
+    0.2422,
+    0.4649,
+    0.1489
+   ],
+   "median": 68.01,
+   "mean": 106,
+   "welfareType": "income",
+   "modelled": true
+  },
+  "ABW": {
+   "probs": [
+    0.0088,
+    0.0559,
+    0.3822,
+    0.306,
+    0.2127,
+    0.0344
+   ],
+   "median": 31.11,
+   "mean": 48.19,
+   "welfareType": "income",
+   "modelled": true
+  },
+  "MHL": {
+   "probs": [
+    0.0174,
+    0.3017,
+    0.5957,
+    0.0753,
+    0.0099,
+    0
+   ],
+   "median": 11.02,
+   "mean": 13.87,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "DMA": {
+   "probs": [
+    0.0676,
+    0.2945,
+    0.5069,
+    0.0926,
+    0.0341,
+    0.0043
+   ],
+   "median": 10.98,
+   "mean": 17.01,
+   "welfareType": "consumption",
+   "modelled": true
+  },
+  "IMN": {
+   "probs": [
+    0.0011,
+    0.0233,
+    0.4968,
+    0.3718,
+    0.103,
+    0.004
+   ],
+   "median": 27.24,
+   "mean": 32.51,
+   "welfareType": "income",
+   "modelled": true
+  },
+  "ASM": {
+   "probs": [
+    0.0012,
+    0.0204,
+    0.4058,
+    0.406,
+    0.1584,
+    0.0082
+   ],
+   "median": 30.97,
+   "mean": 37.98,
+   "welfareType": "income",
+   "modelled": true
+  },
+  "GRL": {
+   "probs": [
+    0.0008,
+    0.0168,
+    0.4204,
+    0.4187,
+    0.1378,
+    0.0055
+   ],
+   "median": 30.34,
+   "mean": 36.21,
+   "welfareType": "income",
+   "modelled": true
+  },
+  "FRO": {
+   "probs": [
+    0.0001,
+    0.0032,
+    0.1245,
+    0.405,
+    0.4396,
+    0.0276
+   ],
+   "median": 51.77,
+   "mean": 61.63,
+   "welfareType": "income",
+   "modelled": true
+  },
+  "AND": {
+   "probs": [
+    0.0001,
+    0.002,
+    0.0855,
+    0.34,
+    0.5309,
+    0.0415
+   ],
+   "median": 59.28,
+   "mean": 70.57,
+   "welfareType": "income",
+   "modelled": true
+  },
+  "KNA": {
+   "probs": [
+    0.0226,
+    0.1309,
+    0.5258,
+    0.2095,
+    0.0978,
+    0.0134
+   ],
+   "median": 19.31,
+   "mean": 29.91,
+   "welfareType": "income",
+   "modelled": true
+  },
+  "MNP": {
+   "probs": [
+    0.0004,
+    0.0077,
+    0.2089,
+    0.4329,
+    0.3282,
+    0.0219
+   ],
+   "median": 43.61,
+   "mean": 53.48,
+   "welfareType": "income",
+   "modelled": true
+  },
+  "BMU": {
+   "probs": [
+    0,
+    0.0006,
+    0.0198,
+    0.1015,
+    0.646,
+    0.2321
+   ],
+   "median": 107.01,
+   "mean": 131.42,
+   "welfareType": "income",
+   "modelled": true
+  },
+  "TCA": {
+   "probs": [
+    0.0089,
+    0.0566,
+    0.3845,
+    0.3053,
+    0.2107,
+    0.034
+   ],
+   "median": 30.92,
+   "mean": 47.88,
+   "welfareType": "income",
+   "modelled": true
+  },
+  "GIB": {
+   "probs": [
+    0.0002,
+    0.0053,
+    0.1893,
+    0.455,
+    0.3327,
+    0.0175
+   ],
+   "median": 44.24,
+   "mean": 52.8,
+   "welfareType": "income",
+   "modelled": true
+  },
+  "SXM": {
+   "probs": [
+    0.0066,
+    0.0427,
+    0.3277,
+    0.3184,
+    0.2592,
+    0.0454
+   ],
+   "median": 35.89,
+   "mean": 55.59,
+   "welfareType": "income",
+   "modelled": true
+  },
+  "MAF": {
+   "probs": [
+    0.0048,
+    0.031,
+    0.2635,
+    0.3158,
+    0.3204,
+    0.0645
+   ],
+   "median": 42.76,
+   "mean": 66.64,
+   "welfareType": "income",
+   "modelled": true
+  },
+  "MCO": {
+   "probs": [
+    0.0001,
+    0.0023,
+    0.0917,
+    0.3494,
+    0.5166,
+    0.0399
+   ],
+   "median": 58.1,
+   "mean": 69.34,
+   "welfareType": "income",
+   "modelled": true
+  },
+  "LIE": {
+   "probs": [
+    0.0012,
+    0.0272,
+    0.531,
+    0.3474,
+    0.0898,
+    0.0034
+   ],
+   "median": 25.93,
+   "mean": 30.94,
+   "welfareType": "income",
+   "modelled": true
+  },
+  "VGB": {
+   "probs": [
+    0.0121,
+    0.0745,
+    0.435,
+    0.2815,
+    0.1706,
+    0.0263
+   ],
+   "median": 26.82,
+   "mean": 41.8,
+   "welfareType": "income",
+   "modelled": true
+  },
+  "NRU": {
+   "probs": [
+    0.0318,
+    0.5548,
+    0.3924,
+    0.0184,
+    0.0026,
+    0
+   ],
+   "median": 7.22,
+   "mean": 8.94,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "TUV": {
+   "probs": [
+    0.0133,
+    0.3462,
+    0.5661,
+    0.0582,
+    0.0154,
+    0.0008
+   ],
+   "median": 10.33,
+   "mean": 13.79,
+   "welfareType": "consumption",
+   "modelled": false
+  },
+  "PLW": {
+   "probs": [
+    0.0184,
+    0.2425,
+    0.661,
+    0.0655,
+    0.0121,
+    0.0005
+   ],
+   "median": 11.9,
+   "mean": 14.62,
+   "welfareType": "income",
+   "modelled": true
+  },
+  "SMR": {
+   "probs": [
+    0,
+    0.0007,
+    0.0317,
+    0.1742,
+    0.683,
+    0.1104
+   ],
+   "median": 83.07,
+   "mean": 98.89,
+   "welfareType": "income",
+   "modelled": true
+  }
+ },
+ "source": {
+  "title": "World Bank, Poverty and Inequality Platform (2024, 2021 PPP)",
+  "url": "https://pip.worldbank.org/"
+ }
+}

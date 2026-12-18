@@ -1,0 +1,17 @@
+{
+ "unit": "twin deliveries per 1,000 deliveries",
+ "note": "The engine converts this to the chance that a newborn is a twin: 2t / (1000 + t). Triplets and higher are ignored. Regional rates only for now; the paper's per-country table is in its supplementary material.",
+ "rates": {
+  "Africa": 17.1,
+  "Asia": 9.2,
+  "Europe": 14.4,
+  "North America": 16.9,
+  "Oceania": 14.8,
+  "South America": 9.3
+ },
+ "world": 12,
+ "source": {
+  "title": "Monden C, Pison G, Smits J. Twin Peaks: more twinning in humans than ever before. Hum Reprod 2021;36(6):1666-73. Table 1, 2010–2015.",
+  "url": "https://doi.org/10.1093/humrep/deab029"
+ }
+}
