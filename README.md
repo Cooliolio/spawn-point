@@ -9,6 +9,7 @@ npm run simulate  # 100k lives → public/data/tiers.json (re-run after changing
 npx tsx scripts/tune-race.ts 300  # Impossible mode: the bot plays 300 courses; reports wins and margin over the leader
 npm test       # engine, stage and tier tests (fails if tiers.json is stale)
 npm run dev    # plain text UI; the life is in the URL: /#seed=k3j9x2
+./scripts/make-icons.sh  # redraw the icons and the link-preview image from scripts/art/*.svg
 ```
 
 ## Layout
@@ -74,3 +75,11 @@ Left out for now: Down syndrome (no sound worldwide live-birth figure; it waits 
 - Each stage draws exactly one number from its own stream, seeded from `${seed}/${stageId}`. Nothing else may use it. So a stage's roll never depends on which stages ran before it: the same seed gives the same country, birthday and wealth in every mode, and adding a stage changes no other roll.
 - `roll()` is derived from `outcomes()`, so the rarest-possible search and the real rolls can't disagree.
 - A life depends on the engine *and* the data, so the game version is `ENGINE_VERSION + dataVersion` (a hash of the JSON).
+
+## Link previews and icons
+
+`index.html` has the link-preview tags (Open Graph and X cards) and the icons. The preview image and the canonical link use the full address `https://spawnpoint.cooliolio.com`, so change them there if the site moves.
+
+The pictures are drawn in `scripts/art/` (`icon.svg`, `og-image.svg`) and rendered into `public/` by `./scripts/make-icons.sh` (needs `rsvg-convert` and ImageMagick). The rendered files are committed, so the Docker build doesn't need either tool.
+
+Results are shared as `#seed=…` links. Link previews never see the part after `#`, so every shared link shows the same preview, not that life's card.

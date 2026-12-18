@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="bg" cx="80%" cy="50%" r="85%">
+      <stop offset="0" stop-color="#1f2937"/>
+      <stop offset="1" stop-color="#0b0c10"/>
+    </radialGradient>
+    <radialGradient id="cardbg" cx="50%" cy="45%" r="70%">
+      <stop offset="0" stop-color="#1f2937"/>
+      <stop offset="1" stop-color="#0b0c10"/>
+    </radialGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+    <clipPath id="front">
+      <rect x="-95" y="-149" width="190" height="298" rx="14"/>
+    </clipPath>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <!-- rings around the cards, like the card back -->
+  <g fill="none" stroke="#fbbf24" stroke-width="1.5" opacity="0.10">
+    <circle cx="1000" cy="315" r="60"/><circle cx="1000" cy="315" r="100"/><circle cx="1000" cy="315" r="140"/>
+    <circle cx="1000" cy="315" r="180"/><circle cx="1000" cy="315" r="220"/><circle cx="1000" cy="315" r="260"/>
+    <circle cx="1000" cy="315" r="300"/><circle cx="1000" cy="315" r="340"/><circle cx="1000" cy="315" r="380"/>
+    <circle cx="1000" cy="315" r="420"/><circle cx="1000" cy="315" r="460"/>
+  </g>
+
+  <!-- fanned cards: rare, epic, legendary -->
+  <g transform="translate(1000 330)">
+    <g transform="rotate(-16) translate(-70 0)">
+      <rect x="-95" y="-149" width="190" height="298" rx="14" fill="#15171c" stroke="#3b82f6" stroke-width="5"/>
+      <rect x="-95" y="-149" width="190" height="34" rx="14" fill="#3b82f6"/>
+    </g>
+    <g transform="rotate(14) translate(70 0)">
+      <rect x="-95" y="-149" width="190" height="298" rx="14" fill="#15171c" stroke="#a855f7" stroke-width="5"/>
+      <rect x="-95" y="-149" width="190" height="34" rx="14" fill="#a855f7"/>
+    </g>
+    <rect x="-100" y="-150" width="200" height="300" rx="20" fill="#f59e0b" opacity="0.55" filter="url(#glow)"/>
+    <g transform="translate(0 -12)">
+      <rect x="-95" y="-149" width="190" height="298" rx="14" fill="url(#cardbg)"/>
+      <g clip-path="url(#front)" fill="none" stroke="#fbbf24" stroke-width="1.5" opacity="0.22">
+        <circle r="20"/><circle r="38"/><circle r="56"/><circle r="74"/><circle r="92"/>
+        <circle r="110"/><circle r="128"/><circle r="146"/><circle r="164"/><circle r="182"/>
+      </g>
+      <circle r="9" fill="#fbbf24"/>
+      <rect x="-95" y="-149" width="190" height="298" rx="14" fill="none" stroke="#f59e0b" stroke-width="5"/>
+    </g>
+  </g>
+
+  <!-- words -->
+  <g font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">
+    <text x="80" y="218" fill="#fbbf24" opacity="0.75" font-size="22" font-weight="600" letter-spacing="5">A NEW LIFE · REAL-WORLD ODDS</text>
+    <text x="76" y="318" fill="#fbbf24" font-size="80" font-weight="800" letter-spacing="4">SPAWN POINT</text>
+    <text x="80" y="392" fill="#e5e7eb" font-size="36" font-weight="500">Be born again as anyone on Earth.</text>
+    <text x="80" y="442" fill="#e5e7eb" font-size="36" font-weight="500">How rare is your life?</text>
+    <text x="80" y="548" fill="#9ca3af" font-size="24" font-weight="500" letter-spacing="1">spawnpoint.cooliolio.com</text>
+  </g>
+</svg>
