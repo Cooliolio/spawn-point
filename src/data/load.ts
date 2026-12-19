@@ -1,4 +1,5 @@
 import type { CountriesFile, GameData, HealthFile, HistoryFile, TraitsFile, TwinsFile, VariationsFile, WealthFile } from "./types.ts";
+import type { RisksFile } from "./risk-types.ts";
 import type { TiersFile } from "../engine/tiers.ts";
 
 /** Loads the generated JSON. `read` fetches in the browser and reads files in Node. */
@@ -20,6 +21,11 @@ export const fetchFromPublic = (base = `${import.meta.env?.BASE_URL ?? "/"}data/
   if (!res.ok) throw new Error(`Failed to load ${file}: HTTP ${res.status}`);
   return res.json();
 };
+
+/** risks.json is only needed by Hyper-realistic mode, so it loads on demand. */
+export async function loadRisks(read: (file: string) => Promise<unknown>): Promise<RisksFile> {
+  return (await read("risks.json")) as RisksFile;
+}
 
 /** history.json is large and only the calculator needs it, so it loads on demand. */
 export async function loadHistory(read: (file: string) => Promise<unknown>): Promise<HistoryFile> {

@@ -51,6 +51,8 @@ export interface StageSpec<T> {
   dependsOn?: StateKey[];
   outcomes(state: LifeState): Outcome<T>[];
   describe(outcome: Outcome<T>, state: LifeState): Omit<StageResult<T>, "value" | "probability" | "kind">;
+  /** True for an outcome that stops the life here (Hyper mode's losses). */
+  endsRun?(outcome: Outcome<T>, state: LifeState): boolean;
 }
 
 /**
@@ -63,6 +65,7 @@ export function defineStage<T>(spec: StageSpec<T>): Stage<T> {
     value: o.value,
     probability: o.probability,
     kind,
+    endsRun: spec.endsRun?.(o, state) ?? false,
     ...spec.describe(o, state),
   });
   return {
@@ -74,6 +77,7 @@ export function defineStage<T>(spec: StageSpec<T>): Stage<T> {
     skippable: spec.skippable,
     fixed: spec.fixed,
     dependsOn: spec.dependsOn,
+    canEndRun: spec.endsRun !== undefined,
     outcomes: spec.outcomes,
     roll(state: LifeState, rng: Rng): StageResult<T> {
       const r = rng.next();

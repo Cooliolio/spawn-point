@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 
-import { loadGameData } from "../src/data/load.ts";
+import { loadGameData, loadRisks } from "../src/data/load.ts";
 import type { GameData } from "../src/data/types.ts";
 import { runLife } from "../src/engine/pipeline.ts";
 import { rarestPossible } from "../src/engine/rarity.ts";
@@ -16,7 +16,8 @@ let all: Stage[];
 
 beforeAll(async () => {
   const dir = join(import.meta.dirname, "..", "public", "data");
-  data = await loadGameData(async (f) => JSON.parse(await readFile(join(dir, f), "utf8")));
+  const read = async (f: string) => JSON.parse(await readFile(join(dir, f), "utf8"));
+  data = { ...(await loadGameData(read)), risks: await loadRisks(read) };
   all = createStages(data);
 });
 

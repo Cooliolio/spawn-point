@@ -95,11 +95,45 @@ export function rarestPossible(stages: Stage[]): RarestLife {
     if (hit) return hit;
 
     const stage = stages[i];
+    const outcomes = stage.outcomes(state);
+
+    /*
+     * If no later stage reads this stage's key and none of its outcomes can end the
+     * life, then whatever it rolls, the rest of the life is the same. So there is
+     * nothing to search: one outcome is best and the others cannot beat it. Taking
+     * it saves enumerating every branch below — birthday alone has 366, health 2^9
+     * — which is what makes a 17-stage mode searchable at all.
+     *
+     * Scored: the least likely outcome, which is what "rarest" means. Unscored: the
+     * most likely one, because it adds nothing to the score and the rarest life
+     * should read as an ordinary life with extraordinary rolls, not as a pile-up of
+     * every condition at once.
+     */
+    const laterKeys = needed[i + 1];
+    if (laterKeys !== null && !laterKeys.includes(stage.key) && !stage.canEndRun) {
+      const rarest = stage.kind === "neutral";
+      let pick: Outcome<unknown> | null = null;
+      for (const o of outcomes) {
+        if (!(o.probability > 0)) continue;
+        if (pick === null || (rarest ? o.probability < pick.probability : o.probability > pick.probability)) pick = o;
+      }
+      if (!pick) throw new Error(`Stage ${stage.id} has no possible outcomes`);
+      const rest = search(i + 1, { ...state, [stage.key]: pick.value });
+      const only: RarestLife = {
+        log10Odds: (rarest ? Math.log10(pick.probability) : 0) + rest.log10Odds,
+        path: [{ stageId: stage.id, outcome: pick }, ...rest.path],
+      };
+      memo.set(memoKey, only);
+      return only;
+    }
+
     let best: RarestLife | null = null;
-    for (const outcome of stage.outcomes(state)) {
+    for (const outcome of outcomes) {
       if (!(outcome.probability > 0)) continue; // impossible outcomes can't happen
       const next = { ...state, [stage.key]: outcome.value };
-      const rest = search(i + 1, next);
+      // An outcome that ends the life (Hyper mode's losses) stops the search too:
+      // the stages after it never roll, so they add nothing.
+      const rest = stage.resultFor(state, outcome).endsRun ? { log10Odds: 0, path: [] } : search(i + 1, next);
       // Only neutral stages are scored; others still shape later stages' odds.
       const own = stage.kind === "neutral" ? Math.log10(outcome.probability) : 0;
       const total = own + rest.log10Odds;
@@ -125,6 +159,7 @@ export function rarestLife(stages: Stage[], rarest: RarestLife): Life {
   const state: LifeState = {};
   const results: StageOutcome[] = [];
   let log10Odds = 0;
+  let endedAt: string | undefined;
   for (const { stageId, outcome } of rarest.path) {
     const stage = byId.get(stageId);
     if (!stage) continue;
@@ -132,6 +167,10 @@ export function rarestLife(stages: Stage[], rarest: RarestLife): Life {
     (state as Record<string, unknown>)[stage.key] = outcome.value;
     if (result.kind === "neutral") log10Odds += Math.log10(result.probability);
     results.push({ ...result, stageId, chapter: stage.chapter, skippable: stage.skippable });
+    if (result.endsRun) {
+      endedAt = stageId;
+      break;
+    }
   }
-  return { seed: "rarest", state, results, log10Odds };
+  return { seed: "rarest", state, results, log10Odds, endedAt };
 }

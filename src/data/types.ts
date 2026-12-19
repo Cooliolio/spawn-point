@@ -1,3 +1,4 @@
+import type { RisksFile } from "./risk-types.ts";
 /** Shapes of the generated JSON files in public/data/. */
 
 export interface Source {
@@ -115,7 +116,17 @@ export interface Stat {
   globalNote?: string;
 }
 
-export type HealthConditionId = "chd" | "cleft" | "ntd" | "sickle" | "hearing" | "clubfoot" | "thalassaemia" | "hypothyroid";
+export type HealthConditionId =
+  | "chd"
+  | "cleft"
+  | "ntd"
+  | "sickle"
+  | "hearing"
+  | "clubfoot"
+  | "thalassaemia"
+  | "hypothyroid"
+  /** Hyper-realistic mode only: its rate comes from the mother's age. */
+  | "down";
 
 /**
  * How good the figure behind a trait is. Shown on the card so a commonly repeated
@@ -198,6 +209,8 @@ export interface GameData {
   wealth: WealthFile;
   health: HealthFile;
   traits: TraitsFile;
+  /** Loaded only by Hyper-realistic mode. */
+  risks?: RisksFile;
   /** Loaded only for the calculator. */
   history?: HistoryFile;
   dataVersion: string;

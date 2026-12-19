@@ -92,6 +92,8 @@ function cardRow(r: StageOutcome): [string, string] {
     }
     case "colourVision":
       return ["Colour vision", r.value ? "Deficiency" : "Typical"];
+    case "motherAge":
+      return ["Mother's age", (r.value as { label: string }).label];
     default:
       return [r.stageId, r.label];
   }

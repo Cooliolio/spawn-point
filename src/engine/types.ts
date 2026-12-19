@@ -1,3 +1,4 @@
+import type { AgeBand } from "../data/risk-types.ts";
 import type { Country, HealthConditionId, Sex, Source, Variation, WealthClass } from "../data/types.ts";
 import type { Rng } from "./rng.ts";
 
@@ -39,6 +40,16 @@ export interface LifeState {
   colourVision?: boolean;
   /** Traits carried (Normal mode); empty = none of them. */
   traits?: string[];
+  /** Hyper-realistic mode. */
+  motherAge?: AgeBand;
+  pregnancyLoss?: boolean;
+  preterm?: boolean;
+  stillbirth?: boolean;
+  motherSurvives?: boolean;
+  /** False = this life ended in its first 28 days. */
+  newborn?: boolean;
+  /** False = this life ended before its fifth birthday. */
+  ageFive?: boolean;
 }
 
 export type StateKey = keyof LifeState;
@@ -67,6 +78,11 @@ export interface StageResult<T = unknown> extends Outcome<T> {
   short?: string;
   /** Only neutral results count toward the rarity score and leaderboards. */
   kind: OutcomeKind;
+  /**
+   * This life stops here: the stages after it never roll (Hyper mode's losses).
+   * The result still shows, and the ones already rolled still count.
+   */
+  endsRun?: boolean;
   rarityHint?: RarityHint;
   /** Optional short explainer shown on a card. */
   info?: string;
@@ -92,6 +108,8 @@ export interface Stage<T = unknown> {
    * search memoise. Leave undefined to mean "may depend on anything".
    */
   dependsOn?: StateKey[];
+  /** True if any outcome of this stage can end the life (Hyper mode's losses). */
+  canEndRun: boolean;
   roll(state: LifeState, rng: Rng): StageResult<T>;
   outcomes(state: LifeState): Outcome<T>[];
   /** The full result for a given outcome: label, info, kind. Used by the calculator. */

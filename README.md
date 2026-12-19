@@ -43,13 +43,13 @@ Click the Spawn Point title, or "← Start" in the controls, to go back to the s
 
 ## Modes
 
-`src/modes.ts` lists the modes: Arcade, Normal and How rare am I? (ready), Hyper-realistic (coming soon, shown disabled in the picker). A mode is a list of stage ids plus how it's played. Each stage has a kind: `neutral` results are scored; `health` and `loss` results are shown with a "not scored" tag and never count toward the score, tiers or the rarest possible life. `npm run simulate` writes tiers for every ready mode that rolls. Links carry the mode: `#seed=abc123&mode=normal` (Arcade has no `mode=`).
+`src/modes.ts` lists the modes: Arcade, Normal, Hyper-realistic and How rare am I?. A mode is a list of stage ids plus how it's played. Each stage has a kind: `neutral` results are scored; `health` and `loss` results are shown with a "not scored" tag and never count toward the score, tiers or the rarest possible life. `npm run simulate` writes tiers for every ready mode that rolls. Links carry the mode: `#seed=abc123&mode=normal` (Arcade has no `mode=`).
 
 ### Normal mode: conditions at birth
 
 Normal is Arcade plus three unscored stages, rolled after wealth: conditions present at birth and colour vision (`src/stages/health.ts`, kind `health`), and traits you are born with (`src/stages/traits.ts`, kind `trait`). They are shown calmly (no sound, particles, banners or rarity colours), never scored, and kept off the life card: they get their own Health and Traits cards in the hand. "Hide extra cards" leaves both out.
 
-**Conditions at birth** (`health.json`, built by `scripts/health-data.ts`): heart defect, cleft lip/palate, neural tube defect, sickle cell anaemia, hearing loss, clubfoot, thalassaemia and congenital hypothyroidism, each at its rate for the country (country → region → world). Clubfoot and thalassaemia are placed by WHO region, from the vendored `scripts/sources/who-regions.csv`. Down syndrome is still left out: its rate at birth depends on the mother's age and on how many pregnancies are screened, which varies hugely by country, so it waits for Hyper mode's mother's-age model.
+**Conditions at birth** (`health.json`, built by `scripts/health-data.ts`): heart defect, cleft lip/palate, neural tube defect, sickle cell anaemia, hearing loss, clubfoot, thalassaemia and congenital hypothyroidism, each at its rate for the country (country → region → world). Clubfoot and thalassaemia are placed by WHO region, from the vendored `scripts/sources/who-regions.csv`. Down syndrome is left out of Normal: its rate at birth depends on the mother's age, so it only appears in Hyper-realistic, where she is rolled.
 
 The card has room for about five rows, not eight: anything found comes first, then the conditions most common where this baby was born, then one "N more checked" line. The full list with every rate stays in the stage's info text, under the results list.
 
@@ -68,7 +68,31 @@ Each condition is rolled independently at its rate for the country, so the stage
 | Permanent hearing loss in both ears, 1.1 per 1,000 | world (screening in very highly developed countries) | Butcher et al. 2019 |
 | Colour vision deficiency, 4.38% of boys, 0.64% of girls | world | Ophthalmology 2025 meta-analysis |
 
-Left out for now: Down syndrome (no sound worldwide live-birth figure; it waits for the mother's-age model in Hyper-realistic) and congenital blindness/cataract (no clean birth-prevalence source yet). `npm run data -- --only=health` rebuilds `health.json` alone.
+Left out for now: congenital blindness/cataract (no clean birth-prevalence source yet). `npm run data -- --only=health` rebuilds `health.json` alone.
+
+### Hyper-realistic mode
+
+What a pregnancy and a small child really face, in the country you are born in. The stage order puts the pregnancy arc first, because anything that ends the life stops the rest of it:
+
+    sperm → country → motherAge → pregnancyLoss → preterm → stillbirth → motherSurvives
+          → sex → variation → twins → birthday → wealth → health → colourVision → traits
+          → newborn → ageFive
+
+**The data** (`risks.json`, built by `scripts/risk-data.ts`, loaded only when the mode is entered):
+
+- **Mother's age** — UN World Population Prospects 2024, births by age of mother, 2023. The UN's own download is 83 MB, so the six bands per country are vendored in `scripts/sources/mother-age-wpp2024.csv`. Scored, like any other neutral roll.
+- **Miscarriage** — 15.3% of recognised pregnancies, Quenby et al. (2021), *Lancet* 397:1658–1667. One worldwide figure: there is no reliable country breakdown.
+- **Born early** (before 37 weeks) — WHO GHO `PRETERMBIRTH_RATE`, 2020, 103 countries, the rest by WHO-region average.
+- **Stillbirth** — WHO GHO `WHOSIS_000014` (UN IGME), per 1,000 total births.
+- **The mother dies** — World Bank `SH.STA.MMRT`. Shown, but it never ends your run.
+- **First 28 days** and **before age five** — World Bank `SH.DYN.NMRT` and `SH.DYN.MORT` (UN IGME).
+- **Down syndrome** — Morris, Mutton & Alberman (2002), *J Med Screen* 9(1):2–6, whose curve gives the rate at birth from the mother's age alone, with no antenatal screening assumed. It joins the Health card only in this mode, labelled with her age band so it is not mistaken for a country rate.
+
+**Two risks are chained rather than rolled independently.** Being born early multiplies the first-month risk about threefold; since a country's published newborn rate already mixes preterm and term babies, both sides are scaled so the country's overall rate comes out unchanged. And the under-5 rate counts the first month, which the life has already survived, so that part is divided out before the roll. Both are asserted in `tests/hyper.test.ts`.
+
+**None of it is scored.** Every risk is a `loss` or `health` result: it shows with a "not scored" tag, adds nothing to the rarity, and sets no tier.
+
+**The content note** comes before the mode, including when a link opens straight into it, and the choice lives in `localStorage` under `rebirth.hyper.v1`. Two groups can be left out — miscarriage, and stillbirth plus the death of a child. Switched off, a stage keeps its place in the order and always comes out the safe way, so a seed still lines up between players. A life that ends early gets a quiet memorial instead of a card: no score, no tier, no personal best.
 
 ### How rare am I? (the calculator)
 
@@ -81,6 +105,10 @@ Left out for now: Down syndrome (no sound worldwide live-birth figure; it waits 
 - Nothing is sent or stored. A share link holds only the fields the player leaves ticked; if any are hidden, it carries the total score (`r`) and the hidden count (`n`) instead. A shared score lower than the visible answers allow is ignored.
 
 `npm run data -- --only=history` (or `--only=history,health`) rebuilds just those files, from the country list already on disk.
+
+## The rarest possible life
+
+`rarestPossible` in `src/engine/rarity.ts` searches the dependency chain for the lowest joint probability, memoising on the state keys the remaining stages declare. Two shortcuts keep it fast enough to run on page load: an outcome that ends the life stops the search there, and a stage whose key no later stage reads and that cannot end the life is not branched at all — one outcome is picked (the least likely if it is scored, the most likely if it is not) and the search moves on. Without the second, Hyper's 17 stages take about 15 seconds; with it, every mode together takes under half of one.
 
 ## Rules that keep seeds replayable
 

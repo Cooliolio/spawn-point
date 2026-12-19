@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-import { loadGameData, loadTiers } from "../src/data/load.ts";
+import { loadGameData, loadRisks, loadTiers } from "../src/data/load.ts";
 import { displayedScore, thresholdsFromScores, tierFor, TIERS } from "../src/engine/tiers.ts";
 import { MODES } from "../src/modes.ts";
 import { gameVersion } from "../src/stages/index.ts";
@@ -29,7 +29,8 @@ describe("tiers", () => {
   });
 
   it("tiers.json is up to date with the engine and data (else: npm run simulate)", async () => {
-    const [data, tiers] = await Promise.all([loadGameData(read), loadTiers(read)]);
+    const [base, tiers] = await Promise.all([loadGameData(read), loadTiers(read)]);
+    const data = { ...base, risks: await loadRisks(read) };
     expect(tiers.gameVersion, "tiers.json is stale: run `npm run simulate`").toBe(gameVersion(data));
     for (const mode of MODES.filter((m) => m.ready && m.input === "roll")) {
       const m = tiers.modes[mode.id];

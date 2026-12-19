@@ -1,6 +1,6 @@
 {
- "gameVersion": "3+1d9242e40f",
- "generatedAt": "2026-12-19T00:03:00.653Z",
+ "gameVersion": "3+c02f5ee245",
+ "generatedAt": "2026-12-19T00:31:50.908Z",
  "lives": 100000,
  "modes": {
   "arcade": {
@@ -55,6 +55,33 @@
     "p99": 15.7,
     "p99.9": 16.9,
     "max": 19.1
+   }
+  },
+  "hyper": {
+   "thresholds": {
+    "uncommon": 13.9,
+    "rare": 14.6,
+    "epic": 15.4,
+    "legendary": 16.3
+   },
+   "shares": {
+    "common": 0.4943,
+    "uncommon": 0.2864,
+    "rare": 0.1596,
+    "epic": 0.0482,
+    "legendary": 0.0114
+   },
+   "percentiles": {
+    "p0": 9.6,
+    "p1": 9.6,
+    "p10": 11,
+    "p25": 12.9,
+    "p50": 13.9,
+    "p75": 14.5,
+    "p90": 15,
+    "p99": 16.3,
+    "p99.9": 17.6,
+    "max": 19.8
    }
   }
  }

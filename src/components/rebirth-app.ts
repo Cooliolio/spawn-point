@@ -10,9 +10,10 @@ import { RESULT_TEXT, type RaceResult } from "../game/race.ts";
 import { RaceGame, type RaceOutcome } from "../game/raceview.ts";
 import { loadRaceStats, recordRace, type RaceStats } from "../game/stats.ts";
 import { bestFor, loadBests, recordBest, type Best, type BestByMode } from "../game/best.ts";
+import { ENDED_NOTE, ENDED_TITLE, loadHyperChoice, saveHyperChoice, type HyperChoice } from "../game/hyper.ts";
 import { raceStyles } from "../game/styles.ts";
 import { Sfx } from "../audio/sfx.ts";
-import { fetchFromPublic, loadGameData, loadTiers } from "../data/load.ts";
+import { fetchFromPublic, loadGameData, loadRisks, loadTiers } from "../data/load.ts";
 import type { GameData, Source } from "../data/types.ts";
 import { runLife, type Life } from "../engine/pipeline.ts";
 import { formatChance, formatOneIn, formatScore, rarestLife, rarestPossible, type RarestLife } from "../engine/rarity.ts";
@@ -65,6 +66,8 @@ export class RebirthApp extends LitElement {
     hold: { state: true },
     bests: { state: true },
     newBest: { state: true },
+    hyper: { state: true },
+    noteFor: { state: true },
   };
 
   mode: ModeConfig = playableMode(null);
@@ -91,6 +94,10 @@ export class RebirthApp extends LitElement {
   bests: BestByMode = loadBests();
   /** The life just finished beat the old best. */
   newBest = false;
+  /** What the player agreed to see in Hyper-realistic mode. */
+  hyper: HyperChoice = loadHyperChoice();
+  /** A mode whose content note is open, waiting for the player to accept it. */
+  noteFor: ModeConfig | null = null;
   /** The race that was just lost (phase "lost"). */
   lostRace: RaceOutcome | null = null;
   /** A won race for the current life: its card gets the Impossible mark. */
@@ -175,7 +182,18 @@ export class RebirthApp extends LitElement {
       this.ctx = { sfx: this.sfx, fx, reducedMotion: prefersReducedMotion(), skipping: false };
 
       const hash = readHash();
-      this.useMode(playableMode(hash.mode ?? this.settings.mode));
+      const wanted = playableMode(hash.mode ?? this.settings.mode);
+      // A shared link can open straight into a mode behind a content note: show the
+      // note first, and sit in the default mode until it is accepted.
+      if (wanted.contentNote && !(this.hyper.accepted && (await this.ensureRisks(wanted)))) {
+        this.lastSeed = hash.seed ?? randomSeed();
+        this.useMode(playableMode(DEFAULT_MODE));
+        this.noteFor = wanted;
+        history.replaceState(null, "", hashFor(this.lastSeed, this.mode.id));
+        this.load(this.lastSeed);
+        return;
+      }
+      this.useMode(wanted);
       if (this.calculating) {
         // Keep a shared calculator link as it is.
         if (hash.mode !== "calculator") history.replaceState(null, "", hashFor("", this.mode.id));
@@ -203,6 +221,53 @@ export class RebirthApp extends LitElement {
     else this.phase = "idle";
   }
 
+  /**
+   * Hyper-realistic mode needs risks.json, which is only fetched when it is first
+   * entered. Returns false if the fetch failed, leaving the current mode alone.
+   */
+  private async ensureRisks(mode: ModeConfig): Promise<boolean> {
+    if (!mode.contentNote || !this.data || this.data.risks) return true;
+    try {
+      this.data = { ...this.data, risks: await loadRisks(fetchFromPublic()) };
+      this.rebuildStages();
+      return true;
+    } catch (err) {
+      this.error = `Could not load the hyper-realistic data: ${err}`;
+      return false;
+    }
+  }
+
+  /** Rebuilds every stage: after risks.json arrives, or when its switches change. */
+  private rebuildStages() {
+    if (!this.data) return;
+    this.allStages = createStages(this.data, this.hyper);
+    this.useMode(this.mode);
+  }
+
+  /** The player accepted the content note, with whatever switches they chose. */
+  private acceptNote = async () => {
+    const mode = this.noteFor;
+    this.noteFor = null;
+    if (!mode) return;
+    this.hyper = saveHyperChoice({ ...this.hyper, accepted: true });
+    if (!(await this.ensureRisks(mode))) return;
+    this.rebuildStages();
+    this.settings = { ...this.settings, mode: mode.id };
+    saveSettings(this.settings);
+    this.useMode(mode);
+    const seed = this.life?.seed ?? this.lastSeed ?? randomSeed();
+    history.replaceState(null, "", hashFor(seed, mode.id));
+    this.load(seed);
+  };
+
+  /** Turns one group of risks on or off, and replays the current life without it. */
+  private setRisk(key: "pregnancyLoss" | "childDeath", on: boolean) {
+    this.hyper = saveHyperChoice({ ...this.hyper, [key]: on });
+    if (!this.data?.risks) return;
+    this.rebuildStages();
+    if (this.life) this.load(this.life.seed);
+  }
+
   /** Switches the stage set, rarest life and tiers to a mode. */
   private useMode(mode: ModeConfig) {
     this.mode = mode;
@@ -217,7 +282,7 @@ export class RebirthApp extends LitElement {
 
   /** Saves a life watched to the end as the new best, if it beats the old one. */
   private recordFinished(life: Life) {
-    if (!this.data || this.mode.input !== "roll") return;
+    if (!this.data || this.mode.input !== "roll" || life.endedAt) return;
     const next = recordBest(this.bests, this.mode.id, gameVersion(this.data), life);
     this.newBest = next !== this.bests;
     this.bests = next;
@@ -258,9 +323,15 @@ export class RebirthApp extends LitElement {
    * Picks a mode and replays the current seed in it. Stages roll from their own
    * streams, so the rolls both modes share come out the same.
    */
-  private setMode(id: ModeId) {
+  private async setMode(id: ModeId) {
     const mode = playableMode(id);
     if (mode.id === this.mode.id || !this.data) return;
+    // A mode with a content note asks first, every session until it is accepted.
+    if (mode.contentNote && !this.hyper.accepted) {
+      this.noteFor = mode;
+      return;
+    }
+    if (!(await this.ensureRisks(mode))) return;
     this.settings = { ...this.settings, mode: mode.id };
     saveSettings(this.settings);
     this.useMode(mode);
@@ -459,6 +530,12 @@ export class RebirthApp extends LitElement {
     }
 
     this.animEl.replaceChildren();
+    // A life that ended early gets a quiet memorial, never a card or a score.
+    if (life.endedAt) {
+      if (gen !== this.gen) return;
+      this.phase = "done";
+      return;
+    }
     const card = animateLifeCard(this.animEl, life, this.tier, ctx, this.cardOptions);
     if (this.instant) this.finish(card);
     else await this.run(card);
@@ -1091,6 +1168,104 @@ export class RebirthApp extends LitElement {
         width: min(300px, 86vw);
         margin: 0 auto;
       }
+      /* Hyper-realistic: content note, risk switches and the memorial. */
+      .risk-switches {
+        display: flex;
+        gap: 0.5rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin: -0.4rem 0 0.9rem;
+      }
+      .chip {
+        font-size: 0.78rem;
+        padding: 0.25rem 0.7rem;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 180, 196, 0.35);
+        background: transparent;
+        color: #9ca3af;
+      }
+      .chip[aria-pressed="true"] {
+        color: #cfe1ea;
+        border-color: rgba(148, 180, 196, 0.8);
+        background: rgba(148, 180, 196, 0.12);
+      }
+      .note-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        display: grid;
+        place-items: center;
+        padding: 1rem;
+        background: rgba(5, 6, 9, 0.82);
+        backdrop-filter: blur(4px);
+      }
+      .note {
+        max-width: 30rem;
+        display: grid;
+        gap: 0.8rem;
+        padding: 1.5rem;
+        border-radius: 1rem;
+        background: #11131a;
+        border: 1px solid rgba(148, 180, 196, 0.3);
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+        text-align: left;
+      }
+      .note h2 {
+        margin: 0;
+        font-size: 1.25rem;
+        color: #cfe1ea;
+      }
+      .note p {
+        margin: 0;
+        font-size: 0.9rem;
+        line-height: 1.5;
+      }
+      .risk-row {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 0.9rem;
+        cursor: pointer;
+      }
+      .note .buttons {
+        display: flex;
+        gap: 0.6rem;
+        justify-content: flex-end;
+        margin-top: 0.3rem;
+      }
+      .memorial {
+        display: grid;
+        justify-items: center;
+        gap: 0.7rem;
+        max-width: 28rem;
+        margin: 2rem auto;
+        text-align: center;
+      }
+      .memorial-mark {
+        width: 3.5rem;
+        height: 3.5rem;
+      }
+      .memorial-title {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #cfe1ea;
+      }
+      .memorial-where {
+        font-size: 0.85rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #94b4c4;
+      }
+      .memorial p {
+        margin: 0;
+        font-size: 0.88rem;
+        line-height: 1.55;
+      }
+      .memorial .buttons {
+        display: flex;
+        gap: 0.6rem;
+        margin-top: 0.4rem;
+      }
       .new-best {
         margin-left: 0.5rem;
         padding: 0.1rem 0.55rem;
@@ -1378,7 +1553,26 @@ export class RebirthApp extends LitElement {
           </button>`,
         )}
       </div>
-      <p class="mode-blurb">${this.mode.blurb}</p>`;
+      <p class="mode-blurb">${this.mode.blurb}</p>
+      ${this.mode.contentNote && this.hyper.accepted
+        ? html`<div class="risk-switches" role="group" aria-label="What this mode rolls">
+            ${(
+              [
+                ["pregnancyLoss", "Miscarriage"],
+                ["childDeath", "Stillbirth and child death"],
+              ] as const
+            ).map(
+              ([key, label]) => html`<button
+                class="chip"
+                aria-pressed=${this.hyper[key]}
+                @click=${() => this.setRisk(key, !this.hyper[key])}
+                title=${this.hyper[key] ? `Leave ${label.toLowerCase()} out` : `Include ${label.toLowerCase()}`}
+              >
+                ${this.hyper[key] ? "✓" : "✕"} ${label}
+              </button>`,
+            )}
+          </div>`
+        : nothing}`;
   }
 
   private renderControls() {
@@ -1527,6 +1721,67 @@ export class RebirthApp extends LitElement {
     </dialog>`;
   }
 
+  /**
+   * The content note for Hyper-realistic mode, with the two switches. It appears
+   * before the mode is entered, and the choice is remembered.
+   */
+  private renderContentNote(mode: ModeConfig) {
+    return html`<div class="note-backdrop">
+      <div class="note" role="dialog" aria-modal="true" aria-labelledby="note-title">
+        <h2 id="note-title">${mode.name}</h2>
+        <p>
+          This mode rolls what a pregnancy and a small child really face: miscarriage, stillbirth, a mother who does not
+          survive the birth, and death in the first month or before age five. It uses real rates for the country you are
+          born in.
+        </p>
+        <p class="muted">
+          These are shown plainly, with no sound, no colours and no score. Some of them may be close to home. You can
+          leave either group out now, or change it later.
+        </p>
+        <label class="risk-row">
+          <input
+            type="checkbox"
+            .checked=${this.hyper.pregnancyLoss}
+            @change=${(e: Event) => (this.hyper = { ...this.hyper, pregnancyLoss: (e.target as HTMLInputElement).checked })}
+          />
+          <span>Include miscarriage</span>
+        </label>
+        <label class="risk-row">
+          <input
+            type="checkbox"
+            .checked=${this.hyper.childDeath}
+            @change=${(e: Event) => (this.hyper = { ...this.hyper, childDeath: (e.target as HTMLInputElement).checked })}
+          />
+          <span>Include stillbirth and the death of a child</span>
+        </label>
+        <div class="buttons">
+          <button class="secondary" @click=${() => (this.noteFor = null)}>Not now</button>
+          <button class="primary" @click=${this.acceptNote}>Enter ${mode.name}</button>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  /** A life that ended early: a quiet card with the facts, and no score. */
+  private renderMemorial(life: Life) {
+    const ended = life.endedAt!;
+    const result = life.results.find((r) => r.stageId === ended);
+    const country = life.state.country;
+    return html`<div class="memorial">
+      <svg class="memorial-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="22" fill="none" stroke="#94b4c4" stroke-width="2" opacity="0.35" />
+        <circle cx="32" cy="32" r="13" fill="none" stroke="#94b4c4" stroke-width="2" opacity="0.6" />
+      </svg>
+      <div class="memorial-title">${ENDED_TITLE[ended] ?? result?.label}</div>
+      ${country ? html`<div class="memorial-where">${country.name}</div>` : nothing}
+      <p>${result?.info || ENDED_NOTE[ended] || ""}</p>
+      <div class="buttons">
+        <button class="primary" @click=${this.reborn}>Be reborn</button>
+        <button class="secondary" @click=${this.goHome}>Back to start</button>
+      </div>
+    </div>`;
+  }
+
   private renderLost(o: RaceOutcome) {
     const { wins, attempts } = this.raceStats;
     return html`<div class="intro lost-screen">
@@ -1577,6 +1832,7 @@ export class RebirthApp extends LitElement {
           ? html`<div class="intro hero">${this.renderSpawn(false)}<div class="kicker">Loading…</div></div>`
           : nothing}
         ${phase === "idle" && life ? this.renderHero(life.seed) : nothing}
+        ${phase === "done" && life?.endedAt ? this.renderMemorial(life) : nothing}
         ${phase === "lost" && life && this.lostRace ? this.renderLost(this.lostRace) : nothing}
         ${this.hold
           ? html`<div class="hold" role="status">
@@ -1640,7 +1896,7 @@ export class RebirthApp extends LitElement {
             )}
           </ol>`
         : nothing}
-      ${life && phase === "done"
+      ${life && phase === "done" && !life.endedAt
         ? html`<p class="total">
             ${tier ? html`<span class="tier ${tier}">${tier}</span>` : nothing}
             ${formatOneIn(life.log10Odds)} · Rarity ${formatScore(life.log10Odds)}
@@ -1650,6 +1906,7 @@ export class RebirthApp extends LitElement {
 
       </div>
 
+      ${this.noteFor ? this.renderContentNote(this.noteFor) : nothing}
       ${this.renderRarestDialog()}
       <p class="meta" ?hidden=${this.calculating}>
         ${this.rarest

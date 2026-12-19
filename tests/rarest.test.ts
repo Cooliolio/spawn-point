@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 
-import { loadGameData } from "../src/data/load.ts";
+import { loadGameData, loadRisks } from "../src/data/load.ts";
 import type { GameData } from "../src/data/types.ts";
 import { rarestLife, rarestPossible } from "../src/engine/rarity.ts";
 import { bestFor, recordBest, type BestByMode } from "../src/game/best.ts";
@@ -14,7 +14,7 @@ let data: GameData;
 beforeAll(async () => {
   const dir = join(import.meta.dirname, "..", "public", "data");
   const read = async (f: string) => JSON.parse(await readFile(join(dir, f), "utf8"));
-  data = await loadGameData(read);
+  data = { ...(await loadGameData(read)), risks: await loadRisks(read) };
 });
 
 describe("rarest possible life as a card", () => {

@@ -16,6 +16,8 @@ export interface Life {
    * Health and loss results never count. Kept in log space so tiny odds never underflow.
    */
   log10Odds: number;
+  /** Set when a stage ended the life early: the stage that did (Hyper mode). */
+  endedAt?: string;
 }
 
 /** The random stream for one stage of one life. */
@@ -42,6 +44,8 @@ export function runLife(seed: string, stages: Stage[]): Life {
     (state as Record<string, unknown>)[stage.key] = result.value;
     if (result.kind === "neutral") log10Odds += Math.log10(result.probability);
     results.push({ ...result, stageId: stage.id, chapter: stage.chapter, skippable: stage.skippable });
+    // A loss ends the life here: later stages never happen, so they never roll.
+    if (result.endsRun) return { seed, state, results, log10Odds, endedAt: stage.id };
   }
 
   return { seed, state, results, log10Odds };

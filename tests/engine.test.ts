@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 
-import { loadGameData } from "../src/data/load.ts";
+import { loadGameData, loadRisks } from "../src/data/load.ts";
 import type { GameData, Sex } from "../src/data/types.ts";
 import { runLife } from "../src/engine/pipeline.ts";
 import { formatOneIn, rarestPossible } from "../src/engine/rarity.ts";
@@ -16,7 +16,8 @@ let stages: Stage[];
 
 beforeAll(async () => {
   const dir = join(import.meta.dirname, "..", "public", "data");
-  data = await loadGameData(async (f) => JSON.parse(await readFile(join(dir, f), "utf8")));
+  const read = async (f: string) => JSON.parse(await readFile(join(dir, f), "utf8"));
+  data = { ...(await loadGameData(read)), risks: await loadRisks(read) };
   stages = createStages(data);
 });
 
@@ -118,8 +119,11 @@ describe("stages", () => {
     for (let i = 0; i < 200; i++) {
       const life = runLife(`chk${i}`, stages);
       const state: LifeState = {};
+      // A life that ends early (Hyper mode) has a result only up to the stage that ended it.
+      expect(life.results.length).toBe(life.endedAt ? stages.findIndex((x) => x.id === life.endedAt) + 1 : stages.length);
       for (const [j, stage] of stages.entries()) {
         const r = life.results[j];
+        if (!r) break;
         const match = stage.outcomes(state).find((o) => o.value === r.value);
         expect(match, stage.id).toBeDefined();
         expect(match!.probability).toBe(r.probability);

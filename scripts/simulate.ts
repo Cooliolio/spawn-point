@@ -10,7 +10,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { loadGameData } from "../src/data/load.ts";
+import { loadGameData, loadRisks } from "../src/data/load.ts";
 import { runLife } from "../src/engine/pipeline.ts";
 import { formatOneIn } from "../src/engine/rarity.ts";
 import { createRng } from "../src/engine/rng.ts";
@@ -34,7 +34,9 @@ function* seeds(n: number) {
 
 async function main() {
   if (!Number.isInteger(LIVES) || LIVES < 1000) throw new Error(`Need at least 1,000 lives, got ${process.argv[2]}`);
-  const data = await loadGameData(async (f) => JSON.parse(await readFile(join(DATA_DIR, f), "utf8")));
+  const read = async (f: string) => JSON.parse(await readFile(join(DATA_DIR, f), "utf8"));
+  // Hyper-realistic mode needs risks.json, which the game only loads on demand.
+  const data = { ...(await loadGameData(read)), risks: await loadRisks(read) };
   const all = createStages(data);
 
   const modes: Record<string, ModeTiers> = {};

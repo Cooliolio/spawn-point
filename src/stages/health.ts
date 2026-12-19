@@ -1,3 +1,4 @@
+import type { RisksFile } from "../data/risk-types.ts";
 import { getStat } from "../data/stat.ts";
 import type { HealthCondition, HealthConditionId, HealthFile, Scope } from "../data/types.ts";
 import { defineStage } from "../engine/stage.ts";
@@ -32,15 +33,39 @@ export function scopeText(c: HealthCondition, state: LifeState): { rate: number;
  * at its rate for the country (country → region → world), so the stage's outcomes
  * are every combination of them. Shown neutrally and never scored.
  */
-export function createHealthStage(file: HealthFile) {
-  const conditions = file.conditions;
+export function createHealthStage(file: HealthFile, risks?: RisksFile) {
+  // Down syndrome only joins once the mother's age is rolled (Hyper-realistic mode):
+  // its rate at birth depends on it, so without that there is no honest figure.
+  const conditions: HealthCondition[] = risks
+    ? [
+        ...file.conditions,
+        {
+          id: "down",
+          name: "Down syndrome",
+          short: "Down syndrome",
+          // Filled in per life from the mother's age; the stat is only the fallback.
+          stat: { global: risks.downSyndrome.byBand["30–34"] ?? 1 / 700, globalNote: "by the mother's age" },
+          info: risks.downSyndrome.info,
+          year: risks.downSyndrome.year,
+          quality: risks.downSyndrome.quality,
+          source: risks.downSyndrome.source,
+        },
+      ]
+    : file.conditions;
+
+  /** Down syndrome's rate comes from the mother's age, not the country. */
+  const rateOf = (c: HealthCondition, state: LifeState): number =>
+    c.id === "down" && risks && state.motherAge
+      ? (risks.downSyndrome.byBand[state.motherAge.label] ?? c.stat.global)
+      : getStat(c.stat, state.country?.iso3).rate;
   const cache = new Map<string, Outcome<HealthConditionId[]>[]>();
 
   const outcomesFor = (state: LifeState): Outcome<HealthConditionId[]>[] => {
-    const key = state.country?.iso3 ?? "";
+    // Down syndrome depends on the mother's age too, so it is part of the cache key.
+    const key = `${state.country?.iso3 ?? ""}|${state.motherAge?.label ?? ""}`;
     let list = cache.get(key);
     if (list) return list;
-    const rates = conditions.map((c) => getStat(c.stat, state.country?.iso3).rate);
+    const rates = conditions.map((c) => rateOf(c, state));
     list = [];
     for (let mask = 0; mask < 1 << conditions.length; mask++) {
       let p = 1;
@@ -65,14 +90,15 @@ export function createHealthStage(file: HealthFile) {
   const details = (value: HealthConditionId[], state: LifeState): CardLine[] => {
     const row = (c: (typeof conditions)[number]): CardLine => {
       const found = value.includes(c.id);
-      const rate = scopeText(c, state).rate;
+      const rate = rateOf(c, state);
+      // The others are the country's rates; this one is the mother's age, so say so.
+      const label =
+        c.id === "down" && state.motherAge ? `Down syndrome · ${state.motherAge.label}` : (CARD_LABEL[c.id] ?? c.short);
       // A few places record no cases at all (e.g. sickle cell in parts of Europe).
-      return { label: CARD_LABEL[c.id] ?? c.short, value: found ? "Yes" : "No", note: rate > 0 ? oneIn(rate) : "almost never", marked: found };
+      return { label, value: found ? "Yes" : "No", note: rate > 0 ? oneIn(rate) : "almost never", marked: found };
     };
     const found = conditions.filter((c) => value.includes(c.id));
-    const rest = conditions
-      .filter((c) => !value.includes(c.id))
-      .sort((a, b) => scopeText(b, state).rate - scopeText(a, state).rate);
+    const rest = conditions.filter((c) => !value.includes(c.id)).sort((a, b) => rateOf(b, state) - rateOf(a, state));
     const shown = [...found, ...rest.slice(0, Math.max(0, MAX_ROWS - found.length))];
     const hidden = conditions.length - shown.length;
     const lines = shown.map(row);
@@ -88,13 +114,16 @@ export function createHealthStage(file: HealthFile) {
     chapter: "birth",
     key: "health",
     kind: "health",
-    dependsOn: ["country"],
+    dependsOn: ["country", "motherAge"],
     outcomes: outcomesFor,
     describe: ({ value }, state) => {
       if (value.length === 0) {
         return {
           label: "No conditions found at birth",
-          info: `Checked for: ${conditions.map((c) => c.short.toLowerCase()).join(", ")}. About ${Math.round(
+          // Lower-cased to read as a list, except names that are always capitalised.
+          info: `Checked for: ${conditions
+            .map((c) => (c.id === "down" ? c.short : c.short.toLowerCase()))
+            .join(", ")}. About ${Math.round(
             (1 - outcomesFor(state)[0].probability) * 1000,
           )} in 1,000 babies ${state.country ? `in ${state.country.name}` : "worldwide"} are born with at least one of these.`,
           details: details(value, state),
@@ -106,7 +135,11 @@ export function createHealthStage(file: HealthFile) {
         short: found.map((c) => c.short).join(", "),
         info: found
           .map((c) => {
-            const { rate, where } = scopeText(c, state);
+            const rate = rateOf(c, state);
+            const where =
+              c.id === "down" && state.motherAge
+                ? `to a mother ${state.motherAge.label}`
+                : scopeText(c, state).where;
             return `${c.name}: about ${oneIn(rate)} babies ${where} (${c.year}). ${c.info}`;
           })
           .join("\n\n"),

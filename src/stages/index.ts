@@ -3,6 +3,17 @@ import type { Stage } from "../engine/types.ts";
 import { birthdayStage } from "./birthday.ts";
 import { createCountryStage } from "./country.ts";
 import { createColourVisionStage, createHealthStage } from "./health.ts";
+import {
+  ALL_RISKS,
+  createAgeFiveStage,
+  createMotherAgeStage,
+  createMotherSurvivesStage,
+  createNewbornStage,
+  createPregnancyLossStage,
+  createPretermStage,
+  createStillbirthStage,
+  type RiskOptions,
+} from "./risks.ts";
 import { createSexStage } from "./sex.ts";
 import { spermStage } from "./sperm.ts";
 import { createTraitsStage } from "./traits.ts";
@@ -16,8 +27,23 @@ import { createWealthStage } from "./wealth.ts";
  */
 export const ENGINE_VERSION = "3";
 
-/** Every stage, in game order. Modes pick and order the ones they use (see modes.ts). */
-export function createStages(data: GameData): Stage[] {
+/**
+ * Every stage, in game order. Modes pick and order the ones they use (see modes.ts).
+ * The Hyper-realistic ones only exist once risks.json is loaded, which happens when
+ * the player enters that mode.
+ */
+export function createStages(data: GameData, risks: RiskOptions = ALL_RISKS): Stage[] {
+  const hyper = data.risks
+    ? ([
+        createMotherAgeStage(data.risks),
+        createPregnancyLossStage(data.risks, risks),
+        createPretermStage(data.risks),
+        createStillbirthStage(data.risks, risks),
+        createMotherSurvivesStage(data.risks),
+        createNewbornStage(data.risks, risks),
+        createAgeFiveStage(data.risks, risks),
+      ] as Stage[])
+    : [];
   return [
     spermStage,
     createCountryStage(data.countries, data.history),
@@ -26,9 +52,10 @@ export function createStages(data: GameData): Stage[] {
     createTwinsStage(data.twins),
     birthdayStage,
     createWealthStage(data.wealth),
-    createHealthStage(data.health),
+    createHealthStage(data.health, data.risks),
     createColourVisionStage(data.health),
     createTraitsStage(data.traits),
+    ...hyper,
   ] as Stage[];
 }
 

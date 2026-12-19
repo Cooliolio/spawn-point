@@ -191,7 +191,7 @@ const WHO_REGION_NAME: Record<string, string> = {
   WPR: "the Western Pacific",
 };
 
-function readWhoRegions(): Map<string, string> {
+export function readWhoRegions(): Map<string, string> {
   const text = readFileSync(join(import.meta.dirname, "sources", "who-regions.csv"), "utf8");
   const map = new Map(Object.entries(WHO_REGION_EXTRA));
   for (const line of text.split(/\r?\n/)) {
