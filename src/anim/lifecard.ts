@@ -210,6 +210,12 @@ export function buildLifeCard(life: Life, tier: Tier | null, opts: CardOptions =
   );
 
   if (opts.note) rows.append(h("li", "card-skipped", opts.note));
+  /*
+   * The card keeps a fixed, card-shaped height, and the rows are the part that
+   * gives way when there is too much. Rather than clip the last one in half,
+   * a crowded card (Hyper rolls eight) tightens its row spacing to fit.
+   */
+  if (rows.children.length >= 8) rows.classList.add("is-dense");
 
   const scoreEl = h("span", "", score.toFixed(1));
   const footer = h(
@@ -252,60 +258,58 @@ export function buildLifeCard(life: Life, tier: Tier | null, opts: CardOptions =
 
 export interface Hand {
   el: HTMLElement;
-  /** The companion cards' outer elements, for dealing them in. */
+  /** Dealt in quietly after the life card: the companion column, if there is one. */
   extras: HTMLElement[];
   tabs: HTMLElement | null;
 }
 
 /**
- * The life card with its companion cards (health, …) fanned behind it. Click a
- * card at the side, or a tab under the hand, to bring it to the front.
- * A life with no companion cards is a hand of one, laid out like a lone card.
+ * The life card, with one companion card beside it.
+ *
+ * The page is capped at 46rem, which is two cards wide and no more, so the life
+ * card holds the left and the companions share the right: every card stays full
+ * size and legible, and the tabs swap which one is over there. On a phone the
+ * two columns stack. Companions that are not in front stay in the DOM, stacked
+ * in the same grid cell, so the column never changes height as you switch.
  */
 export function buildHand(main: LifeCard, extras: { name: string; card: LifeCard }[], reduced: boolean): Hand {
-  const cards = [{ name: "Life", card: main }, ...extras];
-  const slots = cards.map(({ card }) => h("div", "hand-slot", undefined, card.el));
-  const deck = h("div", "hand-cards", undefined, ...slots);
-  const el = h("div", extras.length ? "hand has-more" : "hand", undefined, deck);
+  const mainCol = h("div", "hand-main", undefined, main.el);
+  const el = h("div", extras.length ? "hand has-more" : "hand", undefined);
 
-  let tabs: HTMLElement | null = null;
+  if (!extras.length) {
+    el.append(h("div", "hand-cards", undefined, mainCol));
+    return { el, extras: [], tabs: null };
+  }
+
+  const slots = extras.map(({ card }) => h("div", "hand-slot", undefined, card.el));
+  const side = h("div", "hand-side", undefined, ...slots);
+  el.append(h("div", "hand-cards", undefined, mainCol, side));
+
+  const tabs = h("div", "hand-tabs", undefined);
+  tabs.setAttribute("role", "group");
+  tabs.setAttribute("aria-label", "Cards beside this life");
   const tabButtons: HTMLButtonElement[] = [];
   const select = (front: number) => {
-    // The front card, then the others alternating right and left.
-    const order = [front, ...cards.map((_, i) => i).filter((i) => i !== front)];
-    order.forEach((i, pos) => {
-      slots[i].dataset.pos = String(pos);
-      slots[i].setAttribute("aria-hidden", String(pos !== 0));
+    slots.forEach((slot, i) => {
+      slot.classList.toggle("is-shown", i === front);
+      slot.setAttribute("aria-hidden", String(i !== front));
     });
     tabButtons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === front)));
   };
-  slots.forEach((slot, i) =>
-    slot.addEventListener("click", (e) => {
-      if (slot.dataset.pos === "0") return;
+  extras.forEach(({ name }, i) => {
+    const b = h("button", "hand-tab", name) as HTMLButtonElement;
+    b.type = "button";
+    b.addEventListener("click", (e) => {
       e.stopPropagation();
       select(i);
-    }),
-  );
-
-  if (extras.length) {
-    tabs = h("div", "hand-tabs", undefined);
-    tabs.setAttribute("role", "group");
-    tabs.setAttribute("aria-label", "Cards in this hand");
-    cards.forEach(({ name }, i) => {
-      const b = h("button", "hand-tab", name) as HTMLButtonElement;
-      b.type = "button";
-      b.addEventListener("click", (e) => {
-        e.stopPropagation();
-        select(i);
-      });
-      tabButtons.push(b);
-      tabs!.append(b);
     });
-    el.append(tabs);
-  }
+    tabButtons.push(b);
+    tabs.append(b);
+  });
+  el.append(tabs);
   select(0);
   for (const { card } of extras) attachTilt(card, reduced);
-  return { el, extras: extras.map((x) => x.card.el), tabs };
+  return { el, extras: [side], tabs };
 }
 
 /**

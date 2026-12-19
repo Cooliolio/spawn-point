@@ -1120,49 +1120,52 @@ export const handStyles = css`
     width: min(300px, 100%);
     margin: 1.75rem auto;
   }
-  /* Leave room for the cards peeking out at the sides on narrow screens. */
+  /* Two cards wide: the life card, and whichever companion the tabs pick. */
   .hand.has-more,
   .anim > .hand.has-more {
-    width: min(300px, 70%);
+    width: min(640px, 100%);
   }
-  .hand-cards {
-    position: relative;
-    aspect-ratio: 300 / 470;
+  .hand.has-more .hand-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
   }
   .hand .life-card,
   .anim > .hand .life-card {
     width: 100%;
     margin: 0;
   }
-  .hand-slot {
-    position: absolute;
-    inset: 0;
-    transition:
-      transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.15),
-      filter 0.3s;
+  /*
+   * Every companion sits in the same grid cell, so the column is as tall as the
+   * tallest of them and nothing jumps when you switch. Only one is shown.
+   */
+  .hand-side {
+    display: grid;
   }
-  .hand-slot[data-pos="0"] { z-index: 3; }
-  .hand-slot[data-pos="1"] {
-    z-index: 2;
-    transform: translateX(36%) rotate(7deg) scale(0.86);
-  }
-  .hand-slot[data-pos="2"] {
-    z-index: 1;
-    transform: translateX(-36%) rotate(-7deg) scale(0.86);
-  }
-  .hand-slot[data-pos="3"] {
-    z-index: 0;
-    transform: translateX(54%) rotate(13deg) scale(0.78);
-  }
-  .hand-slot:not([data-pos="0"]) {
-    cursor: pointer;
-    filter: brightness(0.6) saturate(0.8);
-  }
-  .hand-slot:not([data-pos="0"]):hover {
-    filter: brightness(0.8);
-  }
-  .hand-slot:not([data-pos="0"]) .card-tilt {
+  .hand-side .hand-slot {
+    grid-area: 1 / 1;
+    opacity: 0;
     pointer-events: none;
+    transform: translateY(10px);
+    transition:
+      opacity 0.3s ease,
+      transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+  }
+  .hand-side .hand-slot.is-shown {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+  /* Side by side is two cards wide; below that they stack. */
+  @media (max-width: 41rem) {
+    .hand.has-more,
+    .anim > .hand.has-more {
+      width: min(300px, 100%);
+    }
+    .hand.has-more .hand-cards {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
   }
   .hand-tabs {
     display: flex;
@@ -1187,7 +1190,7 @@ export const handStyles = css`
     font-weight: 600;
   }
   @media (prefers-reduced-motion: reduce) {
-    .hand-slot { transition: none; }
+    .hand-side .hand-slot { transition: none; }
   }
 
   /* Companion cards: calm, never tier colours, foil or glow. */
@@ -1556,6 +1559,11 @@ export const frameFitStyles = css`
   .life-card .card-rows li {
     padding-top: 0.14rem;
     padding-bottom: 0.14rem;
+  }
+  /* Eight rows or more: close the gaps rather than clip the last row. */
+  .life-card .card-rows.is-dense li {
+    padding-top: 0.05rem;
+    padding-bottom: 0.05rem;
   }
   .life-card .card-art-wrap {
     margin-top: 0.5rem;
