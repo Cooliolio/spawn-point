@@ -347,7 +347,7 @@ export class RebirthApp extends LitElement {
       button.title = `Open life ${life.seed}`;
       button.append(card.el);
       // The grid shows life cards only; a badge says how many more cards the hand has.
-      const more = companionsFor(life, { healthCard: this.settings.healthCard });
+      const more = companionsFor(life, { extraCards: this.settings.extraCards });
       if (more.length) {
         const badge = document.createElement("span");
         badge.className = "batch-more";
@@ -516,16 +516,17 @@ export class RebirthApp extends LitElement {
   }
 
   private get cardOptions() {
-    return { racedTime: this.racedTime, healthCard: this.settings.healthCard };
+    return { racedTime: this.racedTime, extraCards: this.settings.extraCards };
   }
 
-  private get hasHealth() {
+  /** True when this life has results that live on a companion card. */
+  private get hasExtras() {
     return !!this.life?.results.some((r) => r.kind !== "neutral");
   }
 
-  /** Deals or removes the health card, rebuilding the finished hand in place. */
-  private toggleHealthCard() {
-    this.settings = { ...this.settings, healthCard: !this.settings.healthCard };
+  /** Deals or removes the companion cards, rebuilding the finished hand in place. */
+  private toggleExtraCards() {
+    this.settings = { ...this.settings, extraCards: !this.settings.extraCards };
     saveSettings(this.settings);
     if (this.phase !== "done" || !this.life || !this.ctx) return;
     this.animEl.replaceChildren();
@@ -1594,14 +1595,14 @@ export class RebirthApp extends LitElement {
           : life && phase === "done"
             ? html`<div class="share">
                 <button class="secondary small" @click=${this.copyLink}>🔗 Copy link</button>
-                ${this.hasHealth
+                ${this.hasExtras
                   ? html`<button
                       class="secondary small"
-                      aria-pressed=${this.settings.healthCard}
-                      @click=${this.toggleHealthCard}
-                      title="Health results are never scored. Choose whether the health card is dealt."
+                      aria-pressed=${this.settings.extraCards}
+                      @click=${this.toggleExtraCards}
+                      title="Health and trait results are never scored. Choose whether their cards are dealt."
                     >
-                      ${this.settings.healthCard ? "Hide health card" : "Show health card"}
+                      ${this.settings.extraCards ? "Hide extra cards" : "Show extra cards"}
                     </button>`
                   : nothing}
                 ${"share" in navigator

@@ -1,0 +1,569 @@
+{
+ "note": "Traits you are born with that are not health conditions. Shown on their own card and never part of the rarity score. Each carries a quality badge: solid, estimate or rough.",
+ "traits": [
+  {
+   "id": "sickleTrait",
+   "name": "Sickle cell trait",
+   "short": "Sickle cell trait",
+   "yes": "Carrier",
+   "no": "No",
+   "stat": {
+    "global": 0.09051634335973498,
+    "countries": {
+     "IND": 0.0778950183343628,
+     "CHN": 0,
+     "NGA": 0.20666888512771225,
+     "PAK": 0.013600256109132442,
+     "COD": 0.20459374414950857,
+     "IDN": 0.000967399452916713,
+     "ETH": 0.014561594363379721,
+     "USA": 0.04980853074334532,
+     "BGD": 0.004463620741640824,
+     "BRA": 0.06431371004447844,
+     "EGY": 0.049130807766416706,
+     "TZA": 0.1426062380136886,
+     "MEX": 0.03477140419942912,
+     "PHL": 0,
+     "UGA": 0.1516940754489549,
+     "SDN": 0.10852598048350436,
+     "KEN": 0.10303624799143667,
+     "AFG": 0,
+     "AGO": 0.18803814719084708,
+     "YEM": 0.01866407803202664,
+     "VNM": 0,
+     "MOZ": 0.08411878729900313,
+     "RUS": 0,
+     "IRQ": 0.04728921444648927,
+     "ZAF": 0.01659207371424909,
+     "IRN": 0.05181722593357831,
+     "NER": 0.14882165957543714,
+     "MDG": 0.12953016814784585,
+     "CIV": 0.13154482228343958,
+     "CMR": 0.17946703539208111,
+     "MLI": 0.12509484774861904,
+     "UZB": 0,
+     "TUR": 0.031589662155930225,
+     "GHA": 0.15750190569641306,
+     "TCD": 0.11975526402493192,
+     "MMR": 0,
+     "DZA": 0.03291954457003693,
+     "SOM": 0.011359972874691605,
+     "BFA": 0.12559907328480482,
+     "ZMB": 0.17312859303044206,
+     "COL": 0.03761377209629489,
+     "JPN": 0,
+     "MWI": 0.09350071304351035,
+     "GBR": 0.03897312401801536,
+     "DEU": 0.021532449640114564,
+     "FRA": 0.05043010578338331,
+     "MAR": 0.016417786739078528,
+     "SAU": 0.06769981460857968,
+     "SYR": 0.08166908219904824,
+     "THA": 0,
+     "NPL": 0.007765348033439575,
+     "SEN": 0.13717972246837074,
+     "PER": 0,
+     "ARG": 0.00536158243865268,
+     "ZWE": 0.07029634200178614,
+     "GIN": 0.20518940261471724,
+     "BEN": 0.20115561172411855,
+     "BDI": 0.10562092635550356,
+     "MYS": 0,
+     "VEN": 0.053517350453794375,
+     "RWA": 0.07301257348296343,
+     "KAZ": 0,
+     "GTM": 0.04603862058802953,
+     "ITA": 0.025486555641382778,
+     "CAN": 0.02140368009349886,
+     "KHM": 0,
+     "SSD": 0.10852598048350436,
+     "PRK": 0,
+     "ESP": 0.034620137289986655,
+     "AUS": 0.008732118654608755,
+     "TGO": 0.18269237645157774,
+     "TJK": 0,
+     "ECU": 0,
+     "SLE": 0.20414567728232139,
+     "BOL": 0,
+     "PNG": 0,
+     "HTI": 0.120546070973635,
+     "CAF": 0.1460984075172645,
+     "POL": 0,
+     "KOR": 0,
+     "HND": 0.11754786490258828,
+     "JOR": 0.05968480054843794,
+     "LKA": 0.004689955223465779,
+     "UKR": 0,
+     "DOM": 0.0656387920380618,
+     "COG": 0.19489621610673505,
+     "ISR": 0.07430873538771306,
+     "MRT": 0.11744964086141668,
+     "LBR": 0.11338120388380282,
+     "CHL": 0,
+     "NLD": 0.041776383805107876,
+     "TUN": 0.04250316412906778,
+     "LAO": 0,
+     "TKM": 0,
+     "ROU": 0.006012045073373455,
+     "KGZ": 0,
+     "PRY": 0.013141256555322953,
+     "NIC": 0.07523747931038766,
+     "LBY": 0.07018270523631051,
+     "ARE": 0.016845661092332095,
+     "BEL": 0.03035995414964323,
+     "ERI": 0.013495016717427456,
+     "AZE": 0,
+     "SLV": 0.04961568824543142,
+     "SWE": 0,
+     "CUB": 0.08983645971376189,
+     "LBN": 0.11849110640673517,
+     "OMN": 0,
+     "PRT": 0.04186111875022203,
+     "GMB": 0.14839804416956745,
+     "CZE": 0,
+     "NAM": 0.0458041575982343,
+     "CHE": 0.017498852434250835,
+     "HUN": 0,
+     "AUT": 0.00737493484170208,
+     "PAN": 0.08716781350369018,
+     "GAB": 0.24873645382226645,
+     "GRC": 0.08166073289975197,
+     "GNB": 0.10515528725660044,
+     "BLR": 0,
+     "BWA": 0.02041565896772906,
+     "MNG": 0,
+     "SRB": 0.01905982378780234,
+     "NZL": 0,
+     "GNQ": 0.21788624022227113,
+     "DNK": 0,
+     "LSO": 0,
+     "IRL": 0,
+     "NOR": 0,
+     "BGR": 0.03005484370769013,
+     "CRI": 0.05621518155887693,
+     "KWT": 0.08895237674775695,
+     "SVK": 0,
+     "SGP": 0,
+     "GEO": 0,
+     "FIN": 0,
+     "HKG": 0,
+     "ARM": 0,
+     "URY": 0.0089942627025219,
+     "JAM": 0.09989141061171253,
+     "HRV": 0.009598344815501265,
+     "TLS": 0,
+     "SWZ": 0.021152327924422523,
+     "QAT": 0.09250721423360683,
+     "MDA": 0,
+     "COM": 0.06124555320336758,
+     "DJI": 0,
+     "BIH": 0.011294720555909039,
+     "ALB": 0.0526367634458996,
+     "SLB": 0,
+     "BHR": 0.11906487415173767,
+     "LTU": 0,
+     "PRI": 0.012826611154024722,
+     "SVN": 0,
+     "FJI": 0,
+     "GUY": 0.06970867245257328,
+     "MKD": 0.039633809929612705,
+     "TTO": 0.10268460596402211,
+     "CYP": 0.024499254610149384,
+     "MUS": 0,
+     "LVA": 0,
+     "SUR": 0.08337797887081347,
+     "BTN": 0,
+     "EST": 0,
+     "VUT": 0,
+     "BLZ": 0.14427475842498527,
+     "MNE": 0.022110679774997897,
+     "STP": 0.1682723699099141,
+     "LUX": 0,
+     "CPV": 0.0790621125123532,
+     "BRN": 0,
+     "MDV": 0,
+     "WSM": 0,
+     "MLT": 0.05327225575051661,
+     "ISL": 0,
+     "BHS": 0.0768,
+     "NCL": 0,
+     "MAC": 0,
+     "BRB": 0.07831632475943928,
+     "PYF": 0,
+     "GUM": 0,
+     "FSM": 0,
+     "TON": 0,
+     "LCA": 0.11849110640673517,
+     "GRD": 0.10354451150103323,
+     "VCT": 0.10354451150103323,
+     "VIR": 0,
+     "CUW": 0.07036300766735548,
+     "ABW": 0.06124555320336758,
+     "SXM": 0.07036300766735548
+    },
+    "regions": {
+     "PSE": {
+      "rate": 0.05039244169022162,
+      "region": "Western Asia"
+     },
+     "XKX": {
+      "rate": 0.0373065202365441,
+      "region": "Southern Europe"
+     },
+     "KIR": {
+      "rate": 0,
+      "region": "Micronesia"
+     },
+     "CHI": {
+      "rate": 0.03102187212950138,
+      "region": "Northern Europe"
+     },
+     "SYC": {
+      "rate": 0.10970657933158974,
+      "region": "Eastern Africa"
+     },
+     "ATG": {
+      "rate": 0.09539036325551938,
+      "region": "Caribbean"
+     },
+     "CYM": {
+      "rate": 0.09539036325551938,
+      "region": "Caribbean"
+     },
+     "MHL": {
+      "rate": 0,
+      "region": "Micronesia"
+     },
+     "DMA": {
+      "rate": 0.09539036325551938,
+      "region": "Caribbean"
+     },
+     "IMN": {
+      "rate": 0.03102187212950138,
+      "region": "Northern Europe"
+     },
+     "ASM": {
+      "rate": 0,
+      "region": "Polynesia"
+     },
+     "GRL": {
+      "rate": 0.04812895013226181,
+      "region": "Northern America"
+     },
+     "FRO": {
+      "rate": 0.03102187212950138,
+      "region": "Northern Europe"
+     },
+     "AND": {
+      "rate": 0.0373065202365441,
+      "region": "Southern Europe"
+     },
+     "KNA": {
+      "rate": 0.09539036325551938,
+      "region": "Caribbean"
+     },
+     "MNP": {
+      "rate": 0,
+      "region": "Micronesia"
+     },
+     "BMU": {
+      "rate": 0.04812895013226181,
+      "region": "Northern America"
+     },
+     "TCA": {
+      "rate": 0.09539036325551938,
+      "region": "Caribbean"
+     },
+     "GIB": {
+      "rate": 0.0373065202365441,
+      "region": "Southern Europe"
+     },
+     "MAF": {
+      "rate": 0.09539036325551938,
+      "region": "Caribbean"
+     },
+     "MCO": {
+      "rate": 0.037922745286183994,
+      "region": "Western Europe"
+     },
+     "LIE": {
+      "rate": 0.037922745286183994,
+      "region": "Western Europe"
+     },
+     "VGB": {
+      "rate": 0.09539036325551938,
+      "region": "Caribbean"
+     },
+     "NRU": {
+      "rate": 0,
+      "region": "Micronesia"
+     },
+     "TUV": {
+      "rate": 0,
+      "region": "Polynesia"
+     },
+     "PLW": {
+      "rate": 0,
+      "region": "Micronesia"
+     },
+     "SMR": {
+      "rate": 0.0373065202365441,
+      "region": "Southern Europe"
+     }
+    },
+    "globalNote": "worldwide, 2010"
+   },
+   "info": "One copy of the sickle haemoglobin gene, inherited from one parent. It is not the illness, which needs two copies, and carriers are usually healthy. One copy gives real protection against malaria, which is why the gene became common where malaria was. It matters for family planning: two carriers can have a child with sickle cell anaemia.",
+   "year": 2010,
+   "quality": "solid",
+   "source": {
+    "title": "Piel FB et al. (2013) Global burden of sickle cell anaemia in children under five, 2010–2050. PLoS Med 10(7): e1001484, Table S2",
+    "url": "https://doi.org/10.1371/journal.pmed.1001484"
+   }
+  },
+  {
+   "id": "redHair",
+   "name": "Red hair",
+   "short": "Red hair",
+   "yes": "Red",
+   "no": "Not red",
+   "stat": {
+    "global": 0.01,
+    "countries": {
+     "GBR": 0.06,
+     "IRL": 0.1
+    },
+    "regions": {
+     "USA": {
+      "rate": 0.03,
+      "region": "Northern America"
+     },
+     "RUS": {
+      "rate": 0.02,
+      "region": "Eastern Europe"
+     },
+     "DEU": {
+      "rate": 0.03,
+      "region": "Western Europe"
+     },
+     "FRA": {
+      "rate": 0.03,
+      "region": "Western Europe"
+     },
+     "ITA": {
+      "rate": 0.015,
+      "region": "Southern Europe"
+     },
+     "CAN": {
+      "rate": 0.03,
+      "region": "Northern America"
+     },
+     "ESP": {
+      "rate": 0.015,
+      "region": "Southern Europe"
+     },
+     "AUS": {
+      "rate": 0.03,
+      "region": "Australia and New Zealand"
+     },
+     "POL": {
+      "rate": 0.02,
+      "region": "Eastern Europe"
+     },
+     "UKR": {
+      "rate": 0.02,
+      "region": "Eastern Europe"
+     },
+     "NLD": {
+      "rate": 0.03,
+      "region": "Western Europe"
+     },
+     "ROU": {
+      "rate": 0.02,
+      "region": "Eastern Europe"
+     },
+     "BEL": {
+      "rate": 0.03,
+      "region": "Western Europe"
+     },
+     "SWE": {
+      "rate": 0.06,
+      "region": "Northern Europe"
+     },
+     "PRT": {
+      "rate": 0.015,
+      "region": "Southern Europe"
+     },
+     "CZE": {
+      "rate": 0.02,
+      "region": "Eastern Europe"
+     },
+     "CHE": {
+      "rate": 0.03,
+      "region": "Western Europe"
+     },
+     "HUN": {
+      "rate": 0.02,
+      "region": "Eastern Europe"
+     },
+     "AUT": {
+      "rate": 0.03,
+      "region": "Western Europe"
+     },
+     "GRC": {
+      "rate": 0.015,
+      "region": "Southern Europe"
+     },
+     "BLR": {
+      "rate": 0.02,
+      "region": "Eastern Europe"
+     },
+     "SRB": {
+      "rate": 0.015,
+      "region": "Southern Europe"
+     },
+     "NZL": {
+      "rate": 0.03,
+      "region": "Australia and New Zealand"
+     },
+     "DNK": {
+      "rate": 0.06,
+      "region": "Northern Europe"
+     },
+     "NOR": {
+      "rate": 0.06,
+      "region": "Northern Europe"
+     },
+     "BGR": {
+      "rate": 0.02,
+      "region": "Eastern Europe"
+     },
+     "SVK": {
+      "rate": 0.02,
+      "region": "Eastern Europe"
+     },
+     "FIN": {
+      "rate": 0.06,
+      "region": "Northern Europe"
+     },
+     "HRV": {
+      "rate": 0.015,
+      "region": "Southern Europe"
+     },
+     "MDA": {
+      "rate": 0.02,
+      "region": "Eastern Europe"
+     },
+     "BIH": {
+      "rate": 0.015,
+      "region": "Southern Europe"
+     },
+     "ALB": {
+      "rate": 0.015,
+      "region": "Southern Europe"
+     },
+     "LTU": {
+      "rate": 0.06,
+      "region": "Northern Europe"
+     },
+     "XKX": {
+      "rate": 0.015,
+      "region": "Southern Europe"
+     },
+     "SVN": {
+      "rate": 0.015,
+      "region": "Southern Europe"
+     },
+     "MKD": {
+      "rate": 0.015,
+      "region": "Southern Europe"
+     },
+     "LVA": {
+      "rate": 0.06,
+      "region": "Northern Europe"
+     },
+     "EST": {
+      "rate": 0.06,
+      "region": "Northern Europe"
+     },
+     "MNE": {
+      "rate": 0.015,
+      "region": "Southern Europe"
+     },
+     "LUX": {
+      "rate": 0.03,
+      "region": "Western Europe"
+     },
+     "MLT": {
+      "rate": 0.015,
+      "region": "Southern Europe"
+     },
+     "ISL": {
+      "rate": 0.06,
+      "region": "Northern Europe"
+     },
+     "CHI": {
+      "rate": 0.06,
+      "region": "Northern Europe"
+     },
+     "IMN": {
+      "rate": 0.06,
+      "region": "Northern Europe"
+     },
+     "GRL": {
+      "rate": 0.03,
+      "region": "Northern America"
+     },
+     "FRO": {
+      "rate": 0.06,
+      "region": "Northern Europe"
+     },
+     "AND": {
+      "rate": 0.015,
+      "region": "Southern Europe"
+     },
+     "BMU": {
+      "rate": 0.03,
+      "region": "Northern America"
+     },
+     "GIB": {
+      "rate": 0.015,
+      "region": "Southern Europe"
+     },
+     "MCO": {
+      "rate": 0.03,
+      "region": "Western Europe"
+     },
+     "LIE": {
+      "rate": 0.03,
+      "region": "Western Europe"
+     },
+     "SMR": {
+      "rate": 0.015,
+      "region": "Southern Europe"
+     }
+    },
+    "globalNote": "a commonly quoted world figure of 1–2%"
+   },
+   "info": "Red hair comes mostly from two copies of a variant of the MC1R gene, which also brings pale skin and freckles and makes sunburn easier. Far more people carry one copy than have red hair themselves. No country counts hair colour, so every figure here is an approximation.",
+   "year": "no survey year",
+   "quality": "rough",
+   "source": {
+    "title": "National Geographic, \"Redheads aren't going extinct. Here's why.\" — surveys the published estimates and the disagreement between them",
+    "url": "https://www.nationalgeographic.com/science/article/redheads-arent-going-extinct-heres-why"
+   }
+  }
+ ],
+ "coverage": {
+  "sickleTrait": {
+   "country": 190,
+   "region": 27,
+   "global": 0
+  },
+  "redHair": {
+   "country": 2,
+   "region": 52,
+   "global": 163
+  }
+ }
+}

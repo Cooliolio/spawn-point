@@ -7,9 +7,10 @@ export type Chapter = "birth" | "circumstances" | "traits" | "life";
 /**
  * neutral: country, sex, twins, birthday, wealth … (scored)
  * health: conditions at birth, disabilities, illnesses survived (shown, never scored)
+ * trait: body and genetic traits you are born with (shown, never scored)
  * loss: pregnancy loss, stillbirth, death of a child or mother (shown, never scored)
  */
-export type OutcomeKind = "neutral" | "health" | "loss";
+export type OutcomeKind = "neutral" | "health" | "trait" | "loss";
 
 export interface Birthday {
   month: number; // 1–12
@@ -36,6 +37,8 @@ export interface LifeState {
   health?: HealthConditionId[];
   /** Colour vision deficiency (Normal mode). */
   colourVision?: boolean;
+  /** Traits carried (Normal mode); empty = none of them. */
+  traits?: string[];
 }
 
 export type StateKey = keyof LifeState;

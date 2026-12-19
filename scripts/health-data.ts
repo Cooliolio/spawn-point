@@ -42,6 +42,19 @@ const BUTCHER_2019: Source = {
   title: "Butcher E et al. (2019) Prevalence of permanent childhood hearing loss detected at the universal newborn hearing screen. PLoS One 14(7): e0219600",
   url: "https://doi.org/10.1371/journal.pone.0219600",
 };
+const SMYTHE_2023: Source = {
+  title: "Smythe T, Rotenberg S, Lavy C (2023) The global birth prevalence of clubfoot: a systematic review and meta-analysis. eClinicalMedicine 63:102178",
+  url: "https://doi.org/10.1016/j.eclinm.2023.102178",
+};
+const MODELL_2008: Source = {
+  title: "Modell B, Darlison M (2008) Global epidemiology of haemoglobin disorders and derived service indicators. Bull World Health Organ 86(6):480–487, Table 1",
+  url: "https://doi.org/10.2471/BLT.06.036673",
+};
+const VANTROTSENBURG_2021: Source = {
+  title:
+    "van Trotsenburg P et al. (2021) Congenital Hypothyroidism: A 2020–2021 Consensus Guidelines Update — An ENDO-European Reference Network Initiative. Thyroid 31(3):387–419",
+  url: "https://doi.org/10.1089/thy.2020.0333",
+};
 const CVD_2025: Source = {
   title: "Global prevalence of congenital color vision deficiency among children and adolescents, 1932–2022. Ophthalmology (2025)",
   url: "https://doi.org/10.1016/j.ophtha.2025.07.031",
@@ -157,6 +170,90 @@ function readPiel(): { name: string; births: number; sca: number }[] {
 }
 
 // ---------------------------------------------------------------------------
+// WHO regions (vendored from the WHO Global Health Observatory)
+// ---------------------------------------------------------------------------
+
+/** Places the GHO list leaves out, each put in the region its territory belongs to. */
+const WHO_REGION_EXTRA: Record<string, string> = {
+  HKG: "WPR", // Hong Kong SAR, China
+  MAC: "WPR", // Macao SAR, China
+  XKX: "EUR", // Kosovo
+  CHI: "EUR", // Channel Islands
+  MAF: "AMR", // Saint Martin (French part)
+};
+
+const WHO_REGION_NAME: Record<string, string> = {
+  AFR: "Africa",
+  AMR: "the Americas",
+  EMR: "the Eastern Mediterranean",
+  EUR: "Europe",
+  SEAR: "South-East Asia",
+  WPR: "the Western Pacific",
+};
+
+function readWhoRegions(): Map<string, string> {
+  const text = readFileSync(join(import.meta.dirname, "sources", "who-regions.csv"), "utf8");
+  const map = new Map(Object.entries(WHO_REGION_EXTRA));
+  for (const line of text.split(/\r?\n/)) {
+    if (!line || line.startsWith("#")) continue;
+    const [iso3, region] = line.split(",");
+    if (iso3 && region) map.set(iso3, region);
+  }
+  return map;
+}
+
+/**
+ * A stat whose figures are per WHO region, with a world figure as the fallback.
+ * `perRegion` and `world` are rates per live birth.
+ */
+function byWhoRegion(
+  countries: Country[],
+  who: Map<string, string>,
+  perRegion: Record<string, number>,
+  world: number,
+  globalNote: string,
+  label: string,
+  log: string[],
+): Stat {
+  const stat: Stat = { global: world, regions: {}, globalNote };
+  for (const c of countries) {
+    const region = who.get(c.iso3);
+    // No WHO region at all is a gap worth reporting; a region the source gives no
+    // figure for is expected (the world figure covers it), so it stays quiet.
+    if (region === undefined) {
+      log.push(`${label}: ${c.iso3} ${c.name} has no WHO region, using the world figure`);
+      continue;
+    }
+    const rate = perRegion[region];
+    if (rate === undefined) continue;
+    stat.regions![c.iso3] = { rate, region: WHO_REGION_NAME[region] ?? region };
+  }
+  return stat;
+}
+
+// --- Clubfoot: Smythe 2023, pooled birth prevalence per 1,000 births.
+// The paper reports pooled estimates for the two regions with the clearest signal.
+// EMRO had no eligible studies and WPRO only China, so every other region keeps
+// the global pooled figure rather than a number the paper does not give.
+const CLUBFOOT_PER_1K: Record<string, number> = { SEAR: 1.8, AFR: 1.31 };
+const CLUBFOOT_WORLD_PER_1K = 1.18;
+
+// --- Thalassaemia: Modell & Darlison 2008, Table 1, "affected conceptions (per
+// 1,000)", thalassaemias column. The table counts conceptions; the paper puts
+// affected births at 2.55 per 1,000 against 2.73 conceptions for all haemoglobin
+// disorders, so every figure here is scaled by that ratio to reach live births.
+const THAL_CONCEPTIONS_PER_1K: Record<string, number> = {
+  AFR: 0.07,
+  AMR: 0.06,
+  EMR: 0.7,
+  EUR: 0.13,
+  SEAR: 0.66,
+  WPR: 0.76,
+};
+const THAL_WORLD_CONCEPTIONS_PER_1K = 0.46;
+const THAL_BIRTHS_PER_CONCEPTION = 2.55 / 2.73;
+
+// ---------------------------------------------------------------------------
 // Build
 // ---------------------------------------------------------------------------
 
@@ -233,6 +330,29 @@ export function healthFile(countries: Country[], m49: Map<string, M49Place>, log
     } else log.push(`Sickle cell: ${c.iso3} ${c.name} uses the world figure`);
   }
 
+  // --- Clubfoot and thalassaemia: per WHO region
+  const who = readWhoRegions();
+  const clubfoot = byWhoRegion(
+    countries,
+    who,
+    Object.fromEntries(Object.entries(CLUBFOOT_PER_1K).map(([k, v]) => [k, v / 1000])),
+    CLUBFOOT_WORLD_PER_1K / 1000,
+    "worldwide, studies from 2012–2023",
+    "Clubfoot",
+    log,
+  );
+  const thal = byWhoRegion(
+    countries,
+    who,
+    Object.fromEntries(
+      Object.entries(THAL_CONCEPTIONS_PER_1K).map(([k, v]) => [k, (v * THAL_BIRTHS_PER_CONCEPTION) / 1000]),
+    ),
+    (THAL_WORLD_CONCEPTIONS_PER_1K * THAL_BIRTHS_PER_CONCEPTION) / 1000,
+    "worldwide, 2003 demography",
+    "Thalassaemia",
+    log,
+  );
+
   const conditions: HealthCondition[] = [
     {
       id: "chd",
@@ -241,6 +361,7 @@ export function healthFile(countries: Country[], m49: Map<string, M49Place>, log
       stat: { global: 9.41 / 1000, globalNote: "worldwide, 2010–2017" },
       info: "A difference in how the heart or its main vessels formed. It is the most common condition present at birth. Most are mild: small holes between the heart's chambers often close on their own, and many others are repaired with surgery.",
       year: "2010–2017",
+      quality: "solid",
       source: LIU_2019,
     },
     {
@@ -251,6 +372,7 @@ export function healthFile(countries: Country[], m49: Map<string, M49Place>, log
       stat: { global: (0.3 + 0.33 + 0.45) / 1000, globalNote: "worldwide, studies from 2000–2020" },
       info: "A gap in the upper lip, the roof of the mouth, or both, from parts of the face not joining before birth. Surgery in the first year or so usually repairs it; how soon depends on access to care.",
       year: "2000–2020",
+      quality: "solid",
       source: SALARI_2022,
     },
     {
@@ -260,6 +382,7 @@ export function healthFile(countries: Country[], m49: Map<string, M49Place>, log
       stat: ntd,
       info: "The spine or skull doesn't close fully in the first month of pregnancy; spina bifida is the most common form. Many cases can be prevented by enough folic acid around conception, which is why many countries add it to flour. Rates are much higher where that isn't done.",
       year: 2015,
+      quality: "solid",
       source: BLENCOWE_2018,
     },
     {
@@ -269,6 +392,7 @@ export function healthFile(countries: Country[], m49: Map<string, M49Place>, log
       stat: sickle,
       info: "An inherited blood condition (two copies of the sickle haemoglobin gene) that makes red blood cells stiff and curved. The gene is common where malaria was, because one copy protects against it. Newborn screening, antibiotics and vaccines let most children with it grow up.",
       year: 2010,
+      quality: "solid",
       source: PIEL_2013,
     },
     {
@@ -278,13 +402,44 @@ export function healthFile(countries: Country[], m49: Map<string, M49Place>, log
       stat: { global: 1.1 / 1000, globalNote: "screening programmes in very highly developed countries" },
       info: "Hearing loss of 26 dB or more in both ears, found at newborn screening. Found early, hearing aids, cochlear implants or sign language from the first months support language. The figure comes from countries that screen every newborn; elsewhere many cases are found later or not at all.",
       year: 2019,
+      quality: "estimate",
       source: BUTCHER_2019,
+    },
+    {
+      id: "clubfoot",
+      name: "Clubfoot",
+      short: "Clubfoot",
+      stat: clubfoot,
+      info: "One or both feet are turned inward and downward at birth, because the tendons on the inside of the leg are short. The Ponseti method, a few weeks of gentle stretching and casts followed by a brace, straightens over 90% of feet without major surgery. Most children then walk, run and play normally.",
+      year: "2012–2023",
+      quality: "solid",
+      source: SMYTHE_2023,
+    },
+    {
+      id: "thalassaemia",
+      name: "Thalassaemia (severe form)",
+      short: "Thalassaemia",
+      stat: thal,
+      info: "An inherited condition in which the body makes too little normal haemoglobin, so the blood carries less oxygen. Like sickle cell, the genes behind it are common where malaria was, because one copy protects against it. The severe forms need regular blood transfusions; with good care most children reach adulthood.",
+      year: 2008,
+      quality: "estimate",
+      source: MODELL_2008,
+    },
+    {
+      id: "hypothyroid",
+      name: "Congenital hypothyroidism",
+      short: "Underactive thyroid",
+      stat: { global: 1 / 2500, globalNote: "newborn screening programmes, 1 in 3,000 to 1 in 2,000" },
+      info: "The thyroid gland makes too little hormone from birth. A heel-prick blood test in the first days finds it, and a daily tablet of the missing hormone lets a baby grow and develop normally. Without that test it is easy to miss, and many countries do not screen every newborn.",
+      year: 2021,
+      quality: "estimate",
+      source: VANTROTSENBURG_2021,
     },
   ];
   for (const c of conditions) tally(c.id, c.stat);
 
   return {
-    note: "Chance per live birth. Conditions are rolled independently of each other, though in reality some occur together. Down syndrome is left out until the mother's age is modelled.",
+    note: "Chance per live birth. Conditions are rolled independently of each other, though in reality some occur together. Down syndrome is left out until the mother's age is modelled: its rate at birth depends on it, and on how many pregnancies are screened, which varies hugely by country. Clubfoot and thalassaemia are placed by WHO region, using the WHO Global Health Observatory country list.",
     conditions,
     colourVision: {
       male: 0.0438,

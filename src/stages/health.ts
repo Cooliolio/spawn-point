@@ -9,7 +9,10 @@ export function oneIn(p: number): string {
 }
 
 /** Shorter names where the card's first column is too narrow. */
-const CARD_LABEL: Partial<Record<HealthConditionId, string>> = { ntd: "Neural tube" };
+const CARD_LABEL: Partial<Record<HealthConditionId, string>> = { ntd: "Neural tube", hypothyroid: "Thyroid" };
+
+/** How many condition rows fit on the card before the summary line. */
+const MAX_ROWS = 4;
 
 /** Where a condition's rate comes from, in words. */
 export function scopeText(c: HealthCondition, state: LifeState): { rate: number; scope: Scope; where: string } {
@@ -53,14 +56,32 @@ export function createHealthStage(file: HealthFile) {
     return list;
   };
 
-  // Every condition checked, found or not, with how common it is where this baby was born.
-  const details = (value: HealthConditionId[], state: LifeState): CardLine[] =>
-    conditions.map((c) => {
+  /**
+   * The card has room for a handful of rows, not every condition. Anything found
+   * comes first, then the ones most common where this baby was born (so the card
+   * still says something about the place), then one line for the rest. The full
+   * list with every rate stays in the stage's info text.
+   */
+  const details = (value: HealthConditionId[], state: LifeState): CardLine[] => {
+    const row = (c: (typeof conditions)[number]): CardLine => {
       const found = value.includes(c.id);
       const rate = scopeText(c, state).rate;
       // A few places record no cases at all (e.g. sickle cell in parts of Europe).
       return { label: CARD_LABEL[c.id] ?? c.short, value: found ? "Yes" : "No", note: rate > 0 ? oneIn(rate) : "almost never", marked: found };
-    });
+    };
+    const found = conditions.filter((c) => value.includes(c.id));
+    const rest = conditions
+      .filter((c) => !value.includes(c.id))
+      .sort((a, b) => scopeText(b, state).rate - scopeText(a, state).rate);
+    const shown = [...found, ...rest.slice(0, Math.max(0, MAX_ROWS - found.length))];
+    const hidden = conditions.length - shown.length;
+    const lines = shown.map(row);
+    if (hidden > 0) {
+      // "No" already sits under the "You" column, so the note would only repeat it.
+      lines.push({ label: `${hidden} more checked`, value: "No", note: "" });
+    }
+    return lines;
+  };
 
   return defineStage<HealthConditionId[]>({
     id: "health",

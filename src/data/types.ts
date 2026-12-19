@@ -115,7 +115,16 @@ export interface Stat {
   globalNote?: string;
 }
 
-export type HealthConditionId = "chd" | "cleft" | "ntd" | "sickle" | "hearing";
+export type HealthConditionId = "chd" | "cleft" | "ntd" | "sickle" | "hearing" | "clubfoot" | "thalassaemia" | "hypothyroid";
+
+/**
+ * How good the figure behind a trait is. Shown on the card so a commonly repeated
+ * number is never mistaken for a measured one.
+ *   solid    large studies or official statistics
+ *   estimate reasonable studies, but regional or with gaps
+ *   rough    a commonly repeated figure with no strong source
+ */
+export type Quality = "solid" | "estimate" | "rough";
 
 /** A condition present at birth, rolled independently of the others. */
 export interface HealthCondition {
@@ -127,6 +136,7 @@ export interface HealthCondition {
   /** Plain, neutral facts; the stage adds the rate and where it came from. */
   info: string;
   year: number | string;
+  quality: Quality;
   source: Source;
 }
 
@@ -136,6 +146,34 @@ export interface HealthFile {
   /** Colour vision deficiency, by sex (all types). */
   colourVision: { male: number; female: number; info: string; source: Source };
   /** Coverage: how many countries use each level, per condition. */
+  coverage: Record<string, Record<Scope, number>>;
+}
+
+export type TraitId = "sickleTrait" | "redHair";
+
+/**
+ * A yes/no trait you are born with that is not a health condition: being a
+ * carrier, or a visible feature like hair colour. Shown, never scored.
+ */
+export interface Trait {
+  id: TraitId;
+  name: string;
+  /** Short form for the card's first column. */
+  short: string;
+  /** How the two outcomes read on the card, e.g. "Red" / "Not red". */
+  yes: string;
+  no: string;
+  /** Chance of the "yes" outcome, per birth. */
+  stat: Stat;
+  info: string;
+  year: number | string;
+  quality: Quality;
+  source: Source;
+}
+
+export interface TraitsFile {
+  note: string;
+  traits: Trait[];
   coverage: Record<string, Record<Scope, number>>;
 }
 
@@ -159,6 +197,7 @@ export interface GameData {
   twins: TwinsFile;
   wealth: WealthFile;
   health: HealthFile;
+  traits: TraitsFile;
   /** Loaded only for the calculator. */
   history?: HistoryFile;
   dataVersion: string;

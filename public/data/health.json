@@ -1,5 +1,5 @@
 {
- "note": "Chance per live birth. Conditions are rolled independently of each other, though in reality some occur together. Down syndrome is left out until the mother's age is modelled.",
+ "note": "Chance per live birth. Conditions are rolled independently of each other, though in reality some occur together. Down syndrome is left out until the mother's age is modelled: its rate at birth depends on it, and on how many pregnancies are screened, which varies hugely by country. Clubfoot and thalassaemia are placed by WHO region, using the WHO Global Health Observatory country list.",
  "conditions": [
   {
    "id": "chd",
@@ -11,6 +11,7 @@
    },
    "info": "A difference in how the heart or its main vessels formed. It is the most common condition present at birth. Most are mild: small holes between the heart's chambers often close on their own, and many others are repaired with surgery.",
    "year": "2010–2017",
+   "quality": "solid",
    "source": {
     "title": "Liu Y et al. (2019) Global birth prevalence of congenital heart defects 1970–2017. Int J Epidemiol 48(2):455–463",
     "url": "https://doi.org/10.1093/ije/dyz009"
@@ -26,6 +27,7 @@
    },
    "info": "A gap in the upper lip, the roof of the mouth, or both, from parts of the face not joining before birth. Surgery in the first year or so usually repairs it; how soon depends on access to care.",
    "year": "2000–2020",
+   "quality": "solid",
    "source": {
     "title": "Salari N et al. (2022) Global prevalence of cleft palate, cleft lip and cleft palate and lip. J Stomatol Oral Maxillofac Surg 123(2):110–120",
     "url": "https://doi.org/10.1016/j.jormas.2021.05.008"
@@ -911,6 +913,7 @@
    },
    "info": "The spine or skull doesn't close fully in the first month of pregnancy; spina bifida is the most common form. Many cases can be prevented by enough folic acid around conception, which is why many countries add it to flour. Rates are much higher where that isn't done.",
    "year": 2015,
+   "quality": "solid",
    "source": {
     "title": "Blencowe H et al. (2018) Estimates of global and regional prevalence of neural tube defects for 2015. Ann N Y Acad Sci 1414(1):31–46 (results dataset, LSHTM Data Compass)",
     "url": "https://datacompass.lshtm.ac.uk/id/eprint/563/"
@@ -1228,6 +1231,7 @@
    },
    "info": "An inherited blood condition (two copies of the sickle haemoglobin gene) that makes red blood cells stiff and curved. The gene is common where malaria was, because one copy protects against it. Newborn screening, antibiotics and vaccines let most children with it grow up.",
    "year": 2010,
+   "quality": "solid",
    "source": {
     "title": "Piel FB et al. (2013) Global burden of sickle cell anaemia in children under five, 2010–2050. PLoS Med 10(7): e1001484, Table S2",
     "url": "https://doi.org/10.1371/journal.pmed.1001484"
@@ -1243,9 +1247,1158 @@
    },
    "info": "Hearing loss of 26 dB or more in both ears, found at newborn screening. Found early, hearing aids, cochlear implants or sign language from the first months support language. The figure comes from countries that screen every newborn; elsewhere many cases are found later or not at all.",
    "year": 2019,
+   "quality": "estimate",
    "source": {
     "title": "Butcher E et al. (2019) Prevalence of permanent childhood hearing loss detected at the universal newborn hearing screen. PLoS One 14(7): e0219600",
     "url": "https://doi.org/10.1371/journal.pone.0219600"
+   }
+  },
+  {
+   "id": "clubfoot",
+   "name": "Clubfoot",
+   "short": "Clubfoot",
+   "stat": {
+    "global": 0.0011799999999999998,
+    "regions": {
+     "IND": {
+      "rate": 0.0018,
+      "region": "South-East Asia"
+     },
+     "NGA": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "COD": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "ETH": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "BGD": {
+      "rate": 0.0018,
+      "region": "South-East Asia"
+     },
+     "TZA": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "UGA": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "KEN": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "AGO": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "MOZ": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "ZAF": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "NER": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "MDG": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "CIV": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "CMR": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "MLI": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "GHA": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "TCD": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "MMR": {
+      "rate": 0.0018,
+      "region": "South-East Asia"
+     },
+     "DZA": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "BFA": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "ZMB": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "MWI": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "THA": {
+      "rate": 0.0018,
+      "region": "South-East Asia"
+     },
+     "NPL": {
+      "rate": 0.0018,
+      "region": "South-East Asia"
+     },
+     "SEN": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "ZWE": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "GIN": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "BEN": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "BDI": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "RWA": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "SSD": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "PRK": {
+      "rate": 0.0018,
+      "region": "South-East Asia"
+     },
+     "TGO": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "SLE": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "CAF": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "LKA": {
+      "rate": 0.0018,
+      "region": "South-East Asia"
+     },
+     "COG": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "MRT": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "LBR": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "ERI": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "GMB": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "NAM": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "GAB": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "GNB": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "BWA": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "GNQ": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "LSO": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "TLS": {
+      "rate": 0.0018,
+      "region": "South-East Asia"
+     },
+     "SWZ": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "COM": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "MUS": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "BTN": {
+      "rate": 0.0018,
+      "region": "South-East Asia"
+     },
+     "STP": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "CPV": {
+      "rate": 0.00131,
+      "region": "Africa"
+     },
+     "MDV": {
+      "rate": 0.0018,
+      "region": "South-East Asia"
+     },
+     "SYC": {
+      "rate": 0.00131,
+      "region": "Africa"
+     }
+    },
+    "globalNote": "worldwide, studies from 2012–2023"
+   },
+   "info": "One or both feet are turned inward and downward at birth, because the tendons on the inside of the leg are short. The Ponseti method, a few weeks of gentle stretching and casts followed by a brace, straightens over 90% of feet without major surgery. Most children then walk, run and play normally.",
+   "year": "2012–2023",
+   "quality": "solid",
+   "source": {
+    "title": "Smythe T, Rotenberg S, Lavy C (2023) The global birth prevalence of clubfoot: a systematic review and meta-analysis. eClinicalMedicine 63:102178",
+    "url": "https://doi.org/10.1016/j.eclinm.2023.102178"
+   }
+  },
+  {
+   "id": "thalassaemia",
+   "name": "Thalassaemia (severe form)",
+   "short": "Thalassaemia",
+   "stat": {
+    "global": 0.00042967032967032966,
+    "regions": {
+     "IND": {
+      "rate": 0.0006164835164835164,
+      "region": "South-East Asia"
+     },
+     "CHN": {
+      "rate": 0.0007098901098901098,
+      "region": "the Western Pacific"
+     },
+     "NGA": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "PAK": {
+      "rate": 0.0006538461538461537,
+      "region": "the Eastern Mediterranean"
+     },
+     "COD": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "IDN": {
+      "rate": 0.0007098901098901098,
+      "region": "the Western Pacific"
+     },
+     "ETH": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "USA": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "BGD": {
+      "rate": 0.0006164835164835164,
+      "region": "South-East Asia"
+     },
+     "BRA": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "EGY": {
+      "rate": 0.0006538461538461537,
+      "region": "the Eastern Mediterranean"
+     },
+     "TZA": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "MEX": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "PHL": {
+      "rate": 0.0007098901098901098,
+      "region": "the Western Pacific"
+     },
+     "UGA": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "SDN": {
+      "rate": 0.0006538461538461537,
+      "region": "the Eastern Mediterranean"
+     },
+     "KEN": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "AFG": {
+      "rate": 0.0006538461538461537,
+      "region": "the Eastern Mediterranean"
+     },
+     "AGO": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "YEM": {
+      "rate": 0.0006538461538461537,
+      "region": "the Eastern Mediterranean"
+     },
+     "VNM": {
+      "rate": 0.0007098901098901098,
+      "region": "the Western Pacific"
+     },
+     "MOZ": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "RUS": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "IRQ": {
+      "rate": 0.0006538461538461537,
+      "region": "the Eastern Mediterranean"
+     },
+     "ZAF": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "IRN": {
+      "rate": 0.0006538461538461537,
+      "region": "the Eastern Mediterranean"
+     },
+     "NER": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "MDG": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "CIV": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "CMR": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "MLI": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "UZB": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "TUR": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "GHA": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "TCD": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "MMR": {
+      "rate": 0.0006164835164835164,
+      "region": "South-East Asia"
+     },
+     "DZA": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "SOM": {
+      "rate": 0.0006538461538461537,
+      "region": "the Eastern Mediterranean"
+     },
+     "BFA": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "ZMB": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "COL": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "JPN": {
+      "rate": 0.0007098901098901098,
+      "region": "the Western Pacific"
+     },
+     "MWI": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "GBR": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "DEU": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "FRA": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "MAR": {
+      "rate": 0.0006538461538461537,
+      "region": "the Eastern Mediterranean"
+     },
+     "SAU": {
+      "rate": 0.0006538461538461537,
+      "region": "the Eastern Mediterranean"
+     },
+     "SYR": {
+      "rate": 0.0006538461538461537,
+      "region": "the Eastern Mediterranean"
+     },
+     "THA": {
+      "rate": 0.0006164835164835164,
+      "region": "South-East Asia"
+     },
+     "NPL": {
+      "rate": 0.0006164835164835164,
+      "region": "South-East Asia"
+     },
+     "SEN": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "PER": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "ARG": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "ZWE": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "GIN": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "BEN": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "BDI": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "MYS": {
+      "rate": 0.0007098901098901098,
+      "region": "the Western Pacific"
+     },
+     "VEN": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "RWA": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "KAZ": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "GTM": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "ITA": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "CAN": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "KHM": {
+      "rate": 0.0007098901098901098,
+      "region": "the Western Pacific"
+     },
+     "SSD": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "PRK": {
+      "rate": 0.0006164835164835164,
+      "region": "South-East Asia"
+     },
+     "ESP": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "AUS": {
+      "rate": 0.0007098901098901098,
+      "region": "the Western Pacific"
+     },
+     "TGO": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "TJK": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "ECU": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "SLE": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "BOL": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "PNG": {
+      "rate": 0.0007098901098901098,
+      "region": "the Western Pacific"
+     },
+     "HTI": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "CAF": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "POL": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "KOR": {
+      "rate": 0.0007098901098901098,
+      "region": "the Western Pacific"
+     },
+     "HND": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "JOR": {
+      "rate": 0.0006538461538461537,
+      "region": "the Eastern Mediterranean"
+     },
+     "LKA": {
+      "rate": 0.0006164835164835164,
+      "region": "South-East Asia"
+     },
+     "UKR": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "DOM": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "COG": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "ISR": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "MRT": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "LBR": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "CHL": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "NLD": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "TUN": {
+      "rate": 0.0006538461538461537,
+      "region": "the Eastern Mediterranean"
+     },
+     "LAO": {
+      "rate": 0.0007098901098901098,
+      "region": "the Western Pacific"
+     },
+     "TKM": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "PSE": {
+      "rate": 0.0006538461538461537,
+      "region": "the Eastern Mediterranean"
+     },
+     "ROU": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "KGZ": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "PRY": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "NIC": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "LBY": {
+      "rate": 0.0006538461538461537,
+      "region": "the Eastern Mediterranean"
+     },
+     "ARE": {
+      "rate": 0.0006538461538461537,
+      "region": "the Eastern Mediterranean"
+     },
+     "BEL": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "ERI": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "AZE": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "SLV": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "SWE": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "CUB": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "LBN": {
+      "rate": 0.0006538461538461537,
+      "region": "the Eastern Mediterranean"
+     },
+     "OMN": {
+      "rate": 0.0006538461538461537,
+      "region": "the Eastern Mediterranean"
+     },
+     "PRT": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "GMB": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "CZE": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "NAM": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "CHE": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "HUN": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "AUT": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "PAN": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "GAB": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "GRC": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "GNB": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "BLR": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "BWA": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "MNG": {
+      "rate": 0.0007098901098901098,
+      "region": "the Western Pacific"
+     },
+     "SRB": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "NZL": {
+      "rate": 0.0007098901098901098,
+      "region": "the Western Pacific"
+     },
+     "GNQ": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "DNK": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "LSO": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "IRL": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "NOR": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "BGR": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "CRI": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "KWT": {
+      "rate": 0.0006538461538461537,
+      "region": "the Eastern Mediterranean"
+     },
+     "SVK": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "SGP": {
+      "rate": 0.0007098901098901098,
+      "region": "the Western Pacific"
+     },
+     "GEO": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "FIN": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "HKG": {
+      "rate": 0.0007098901098901098,
+      "region": "the Western Pacific"
+     },
+     "ARM": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "URY": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "JAM": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "HRV": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "TLS": {
+      "rate": 0.0006164835164835164,
+      "region": "South-East Asia"
+     },
+     "SWZ": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "QAT": {
+      "rate": 0.0006538461538461537,
+      "region": "the Eastern Mediterranean"
+     },
+     "MDA": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "COM": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "DJI": {
+      "rate": 0.0006538461538461537,
+      "region": "the Eastern Mediterranean"
+     },
+     "BIH": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "ALB": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "SLB": {
+      "rate": 0.0007098901098901098,
+      "region": "the Western Pacific"
+     },
+     "BHR": {
+      "rate": 0.0006538461538461537,
+      "region": "the Eastern Mediterranean"
+     },
+     "LTU": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "XKX": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "PRI": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "SVN": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "FJI": {
+      "rate": 0.0007098901098901098,
+      "region": "the Western Pacific"
+     },
+     "GUY": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "MKD": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "TTO": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "CYP": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "MUS": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "LVA": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "SUR": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "BTN": {
+      "rate": 0.0006164835164835164,
+      "region": "South-East Asia"
+     },
+     "EST": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "VUT": {
+      "rate": 0.0007098901098901098,
+      "region": "the Western Pacific"
+     },
+     "BLZ": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "MNE": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "STP": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "LUX": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "CPV": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "BRN": {
+      "rate": 0.0007098901098901098,
+      "region": "the Western Pacific"
+     },
+     "MDV": {
+      "rate": 0.0006164835164835164,
+      "region": "South-East Asia"
+     },
+     "WSM": {
+      "rate": 0.0007098901098901098,
+      "region": "the Western Pacific"
+     },
+     "MLT": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "ISL": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "BHS": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "NCL": {
+      "rate": 0.0007098901098901098,
+      "region": "the Western Pacific"
+     },
+     "MAC": {
+      "rate": 0.0007098901098901098,
+      "region": "the Western Pacific"
+     },
+     "KIR": {
+      "rate": 0.0007098901098901098,
+      "region": "the Western Pacific"
+     },
+     "BRB": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "PYF": {
+      "rate": 0.0007098901098901098,
+      "region": "the Western Pacific"
+     },
+     "GUM": {
+      "rate": 0.0007098901098901098,
+      "region": "the Western Pacific"
+     },
+     "FSM": {
+      "rate": 0.0007098901098901098,
+      "region": "the Western Pacific"
+     },
+     "TON": {
+      "rate": 0.0007098901098901098,
+      "region": "the Western Pacific"
+     },
+     "LCA": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "CHI": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "SYC": {
+      "rate": 0.00006538461538461539,
+      "region": "Africa"
+     },
+     "GRD": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "VCT": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "VIR": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "CUW": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "ATG": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "CYM": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "ABW": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "MHL": {
+      "rate": 0.0007098901098901098,
+      "region": "the Western Pacific"
+     },
+     "DMA": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "IMN": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "ASM": {
+      "rate": 0.0007098901098901098,
+      "region": "the Western Pacific"
+     },
+     "GRL": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "FRO": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "AND": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "KNA": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "MNP": {
+      "rate": 0.0007098901098901098,
+      "region": "the Western Pacific"
+     },
+     "BMU": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "TCA": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "GIB": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "SXM": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "MAF": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "MCO": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "LIE": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     },
+     "VGB": {
+      "rate": 0.000056043956043956037,
+      "region": "the Americas"
+     },
+     "NRU": {
+      "rate": 0.0007098901098901098,
+      "region": "the Western Pacific"
+     },
+     "TUV": {
+      "rate": 0.0007098901098901098,
+      "region": "the Western Pacific"
+     },
+     "PLW": {
+      "rate": 0.0007098901098901098,
+      "region": "the Western Pacific"
+     },
+     "SMR": {
+      "rate": 0.00012142857142857142,
+      "region": "Europe"
+     }
+    },
+    "globalNote": "worldwide, 2003 demography"
+   },
+   "info": "An inherited condition in which the body makes too little normal haemoglobin, so the blood carries less oxygen. Like sickle cell, the genes behind it are common where malaria was, because one copy protects against it. The severe forms need regular blood transfusions; with good care most children reach adulthood.",
+   "year": 2008,
+   "quality": "estimate",
+   "source": {
+    "title": "Modell B, Darlison M (2008) Global epidemiology of haemoglobin disorders and derived service indicators. Bull World Health Organ 86(6):480–487, Table 1",
+    "url": "https://doi.org/10.2471/BLT.06.036673"
+   }
+  },
+  {
+   "id": "hypothyroid",
+   "name": "Congenital hypothyroidism",
+   "short": "Underactive thyroid",
+   "stat": {
+    "global": 0.0004,
+    "globalNote": "newborn screening programmes, 1 in 3,000 to 1 in 2,000"
+   },
+   "info": "The thyroid gland makes too little hormone from birth. A heel-prick blood test in the first days finds it, and a daily tablet of the missing hormone lets a baby grow and develop normally. Without that test it is easy to miss, and many countries do not screen every newborn.",
+   "year": 2021,
+   "quality": "estimate",
+   "source": {
+    "title": "van Trotsenburg P et al. (2021) Congenital Hypothyroidism: A 2020–2021 Consensus Guidelines Update — An ENDO-European Reference Network Initiative. Thyroid 31(3):387–419",
+    "url": "https://doi.org/10.1089/thy.2020.0333"
    }
   }
  ],
@@ -1280,6 +2433,21 @@
    "global": 0
   },
   "hearing": {
+   "country": 0,
+   "region": 0,
+   "global": 217
+  },
+  "clubfoot": {
+   "country": 0,
+   "region": 57,
+   "global": 160
+  },
+  "thalassaemia": {
+   "country": 0,
+   "region": 217,
+   "global": 0
+  },
+  "hypothyroid": {
    "country": 0,
    "region": 0,
    "global": 217

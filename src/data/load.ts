@@ -1,17 +1,18 @@
-import type { CountriesFile, GameData, HealthFile, HistoryFile, TwinsFile, VariationsFile, WealthFile } from "./types.ts";
+import type { CountriesFile, GameData, HealthFile, HistoryFile, TraitsFile, TwinsFile, VariationsFile, WealthFile } from "./types.ts";
 import type { TiersFile } from "../engine/tiers.ts";
 
 /** Loads the generated JSON. `read` fetches in the browser and reads files in Node. */
 export async function loadGameData(read: (file: string) => Promise<unknown>): Promise<GameData> {
-  const [countries, variations, twins, wealth, health, version] = await Promise.all([
+  const [countries, variations, twins, wealth, health, traits, version] = await Promise.all([
     read("countries.json") as Promise<CountriesFile>,
     read("variations.json") as Promise<VariationsFile>,
     read("twins.json") as Promise<TwinsFile>,
     read("wealth.json") as Promise<WealthFile>,
     read("health.json") as Promise<HealthFile>,
+    read("traits.json") as Promise<TraitsFile>,
     read("version.json") as Promise<{ dataVersion: string }>,
   ]);
-  return { countries, variations, twins, wealth, health, dataVersion: version.dataVersion };
+  return { countries, variations, twins, wealth, health, traits, dataVersion: version.dataVersion };
 }
 
 export const fetchFromPublic = (base = `${import.meta.env?.BASE_URL ?? "/"}data/`) => async (file: string) => {

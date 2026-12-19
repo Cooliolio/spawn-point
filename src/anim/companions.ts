@@ -47,26 +47,80 @@ const HEALTH: CompanionSpec = {
     const found = health && (health.value as unknown[]).length > 0;
     return found ? (health.short ?? health.label) : "No conditions found";
   },
-  sub: (_results, life) =>
-    life.state.country ? `At birth · rates for ${life.state.country.name} where known` : "At birth · worldwide rates",
+  sub: (_results, life) => (life.state.country ? `At birth · ${life.state.country.name} rates` : "At birth · world rates"),
   art: healthArt,
   footer: "Health is never part of the rarity score",
   columns: ["Checked at birth", "You", "How common here"],
 };
 
-export const COMPANIONS: CompanionSpec[] = [HEALTH];
+/**
+ * A double helix lying on its side, over faint rings: the same calm family as the
+ * health art. Both strands are sampled from the same sine, half a turn apart, so
+ * they cross where a real helix does instead of making an X.
+ */
+function traitsArt(): SVGSVGElement {
+  const root = svg("svg", { viewBox: "0 0 200 100", class: "card-art", preserveAspectRatio: "xMidYMid slice" });
+  const rings = svg("g", { class: "comp-rings" });
+  for (let r = 12; r <= 96; r += 12) rings.append(svg("circle", { cx: 100, cy: 50, r }));
+
+  const X0 = 28;
+  const X1 = 172;
+  const TURNS = 2;
+  const AMP = 22;
+  const at = (t: number, phase: number) => ({
+    x: X0 + t * (X1 - X0),
+    y: 50 + AMP * Math.sin(2 * Math.PI * TURNS * t + phase),
+  });
+  const strand = (phase: number) => {
+    const pts: string[] = [];
+    for (let i = 0; i <= 60; i++) {
+      const p = at(i / 60, phase);
+      pts.push(`${i === 0 ? "M" : "L"}${p.x.toFixed(1)} ${p.y.toFixed(1)}`);
+    }
+    return svg("path", { d: pts.join(" ") });
+  };
+
+  const helix = svg("g", { class: "comp-helix" });
+  helix.append(strand(0), strand(Math.PI));
+  // Rungs between the strands, shortest where the two cross.
+  for (let i = 1; i < 12; i++) {
+    const t = i / 12;
+    const a = at(t, 0);
+    const b = at(t, Math.PI);
+    helix.append(svg("line", { class: "comp-rung", x1: a.x, y1: a.y, x2: b.x, y2: b.y }));
+  }
+  root.append(rings, helix);
+  return root;
+}
+
+const TRAITS: CompanionSpec = {
+  id: "traits",
+  name: "Traits",
+  stageIds: ["traits"],
+  title: (results) => {
+    const traits = results.find((r) => r.stageId === "traits");
+    const found = traits && (traits.value as unknown[]).length > 0;
+    return found ? (traits.short ?? traits.label) : "None of these";
+  },
+  sub: (_results, life) => (life.state.country ? `Born with · ${life.state.country.name} rates` : "Born with · world rates"),
+  art: traitsArt,
+  footer: "✓ solid · ~ estimate · ? rough guess · never scored",
+  columns: ["Trait", "You", "How common here"],
+};
+
+export const COMPANIONS: CompanionSpec[] = [HEALTH, TRAITS];
 
 /** Stages whose results live on a companion card, not the life card. */
 export const COMPANION_STAGES = new Set(COMPANIONS.flatMap((c) => c.stageIds));
 
 export interface CompanionOptions {
-  /** Deal the health card. The player can turn it off. */
-  healthCard?: boolean;
+  /** Deal the companion cards beside the life card. The player can turn them off. */
+  extraCards?: boolean;
 }
 
 /** The companion cards this life gets, in order, each with its results. */
 export function companionsFor(life: Life, opts: CompanionOptions = {}): { spec: CompanionSpec; results: StageOutcome[] }[] {
-  return COMPANIONS.filter((c) => c.id !== "health" || opts.healthCard !== false)
+  return (opts.extraCards === false ? [] : COMPANIONS)
     .map((spec) => ({ spec, results: life.results.filter((r) => spec.stageIds.includes(r.stageId)) }))
     .filter((c) => c.results.length > 0);
 }

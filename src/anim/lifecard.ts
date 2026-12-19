@@ -156,8 +156,8 @@ export interface CardOptions {
   cardNo?: string;
   /** A small line under the rows, e.g. "2 not included" (calculator). */
   note?: string;
-  /** Deal the health card beside the life card (the player can turn it off). */
-  healthCard?: boolean;
+  /** Deal the companion cards beside the life card (the player can turn them off). */
+  extraCards?: boolean;
 }
 
 export function buildLifeCard(life: Life, tier: Tier | null, opts: CardOptions = {}): LifeCard {
@@ -364,7 +364,7 @@ export function animateLifeCard(
   opts: CardOptions = {},
 ): StageAnimation {
   const card = buildLifeCard(life, tier, opts);
-  const extras = companionsFor(life, { healthCard: opts.healthCard }).map(({ spec, results }) => ({
+  const extras = companionsFor(life, { extraCards: opts.extraCards }).map(({ spec, results }) => ({
     name: spec.name,
     card: buildCompanionCard(spec, results, life),
   }));

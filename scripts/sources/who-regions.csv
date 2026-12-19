@@ -1,0 +1,230 @@
+# WHO region per country, from the WHO Global Health Observatory DIMENSION/COUNTRY list.
+# https://ghoapi.azureedge.net/api/DIMENSION/COUNTRY/DimensionValues
+# iso3,who_region,name
+ABW,AMR,Aruba
+AFG,EMR,Afghanistan
+AGO,AFR,Angola
+AIA,AMR,Anguilla
+ALB,EUR,Albania
+AND,EUR,Andorra
+ARE,EMR,United Arab Emirates
+ARG,AMR,Argentina
+ARM,EUR,Armenia
+ASM,WPR,American Samoa
+ATG,AMR,Antigua and Barbuda
+AUS,WPR,Australia
+AUT,EUR,Austria
+AZE,EUR,Azerbaijan
+BDI,AFR,Burundi
+BEL,EUR,Belgium
+BEN,AFR,Benin
+BES,AMR,Bonaire, Saint Eustatius and Saba
+BFA,AFR,Burkina Faso
+BGD,SEAR,Bangladesh
+BGR,EUR,Bulgaria
+BHR,EMR,Bahrain
+BHS,AMR,Bahamas
+BIH,EUR,Bosnia and Herzegovina
+BLR,EUR,Belarus
+BLZ,AMR,Belize
+BMU,AMR,Bermuda
+BOL,AMR,Bolivia (Plurinational State of)
+BRA,AMR,Brazil
+BRB,AMR,Barbados
+BRN,WPR,Brunei Darussalam
+BTN,SEAR,Bhutan
+BWA,AFR,Botswana
+CAF,AFR,Central African Republic
+CAN,AMR,Canada
+CHE,EUR,Switzerland
+CHL,AMR,Chile
+CHN,WPR,China
+CIV,AFR,Cote d'Ivoire
+CMR,AFR,Cameroon
+COD,AFR,Democratic Republic of the Congo
+COG,AFR,Congo
+COK,WPR,Cook Islands
+COL,AMR,Colombia
+COM,AFR,Comoros
+CPV,AFR,Cabo Verde
+CRI,AMR,Costa Rica
+CUB,AMR,Cuba
+CUW,AMR,Curaçao
+CYM,AMR,Cayman Islands
+CYP,EUR,Cyprus
+CZE,EUR,Czechia
+DEU,EUR,Germany
+DJI,EMR,Djibouti
+DMA,AMR,Dominica
+DNK,EUR,Denmark
+DOM,AMR,Dominican Republic
+DZA,AFR,Algeria
+ECU,AMR,Ecuador
+EGY,EMR,Egypt
+ERI,AFR,Eritrea
+ESP,EUR,Spain
+EST,EUR,Estonia
+ETH,AFR,Ethiopia
+FIN,EUR,Finland
+FJI,WPR,Fiji
+FLK,AMR,Falkland Islands (Malvinas)
+FRA,EUR,France
+FRO,EUR,Faroe Islands
+FSM,WPR,Micronesia (Federated States of)
+GAB,AFR,Gabon
+GBR,EUR,United Kingdom of Great Britain and Northern Ireland
+GEO,EUR,Georgia
+GHA,AFR,Ghana
+GIB,EUR,Gibraltar
+GIN,AFR,Guinea
+GLP,AMR,Guadeloupe
+GMB,AFR,Gambia
+GNB,AFR,Guinea-Bissau
+GNQ,AFR,Equatorial Guinea
+GRC,EUR,Greece
+GRD,AMR,Grenada
+GRL,EUR,Greenland
+GTM,AMR,Guatemala
+GUF,AMR,French Guiana
+GUM,WPR,Guam
+GUY,AMR,Guyana
+HND,AMR,Honduras
+HRV,EUR,Croatia
+HTI,AMR,Haiti
+HUN,EUR,Hungary
+IDN,WPR,Indonesia
+IMN,EUR,Isle of Man
+IND,SEAR,India
+IRL,EUR,Ireland
+IRN,EMR,Iran (Islamic Republic of)
+IRQ,EMR,Iraq
+ISL,EUR,Iceland
+ISR,EUR,Israel
+ITA,EUR,Italy
+JAM,AMR,Jamaica
+JOR,EMR,Jordan
+JPN,WPR,Japan
+KAZ,EUR,Kazakhstan
+KEN,AFR,Kenya
+KGZ,EUR,Kyrgyzstan
+KHM,WPR,Cambodia
+KIR,WPR,Kiribati
+KNA,AMR,Saint Kitts and Nevis
+KOR,WPR,Republic of Korea
+KWT,EMR,Kuwait
+LAO,WPR,Lao People's Democratic Republic
+LBN,EMR,Lebanon
+LBR,AFR,Liberia
+LBY,EMR,Libya
+LCA,AMR,Saint Lucia
+LIE,EUR,Liechtenstein
+LKA,SEAR,Sri Lanka
+LSO,AFR,Lesotho
+LTU,EUR,Lithuania
+LUX,EUR,Luxembourg
+LVA,EUR,Latvia
+MAR,EMR,Morocco
+MCO,EUR,Monaco
+MDA,EUR,Republic of Moldova
+MDG,AFR,Madagascar
+MDV,SEAR,Maldives
+MEX,AMR,Mexico
+MHL,WPR,Marshall Islands
+MKD,EUR,North Macedonia
+MLI,AFR,Mali
+MLT,EUR,Malta
+MMR,SEAR,Myanmar
+MNE,EUR,Montenegro
+MNG,WPR,Mongolia
+MNP,WPR,Northern Mariana Islands
+MOZ,AFR,Mozambique
+MRT,AFR,Mauritania
+MSR,AMR,Montserrat
+MTQ,AMR,Martinique
+MUS,AFR,Mauritius
+MWI,AFR,Malawi
+MYS,WPR,Malaysia
+MYT,AFR,Mayotte
+NAM,AFR,Namibia
+NCL,WPR,New Caledonia
+NER,AFR,Niger
+NGA,AFR,Nigeria
+NIC,AMR,Nicaragua
+NIU,WPR,Niue
+NLD,EUR,Netherlands (Kingdom of the)
+NOR,EUR,Norway
+NPL,SEAR,Nepal
+NRU,WPR,Naoero
+NZL,WPR,New Zealand
+OMN,EMR,Oman
+PAK,EMR,Pakistan
+PAN,AMR,Panama
+PER,AMR,Peru
+PHL,WPR,Philippines
+PLW,WPR,Palau
+PNG,WPR,Papua New Guinea
+POL,EUR,Poland
+PRI,AMR,Puerto Rico
+PRK,SEAR,Democratic People's Republic of Korea
+PRT,EUR,Portugal
+PRY,AMR,Paraguay
+PSE,EMR,occupied Palestinian territory, including east Jerusalem
+PYF,WPR,French Polynesia
+QAT,EMR,Qatar
+REU,AFR,Reunion
+ROU,EUR,Romania
+RUS,EUR,Russian Federation
+RWA,AFR,Rwanda
+SAU,EMR,Saudi Arabia
+SDN,EMR,Sudan
+SEN,AFR,Senegal
+SGP,WPR,Singapore
+SHN,AFR,St Helena, Ascension and Tristan da Cunha
+SLB,WPR,Solomon Islands
+SLE,AFR,Sierra Leone
+SLV,AMR,El Salvador
+SMR,EUR,San Marino
+SOM,EMR,Somalia
+SPM,AMR,Saint Pierre and Miquelon
+SRB,EUR,Serbia
+SSD,AFR,South Sudan
+STP,AFR,Sao Tome and Principe
+SUR,AMR,Suriname
+SVK,EUR,Slovakia
+SVN,EUR,Slovenia
+SWE,EUR,Sweden
+SWZ,AFR,Eswatini
+SXM,AMR,Sint Maarten (Dutch part)
+SYC,AFR,Seychelles
+SYR,EMR,Syrian Arab Republic
+TCA,AMR,Turks and Caicos Islands
+TCD,AFR,Chad
+TGO,AFR,Togo
+THA,SEAR,Thailand
+TJK,EUR,Tajikistan
+TKL,WPR,Tokelau
+TKM,EUR,Turkmenistan
+TLS,SEAR,Timor-Leste
+TON,WPR,Tonga
+TTO,AMR,Trinidad and Tobago
+TUN,EMR,Tunisia
+TUR,EUR,Türkiye
+TUV,WPR,Tuvalu
+TZA,AFR,United Republic of Tanzania
+UGA,AFR,Uganda
+UKR,EUR,Ukraine
+URY,AMR,Uruguay
+USA,AMR,United States of America
+UZB,EUR,Uzbekistan
+VCT,AMR,Saint Vincent and the Grenadines
+VEN,AMR,Venezuela (Bolivarian Republic of)
+VGB,AMR,British Virgin Islands
+VIR,AMR,Virgin Islands (USA)
+VNM,WPR,Viet Nam
+VUT,WPR,Vanuatu
+WLF,WPR,Wallis and Futuna Islands
+WSM,WPR,Samoa
+YEM,EMR,Yemen
+ZAF,AFR,South Africa
+ZMB,AFR,Zambia
+ZWE,AFR,Zimbabwe

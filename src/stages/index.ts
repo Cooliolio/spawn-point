@@ -5,6 +5,7 @@ import { createCountryStage } from "./country.ts";
 import { createColourVisionStage, createHealthStage } from "./health.ts";
 import { createSexStage } from "./sex.ts";
 import { spermStage } from "./sperm.ts";
+import { createTraitsStage } from "./traits.ts";
 import { createTwinsStage } from "./twins.ts";
 import { createVariationStage } from "./variation.ts";
 import { createWealthStage } from "./wealth.ts";
@@ -27,6 +28,7 @@ export function createStages(data: GameData): Stage[] {
     createWealthStage(data.wealth),
     createHealthStage(data.health),
     createColourVisionStage(data.health),
+    createTraitsStage(data.traits),
   ] as Stage[];
 }
 

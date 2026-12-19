@@ -22,23 +22,47 @@ beforeAll(async () => {
 describe("the hand of cards", () => {
   it("Arcade lives are a hand of one: no companion cards", () => {
     const stages = stagesForMode(playableMode("arcade"), all);
-    for (let i = 0; i < 50; i++) expect(companionsFor(runLife(`a${i}`, stages), { healthCard: true })).toEqual([]);
+    for (let i = 0; i < 50; i++) expect(companionsFor(runLife(`a${i}`, stages), { extraCards: true })).toEqual([]);
   });
 
-  it("Normal lives get a health card with the health and colour vision results, unless the player turns it off", () => {
+  it("Normal lives get a health card and a traits card, unless the player turns them off", () => {
     const stages = stagesForMode(playableMode("normal"), all);
     const life = runLife("n1", stages);
-    const hand = companionsFor(life, { healthCard: true });
-    expect(hand.map((c) => c.spec.id)).toEqual(["health"]);
+    const hand = companionsFor(life, { extraCards: true });
+    expect(hand.map((c) => c.spec.id)).toEqual(["health", "traits"]);
     expect(hand[0].results.map((r) => r.stageId)).toEqual(["health", "colourVision"]);
-    expect(companionsFor(life, { healthCard: false })).toEqual([]);
+    expect(hand[1].results.map((r) => r.stageId)).toEqual(["traits"]);
+    expect(companionsFor(life, { extraCards: false })).toEqual([]);
   });
 
-  it("health and colour vision never appear among the life card's stages", () => {
-    expect([...COMPANION_STAGES].sort()).toEqual(["colourVision", "health"]);
+  it("companion stages never appear among the life card's stages", () => {
+    expect([...COMPANION_STAGES].sort()).toEqual(["colourVision", "health", "traits"]);
   });
 
-  it("the health card lists every condition checked, marking exactly the ones found", () => {
+  it("the traits card lists every trait, marking exactly the ones carried", () => {
+    const stages = stagesForMode(playableMode("normal"), all);
+    let sawCarried = false;
+    for (let i = 0; i < 2000; i++) {
+      const life = runLife(`t${i}`, stages);
+      const traits = life.results.find((r) => r.stageId === "traits")!;
+      const carried = traits.value as string[];
+      const lines = traits.details!;
+      expect(lines).toHaveLength(data.traits.traits.length);
+      data.traits.traits.forEach((t, j) => {
+        const has = carried.includes(t.id);
+        expect(lines[j]).toMatchObject({ value: has ? t.yes : t.no, marked: has });
+        // Every label ends in its quality badge, so a rough figure never reads as measured.
+        expect(lines[j].label).toMatch(/ [✓~?]$/);
+      });
+      for (const l of lines) expect(l.note).toMatch(/^(\d+(\.\d)?%|1 in [\d,]+|almost never)$/);
+      if (carried.length) sawCarried = true;
+      // Traits are never scored, so they never change the odds.
+      expect(traits.kind).toBe("trait");
+    }
+    expect(sawCarried).toBe(true);
+  });
+
+  it("the health card shows every condition found, then fills up to five rows", () => {
     const stages = stagesForMode(playableMode("normal"), all);
     let sawFound = false;
     for (let i = 0; i < 3000; i++) {
@@ -46,12 +70,20 @@ describe("the hand of cards", () => {
       const health = life.results.find((r) => r.stageId === "health")!;
       const found = health.value as HealthConditionId[];
       const lines = health.details!;
-      expect(lines).toHaveLength(data.health.conditions.length);
-      data.health.conditions.forEach((c, j) => {
-        const has = found.includes(c.id);
-        expect(lines[j]).toMatchObject({ value: has ? "Yes" : "No", marked: has });
-      });
-      for (const l of lines) expect(l.note).toMatch(/^(1 in [\d,]+|almost never)$/);
+      // Everything found is on the card, and the card never grows past five rows.
+      expect(lines.length).toBeLessThanOrEqual(5);
+      expect(lines.filter((l) => l.marked)).toHaveLength(found.length);
+      for (const c of found) {
+        expect(lines.some((l) => l.marked && l.value === "Yes")).toBe(true);
+        expect(c.length).toBeGreaterThan(0);
+      }
+      // The rows that are not the summary line each carry a rate.
+      const summary = lines.filter((l) => / more checked$/.test(l.label));
+      expect(summary.length).toBeLessThanOrEqual(1);
+      for (const l of lines.filter((l) => !/ more checked$/.test(l.label))) {
+        expect(l.note).toMatch(/^(1 in [\d,]+|almost never)$/);
+      }
+      if (summary.length) expect(summary[0]).toMatchObject({ value: "No", note: "" });
       if (found.length) sawFound = true;
       const cv = life.results.find((r) => r.stageId === "colourVision")!;
       expect(cv.details).toEqual([

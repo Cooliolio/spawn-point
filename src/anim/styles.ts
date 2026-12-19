@@ -972,6 +972,38 @@ export const handStyles = css`
   .comp-dot {
     fill: #cfe1ea;
   }
+  .comp-helix path {
+    fill: none;
+    stroke: #94b4c4;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    opacity: 0.85;
+  }
+  .comp-rung {
+    stroke: #cfe1ea;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    opacity: 0.45;
+  }
+  /* The traits card leans warmer, so the two companions are told apart at a glance. */
+  .companion-traits {
+    --tier: #c4a88f;
+  }
+  .companion-traits .card-art-wrap {
+    background: radial-gradient(circle at 50% 50%, #332a24, #16120f);
+  }
+  .companion-traits .comp-rings circle,
+  .companion-traits .comp-helix path {
+    stroke: #c4a88f;
+  }
+  .companion-traits .comp-rung {
+    stroke: #eadbcb;
+  }
+  /* The footer lists three badges, so it needs to wrap on narrow cards. */
+  .comp-footer .card-label {
+    white-space: normal;
+    line-height: 1.35;
+  }
   .card-companion .card-name {
     font-size: 1.15rem;
   }

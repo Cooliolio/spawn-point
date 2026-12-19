@@ -18,6 +18,7 @@ import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 import { healthFile, healthSummary, type M49Place } from "./health-data.ts";
+import { traitsFile, traitsSummary } from "./traits-data.ts";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -26,6 +27,7 @@ import type {
   Country,
   TwinRegion,
   HealthFile,
+  TraitsFile,
   HistoryFile,
   TwinsFile,
   VariationsFile,
@@ -538,10 +540,14 @@ function m49Places(m49: Map<string, { place: M49Place }>): Map<string, M49Place>
   return out;
 }
 
+/** health.json and traits.json together: the traits reuse the sickle cell rates. */
 async function buildHealth(countries: Country[], m49: Map<string, { place: M49Place }>) {
   const log: string[] = [];
-  const health = healthFile(countries, m49Places(m49), log);
-  return { health, log };
+  const places = m49Places(m49);
+  const health = healthFile(countries, places, log);
+  const sickle = health.conditions.find((c) => c.id === "sickle")!.stat;
+  const traits = traitsFile(countries, places, sickle, log);
+  return { health, traits, log };
 }
 
 /**
@@ -553,21 +559,30 @@ async function partialBuild(only: string[]) {
   const countriesFile = read("countries.json") as CountriesFile;
   const history = only.includes("history") ? await historyFile(countriesFile.countries) : (read("history.json") as HistoryFile);
   let health: HealthFile;
+  let traits: TraitsFile;
   if (only.includes("health")) {
     const built = await buildHealth(countriesFile.countries, await m49Table());
     health = built.health;
+    traits = built.traits;
     if (built.log.length) console.log(built.log.join("\n"));
-  } else health = read("health.json") as HealthFile;
+  } else {
+    health = read("health.json") as HealthFile;
+    traits = read("traits.json") as TraitsFile;
+  }
   const dataVersion = writeFiles({
     "countries.json": countriesFile,
     "variations.json": read("variations.json"),
     "twins.json": read("twins.json"),
     "wealth.json": read("wealth.json"),
     "health.json": health,
+    "traits.json": traits,
     "history.json": history,
   });
   if (only.includes("history")) historySummary(countriesFile, history);
-  if (only.includes("health")) healthSummary(health);
+  if (only.includes("health")) {
+    healthSummary(health);
+    traitsSummary(traits);
+  }
   console.log(`\nData version: ${dataVersion}`);
 }
 
@@ -706,13 +721,14 @@ async function main() {
   if (wealthNotes.length) throw new Error(`Wealth data missing:\n${wealthNotes.join("\n")}`);
 
   const history = await historyFile(countriesFile.countries);
-  const { health, log: healthLog } = await buildHealth(countriesFile.countries, m49);
+  const { health, traits, log: healthLog } = await buildHealth(countriesFile.countries, m49);
   const dataVersion = writeFiles({
     "countries.json": countriesFile,
     "variations.json": VARIATIONS,
     "twins.json": twinsFile,
     "wealth.json": wealth,
     "health.json": health,
+    "traits.json": traits,
     "history.json": history,
   });
 
@@ -721,6 +737,7 @@ async function main() {
   historySummary(countriesFile, history);
   if (healthLog.length) console.log(healthLog.join("\n"));
   healthSummary(health);
+  traitsSummary(traits);
 }
 
 function historySummary(cf: CountriesFile, h: HistoryFile) {

@@ -36,8 +36,8 @@ export const MODES: ModeConfig[] = [
   {
     id: "normal",
     name: "Normal",
-    blurb: "Arcade plus conditions present at birth, shown neutrally and never scored.",
-    stages: [...ARCADE_STAGES, "health", "colourVision"],
+    blurb: "Arcade plus conditions and traits you are born with, shown neutrally and never scored.",
+    stages: [...ARCADE_STAGES, "health", "colourVision", "traits"],
     input: "roll",
     leaderboard: true,
     race: true,

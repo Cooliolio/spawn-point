@@ -10,8 +10,8 @@ export interface Settings {
   impossible: boolean;
   /** Last game mode picked. A mode in a link wins over this. */
   mode: ModeId;
-  /** Deal the health card (Normal mode) beside the life card. On by default; never scored. */
-  healthCard: boolean;
+  /** Deal the companion cards (health, traits) beside the life card. On by default; never scored. */
+  extraCards: boolean;
 }
 
 /** Timeline time scale per speed. Instant skips animations entirely. */
@@ -25,7 +25,7 @@ export function prefersReducedMotion(): boolean {
 
 /** Saved settings win; otherwise reduced-motion users start on Fast. */
 export function loadSettings(): Settings {
-  const defaults: Settings = { speed: prefersReducedMotion() ? "fast" : "normal", muted: false, impossible: false, mode: DEFAULT_MODE, healthCard: true };
+  const defaults: Settings = { speed: prefersReducedMotion() ? "fast" : "normal", muted: false, impossible: false, mode: DEFAULT_MODE, extraCards: true };
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? "null") as Partial<Settings> | null;
     if (!saved) return defaults;
@@ -34,7 +34,7 @@ export function loadSettings(): Settings {
       muted: typeof saved.muted === "boolean" ? saved.muted : defaults.muted,
       impossible: typeof saved.impossible === "boolean" ? saved.impossible : defaults.impossible,
       mode: playableMode(saved.mode).id,
-      healthCard: typeof saved.healthCard === "boolean" ? saved.healthCard : defaults.healthCard,
+      extraCards: typeof saved.extraCards === "boolean" ? saved.extraCards : defaults.extraCards,
     };
   } catch {
     return defaults;
