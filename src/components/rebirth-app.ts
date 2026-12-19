@@ -237,10 +237,15 @@ export class RebirthApp extends LitElement {
     }
   }
 
-  /** Rebuilds every stage: after risks.json arrives, or when its switches change. */
+  /**
+   * Rebuilds every stage: after risks.json arrives, or when its switches change.
+   * The animators go with them, since the hyper-realistic ones only exist once
+   * risks.json is loaded.
+   */
   private rebuildStages() {
     if (!this.data) return;
     this.allStages = createStages(this.data, this.hyper);
+    this.animators = createAnimators(this.data);
     this.useMode(this.mode);
   }
 

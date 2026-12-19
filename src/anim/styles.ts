@@ -205,6 +205,160 @@ export const animStyles = css`
     font-size: 1.05rem;
     opacity: 0.75;
   }
+  /* Hyper-realistic reveals: the mother's age, the weeks, and the risk gates. */
+  .age,
+  .weeks,
+  .gate {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    width: min(26rem, 100%);
+    margin: 0 auto;
+  }
+  .age-chart,
+  .weeks-chart,
+  .gate-chart,
+  .helix-chart {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .age-band {
+    fill: #94b4c4;
+    fill-opacity: 0.18;
+    stroke: #94b4c4;
+    stroke-opacity: 0.35;
+  }
+  .age-band.is-hit {
+    fill-opacity: 0.55;
+    stroke-opacity: 0.9;
+  }
+  .age-marker line {
+    stroke: #fbbf24;
+    stroke-width: 2;
+  }
+  .age-marker polygon {
+    fill: #fbbf24;
+  }
+  .age-tick {
+    fill: #cfe1ea;
+    font-size: 9px;
+    opacity: 0.55;
+    font-family: inherit;
+  }
+  .age-tick.is-hit {
+    fill: #fbbf24;
+    opacity: 1;
+    font-weight: 700;
+  }
+  .age-label,
+  .weeks-label,
+  .gate-label {
+    text-align: center;
+  }
+  .weeks-axis,
+  .gate-track {
+    stroke: #94b4c4;
+    stroke-opacity: 0.3;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .weeks-zone {
+    fill: #94b4c4;
+    fill-opacity: 0.08;
+    stroke: #94b4c4;
+    stroke-opacity: 0.25;
+  }
+  .weeks-zone.is-early {
+    fill: #c4a88f;
+    stroke: #c4a88f;
+  }
+  /* The side this birth fell on. */
+  .weeks-zone.is-hit {
+    fill-opacity: 0.5;
+    stroke-opacity: 0.9;
+  }
+  .weeks-zone-label {
+    fill: #cfe1ea;
+    font-size: 8px;
+    opacity: 0.75;
+    font-family: inherit;
+    letter-spacing: 0.04em;
+  }
+  .weeks-mark {
+    stroke: #cfe1ea;
+    stroke-width: 1.5;
+    stroke-dasharray: 3 3;
+    opacity: 0.6;
+  }
+  .weeks-tick,
+  .weeks-cap,
+  .gate-cap {
+    fill: #cfe1ea;
+    font-size: 9px;
+    opacity: 0.6;
+    font-family: inherit;
+  }
+  .gate-track.is-past {
+    stroke: #8fb89c;
+    stroke-opacity: 0.8;
+  }
+  .gate-bar {
+    stroke: #8fb89c;
+    stroke-width: 3;
+    stroke-linecap: round;
+    opacity: 0.8;
+  }
+  /* Green is the road taken, so a gate that shut is plain grey instead. */
+  .gate-bar.is-shut {
+    stroke: #94b4c4;
+    opacity: 0.6;
+  }
+  .gate-dot {
+    fill: #d8ebdf;
+  }
+  .gate-label .mid {
+    font-size: 1rem;
+    opacity: 0.8;
+  }
+  .gate-label.is-stop .big {
+    color: #cfe1ea;
+  }
+  .traits-art {
+    display: grid;
+    justify-items: center;
+  }
+  .helix-strand {
+    fill: none;
+    stroke: #c4a88f;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    opacity: 0.85;
+  }
+  .helix-rung {
+    stroke: #eadbcb;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    opacity: 0.45;
+  }
+  .trait-item {
+    text-align: center;
+  }
+  .trait-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+  .trait-rate {
+    font-size: 0.85rem;
+    opacity: 0.7;
+    margin-top: 0.1rem;
+  }
+  .trait-lead {
+    margin: 0.4rem 0 0;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    opacity: 0.8;
+  }
   .card-calm {
     max-width: 30rem;
     margin: 0 auto;
