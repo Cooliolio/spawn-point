@@ -367,7 +367,7 @@ export function animateLifeCard(
 ): StageAnimation {
   const card = buildLifeCard(life, tier, opts);
   const extras = companionsFor(life, { extraCards: opts.extraCards }).map(({ spec, results }) => ({
-    name: spec.name,
+    name: spec.tab ?? spec.name,
     card: buildCompanionCard(spec, results, life),
   }));
   const hand = buildHand(card, extras, ctx.reducedMotion);

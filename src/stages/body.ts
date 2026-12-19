@@ -268,9 +268,11 @@ export function createSiblingsStage(file: BodyFile) {
         sources: [s.source],
         details: [
           {
-            label: "Children at home",
-            value: value.size === 1 ? "Just you" : `${value.order} of ${value.size}`,
-            note: `${tfr.toFixed(1)} per family`,
+            label: "Children",
+            // Size and order both count children, and so does the note, so the
+            // three numbers in the row can be read against each other.
+            value: value.size === 1 ? "Just you" : `${value.size} · you're ${ordinal(value.order).toLowerCase()}`,
+            note: `${tfr.toFixed(1)} typical`,
             marked: value.size >= 6,
           },
         ],
@@ -320,8 +322,9 @@ export function createBirthSettingStage(file: BodyFile) {
         details: [
           {
             label: "At the birth",
-            value: value ? "Attended" : "Unattended",
-            note: `${(rate * 100).toFixed(0)}% attended`,
+            value: value ? "Midwife or doctor" : "Nobody trained",
+            // Just the number: the column above it is headed "typical here".
+            note: `${(rate * 100).toFixed(0)}%`,
             marked: !value,
           },
         ],

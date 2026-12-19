@@ -11,8 +11,10 @@ import { cardFrame, type LifeCard } from "./lifecard.ts";
  */
 export interface CompanionSpec {
   id: string;
-  /** Short name for the card header and the hand's tabs. */
+  /** Name for the card header. */
   name: string;
+  /** One word for the hand's tabs, where a long name is cut off. Defaults to name. */
+  tab?: string;
   /** Results of these stages go on this card instead of the life card. */
   stageIds: string[];
   /** The big line under the art. */
@@ -201,7 +203,8 @@ function bodyArt(): SVGSVGElement {
 
 const BODY: CompanionSpec = {
   id: "body",
-  name: "Body",
+  name: "Body & family",
+  tab: "Body",
   stageIds: ["birthSetting", "siblings", "handedness", "height"],
   title: (results) => {
     const height = results.find((r) => r.stageId === "height");
@@ -212,7 +215,7 @@ const BODY: CompanionSpec = {
   sub: (_results, life) => (life.state.country ? `Grown up · ${life.state.country.name}` : "Grown up · worldwide"),
   art: bodyArt,
   badge: "Scored",
-  footer: "Height and family size are modelled · who was there at the birth is never scored",
+  footer: "Height and the number of children are modelled · who was at the birth is never scored",
   columns: ["", "You", "Typical here"],
 };
 

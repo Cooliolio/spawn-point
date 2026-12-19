@@ -1310,9 +1310,9 @@ export const handStyles = css`
   .companion-body .comp-rings circle {
     stroke: #8fa8c4;
   }
-  /* "Children at home" is the longest label on any card. */
+  /* Short labels here, so the value column gets the room instead. */
   .companion-body .comp-rows li {
-    grid-template-columns: 8rem 1fr auto;
+    grid-template-columns: 6rem 1fr auto;
   }
   /* The footer lists three badges, so it needs to wrap on narrow cards. */
   .comp-footer .card-label {
