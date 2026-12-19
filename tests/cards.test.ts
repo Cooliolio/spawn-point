@@ -37,7 +37,17 @@ describe("the hand of cards", () => {
   });
 
   it("companion stages never appear among the life card's stages", () => {
-    expect([...COMPANION_STAGES].sort()).toEqual(["colourVision", "health", "traits"]);
+    expect([...COMPANION_STAGES].sort()).toEqual([
+      "ageFive",
+      "colourVision",
+      "health",
+      "motherSurvives",
+      "newborn",
+      "pregnancyLoss",
+      "preterm",
+      "stillbirth",
+      "traits",
+    ]);
   });
 
   it("the traits card lists every trait, marking exactly the ones carried", () => {

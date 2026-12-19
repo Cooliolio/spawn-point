@@ -92,6 +92,8 @@ What a pregnancy and a small child really face, in the country you are born in. 
 
 **None of it is scored.** Every risk is a `loss` or `health` result: it shows with a "not scored" tag, adds nothing to the rarity, and sets no tier.
 
+**The Survival card** joins the hand beside Health and Traits, with a row per risk — what happened, and the chance of it. Its headline is the chance of getting this far, the four survival gates multiplied together: "80 in 100 get this far · India · pregnancy to age five". A risk left out reads "Left out" rather than showing a rate that was never rolled, and the subtitle says so. The card only appears on a life that came through, since one that ends early gets the memorial instead.
+
 **The content note** comes before the mode, including when a link opens straight into it, and the choice lives in `localStorage` under `rebirth.hyper.v1`. Two groups can be left out — miscarriage, and stillbirth plus the death of a child. Switched off, a stage keeps its place in the order and always comes out the safe way, so a seed still lines up between players. A life that ends early gets a quiet memorial instead of a card: no score, no tier, no personal best.
 
 ### How rare am I? (the calculator)

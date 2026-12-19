@@ -999,6 +999,39 @@ export const handStyles = css`
   .companion-traits .comp-rung {
     stroke: #eadbcb;
   }
+  /* The survival card: a path through the gates, in a calmer green. */
+  .comp-track {
+    stroke: #8fb89c;
+    stroke-width: 2;
+    stroke-linecap: round;
+    opacity: 0.8;
+  }
+  .comp-gate {
+    stroke: #8fb89c;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    opacity: 0.4;
+  }
+  .comp-start {
+    fill: #8fb89c;
+    opacity: 0.55;
+  }
+  .companion-survival {
+    --tier: #8fb89c;
+  }
+  .companion-survival .card-art-wrap {
+    background: radial-gradient(circle at 50% 50%, #1f2c25, #0e1411);
+  }
+  .companion-survival .comp-rings circle {
+    stroke: #8fb89c;
+  }
+  .companion-survival .comp-dot {
+    fill: #d8ebdf;
+  }
+  /* "Death in month 1" needs a little more room than the other cards' labels. */
+  .companion-survival .comp-rows li {
+    grid-template-columns: 7.4rem 1fr auto;
+  }
   /* The footer lists three badges, so it needs to wrap on narrow cards. */
   .comp-footer .card-label {
     white-space: normal;

@@ -108,7 +108,65 @@ const TRAITS: CompanionSpec = {
   columns: ["Trait", "You", "How common here"],
 };
 
-export const COMPANIONS: CompanionSpec[] = [HEALTH, TRAITS];
+/**
+ * A path through four gates: the risks a pregnancy and a child come through, in
+ * order. The same faint rings as the other two, so the hand reads as one set.
+ */
+function survivalArt(): SVGSVGElement {
+  const root = svg("svg", { viewBox: "0 0 200 100", class: "card-art", preserveAspectRatio: "xMidYMid slice" });
+  const rings = svg("g", { class: "comp-rings" });
+  for (let r = 12; r <= 96; r += 12) rings.append(svg("circle", { cx: 100, cy: 50, r }));
+
+  const X0 = 26;
+  const X1 = 174;
+  const path = svg("g", { class: "comp-path" });
+  path.append(svg("line", { class: "comp-track", x1: X0, y1: 50, x2: X1, y2: 50 }));
+  // Four gates, evenly spaced: the pregnancy, the birth, the first month, age five.
+  for (let i = 0; i < 4; i++) {
+    const x = X0 + ((i + 0.5) / 4) * (X1 - X0);
+    path.append(svg("line", { class: "comp-gate", x1: x, y1: 32, x2: x, y2: 68 }));
+  }
+  path.append(
+    svg("circle", { class: "comp-start", cx: X0, cy: 50, r: 2.6 }),
+    svg("circle", { class: "comp-dot", cx: X1, cy: 50, r: 3.6 }),
+  );
+  root.append(rings, path);
+  return root;
+}
+
+/** The gates a child has to come through; the others on the card are not deaths. */
+const SURVIVAL_GATES = ["pregnancyLoss", "stillbirth", "newborn", "ageFive"];
+
+const SURVIVAL: CompanionSpec = {
+  id: "survival",
+  name: "Survival",
+  stageIds: ["pregnancyLoss", "preterm", "stillbirth", "motherSurvives", "newborn", "ageFive"],
+  title: (results) => {
+    // Each gate's safe outcome carries the country's own chance of passing it, so
+    // multiplying them gives the chance a pregnancy here reaches a fifth birthday.
+    const through = results
+      .filter((r) => SURVIVAL_GATES.includes(r.stageId))
+      .reduce((p, r) => p * r.probability, 1);
+    if (through >= 0.9995) return "Came through all of it";
+    // Below about 1 in 20 the percentage stops being the clearer way to say it.
+    const lost = 1 - through;
+    return lost < 0.05
+      ? `${(through * 100).toFixed(1)}% get this far`
+      : `${Math.round(through * 100)} in 100 get this far`;
+  },
+  sub: (results, life) => {
+    const where = life.state.country ? life.state.country.name : "worldwide";
+    const off = results.some((r) => r.details?.some((l) => l.value === "Left out"));
+    return off ? `${where} · some risks left out` : `${where} · pregnancy to age five`;
+  },
+  art: survivalArt,
+  footer: "What this life came through · never part of the rarity score",
+  // "Chance", not "Chance here": most rows are the country's rate, but a baby born
+  // early carries its own higher risk in the first month.
+  columns: ["Risk", "Happened", "Chance"],
+};
+
+export const COMPANIONS: CompanionSpec[] = [SURVIVAL, HEALTH, TRAITS];
 
 /** Stages whose results live on a companion card, not the life card. */
 export const COMPANION_STAGES = new Set(COMPANIONS.flatMap((c) => c.stageIds));

@@ -1,7 +1,7 @@
 import { getStat } from "../data/stat.ts";
 import type { AgeBand, RiskId, RisksFile, RiskStat } from "../data/risk-types.ts";
 import { defineStage } from "../engine/stage.ts";
-import type { LifeState } from "../engine/types.ts";
+import type { CardLine, LifeState } from "../engine/types.ts";
 
 /**
  * Hyper-realistic mode: the mother's age, and the risks a pregnancy and a small
@@ -38,6 +38,16 @@ function rateFor(risk: RiskStat, state: LifeState) {
         ? `in ${region} (regional average)`
         : "worldwide";
   return { rate, where };
+}
+
+/**
+ * One row on the Survival card. The label names the risk, the value says whether it
+ * happened, and the note is the chance of it in this country — so every row reads
+ * the same way down the card, as on the Health card.
+ */
+function riskRow(label: string, happened: boolean, rate: number, included = true): CardLine[] {
+  if (!included) return [{ label, value: "Left out", note: "" }];
+  return [{ label, value: happened ? "Yes" : "No", note: chance(rate), marked: happened }];
 }
 
 /** "1 in 140" / "2.4%", whichever reads better at that size. */
@@ -93,15 +103,17 @@ export function createPregnancyLossStage(file: RisksFile, opts: RiskOptions) {
       { value: true, probability: p },
     ],
     endsRun: ({ value }) => value,
-    describe: ({ value }) =>
-      value
+    describe: ({ value }) => ({
+      ...(value
         ? {
             label: "This pregnancy ended in miscarriage",
             short: "Miscarriage",
             info: `About ${chance(rate)} of recognised pregnancies end this way. ${info}`,
             sources: [source],
           }
-        : { label: "The pregnancy continues", short: "Continues" },
+        : { label: "The pregnancy continues", short: "Continues" }),
+      details: riskRow("Miscarriage", value, rate, opts.pregnancyLoss),
+    }),
   });
 }
 
@@ -123,14 +135,17 @@ export function createPretermStage(file: RisksFile) {
     },
     describe: ({ value }, state) => {
       const { rate, where } = rateFor(risk, state);
-      return value
-        ? {
-            label: "Born early (before 37 weeks)",
-            short: "Born early",
-            info: `About ${chance(rate)} of babies ${where} are born before 37 weeks. ${risk.info}`,
-            sources: [risk.source],
-          }
-        : { label: "Born at full term", short: "Full term" };
+      return {
+        ...(value
+          ? {
+              label: "Born early (before 37 weeks)",
+              short: "Born early",
+              info: `About ${chance(rate)} of babies ${where} are born before 37 weeks. ${risk.info}`,
+              sources: [risk.source],
+            }
+          : { label: "Born at full term", short: "Full term" }),
+        details: riskRow("Born early", value, rate),
+      };
     },
   });
 }
@@ -155,14 +170,17 @@ export function createStillbirthStage(file: RisksFile, opts: RiskOptions) {
     endsRun: ({ value }) => value,
     describe: ({ value }, state) => {
       const { rate, where } = rateFor(risk, state);
-      return value
-        ? {
-            label: "Stillborn",
-            short: "Stillbirth",
-            info: `About ${chance(rate)} of births ${where} are stillbirths. ${risk.info}`,
-            sources: [risk.source],
-          }
-        : { label: "Born alive", short: "Born alive" };
+      return {
+        ...(value
+          ? {
+              label: "Stillborn",
+              short: "Stillbirth",
+              info: `About ${chance(rate)} of births ${where} are stillbirths. ${risk.info}`,
+              sources: [risk.source],
+            }
+          : { label: "Born alive", short: "Born alive" }),
+        details: riskRow("Stillbirth", value, rate, opts.childDeath),
+      };
     },
   });
 }
@@ -185,14 +203,17 @@ export function createMotherSurvivesStage(file: RisksFile) {
     },
     describe: ({ value }, state) => {
       const { rate, where } = rateFor(risk, state);
-      return value
-        ? { label: "Your mother comes through the birth", short: "Mother survives" }
-        : {
-            label: "Your mother does not survive the birth",
-            short: "Mother dies",
-            info: `About ${chance(rate)} of births ${where} cost the mother her life. ${risk.info}`,
-            sources: [risk.source],
-          };
+      return {
+        ...(value
+          ? { label: "Your mother comes through the birth", short: "Mother survives" }
+          : {
+              label: "Your mother does not survive the birth",
+              short: "Mother dies",
+              info: `About ${chance(rate)} of births ${where} cost the mother her life. ${risk.info}`,
+              sources: [risk.source],
+            }),
+        details: riskRow("Mother dies", !value, rate),
+      };
     },
   });
 }
@@ -233,14 +254,17 @@ export function createNewbornStage(file: RisksFile, opts: RiskOptions) {
       const rate = rateAt(state);
       const { where } = rateFor(risk, state);
       const early = state.preterm ? ` Being born early multiplies that risk about ${mult}-fold.` : "";
-      return value
-        ? { label: "You live through your first month", short: "First month" }
-        : {
-            label: "This life ended in its first month",
-            short: "Died at under a month",
-            info: `About ${chance(rate)} of babies ${where} die in their first 28 days.${early} ${risk.info}`,
-            sources: [risk.source],
-          };
+      return {
+        ...(value
+          ? { label: "You live through your first month", short: "First month" }
+          : {
+              label: "This life ended in its first month",
+              short: "Died at under a month",
+              info: `About ${chance(rate)} of babies ${where} die in their first 28 days.${early} ${risk.info}`,
+              sources: [risk.source],
+            }),
+        details: riskRow("Death in month 1", !value, rate, opts.childDeath),
+      };
     },
   });
 }
@@ -275,14 +299,17 @@ export function createAgeFiveStage(file: RisksFile, opts: RiskOptions) {
     describe: ({ value }, state) => {
       const rate = rateAt(state);
       const { where } = rateFor(risk, state);
-      return value
-        ? { label: "You reach your fifth birthday", short: "Reached age 5" }
-        : {
-            label: "This life ended before its fifth birthday",
-            short: "Died before age 5",
-            info: `Of babies ${where} who live through their first month, about ${chance(rate)} die before turning five. ${risk.info}`,
-            sources: [risk.source],
-          };
+      return {
+        ...(value
+          ? { label: "You reach your fifth birthday", short: "Reached age 5" }
+          : {
+              label: "This life ended before its fifth birthday",
+              short: "Died before age 5",
+              info: `Of babies ${where} who live through their first month, about ${chance(rate)} die before turning five. ${risk.info}`,
+              sources: [risk.source],
+            }),
+        details: riskRow("Death before 5", !value, rate, opts.childDeath),
+      };
     },
   });
 }

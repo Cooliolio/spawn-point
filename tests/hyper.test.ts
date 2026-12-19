@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 
 import { loadGameData, loadRisks } from "../src/data/load.ts";
+import { companionsFor } from "../src/anim/companions.ts";
 import { runLife } from "../src/engine/pipeline.ts";
 import { playableMode, stagesForMode } from "../src/modes.ts";
 import { createStages } from "../src/stages/index.ts";
@@ -139,6 +140,59 @@ describe("hyper-realistic mode", () => {
     expect(dies).toBeLessThan(under5);
     // Surviving the first month and then the next five years gives the published rate.
     expect(1 - (1 - first) * (1 - dies)).toBeCloseTo(under5, 10);
+  });
+
+  it("the survival card shows one row per risk, and its headline is the real chance", () => {
+    const seen = new Set<string>();
+    let checked = 0;
+    for (let i = 0; i < 500 && checked < 60; i++) {
+      const life = runLife(`card${i}`, stages);
+      if (life.endedAt) continue; // a life that ends early gets the memorial, not cards
+      checked++;
+      const cards = companionsFor(life);
+      const card = cards.find((c) => c.spec.id === "survival");
+      expect(card, "every surviving hyper life gets a survival card").toBeDefined();
+      const rows = card!.results.flatMap((r) => r.details ?? []);
+      expect(rows.map((l) => l.label)).toEqual([
+        "Miscarriage",
+        "Born early",
+        "Stillbirth",
+        "Mother dies",
+        "Death in month 1",
+        "Death before 5",
+      ]);
+      for (const l of rows) {
+        expect(["Yes", "No"]).toContain(l.value);
+        expect(l.note, l.label).toBeTruthy();
+        // A row is only marked when it happened.
+        expect(Boolean(l.marked), l.label).toBe(l.value === "Yes");
+      }
+      seen.add(card!.spec.title(card!.results, life));
+
+      // The headline is the product of the four gates this life came through.
+      const gates = ["pregnancyLoss", "stillbirth", "newborn", "ageFive"];
+      const through = card!.results.filter((r) => gates.includes(r.stageId)).reduce((p, r) => p * r.probability, 1);
+      const title = card!.spec.title(card!.results, life);
+      const n = Number(title.match(/[\d.]+/)?.[0] ?? NaN);
+      if (!Number.isNaN(n)) expect(n / (title.includes("in 100") ? 100 : 100)).toBeCloseTo(through, 1);
+      expect(card!.spec.sub(card!.results, life)).toContain(life.state.country!.name);
+    }
+    expect(checked).toBeGreaterThan(20);
+    // Different countries give different headline chances.
+    expect(seen.size).toBeGreaterThan(3);
+  });
+
+  it("a risk left out says so on the card instead of showing a false rate", () => {
+    const safe = stagesForMode(playableMode("hyper"), createStages(data, { pregnancyLoss: false, childDeath: true }));
+    const life = runLife("off1", safe);
+    const card = companionsFor(life).find((c) => c.spec.id === "survival")!;
+    const rows = card.results.flatMap((r) => r.details ?? []);
+    const miscarriage = rows.find((l) => l.label === "Miscarriage")!;
+    expect(miscarriage.value).toBe("Left out");
+    expect(miscarriage.note).toBe("");
+    expect(card.spec.sub(card.results, life)).toContain("some risks left out");
+    // The ones still in keep their real rates.
+    expect(rows.find((l) => l.label === "Stillbirth")!.note).toBeTruthy();
   });
 
   it("every country has mother's-age shares that add up", () => {
