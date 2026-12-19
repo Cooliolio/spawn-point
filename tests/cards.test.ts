@@ -26,25 +26,35 @@ describe("the hand of cards", () => {
     for (let i = 0; i < 50; i++) expect(companionsFor(runLife(`a${i}`, stages), { extraCards: true })).toEqual([]);
   });
 
-  it("Normal lives get a health card and a traits card, unless the player turns them off", () => {
+  it("Normal lives get a body, health and traits card, unless the player turns them off", () => {
     const stages = stagesForMode(playableMode("normal"), all);
     const life = runLife("n1", stages);
     const hand = companionsFor(life, { extraCards: true });
-    expect(hand.map((c) => c.spec.id)).toEqual(["health", "traits"]);
-    expect(hand[0].results.map((r) => r.stageId)).toEqual(["health", "colourVision"]);
-    expect(hand[1].results.map((r) => r.stageId)).toEqual(["traits"]);
+    expect(hand.map((c) => c.spec.id)).toEqual(["body", "health", "traits"]);
+    // Each card collects its own stages, in the order they were rolled.
+    expect(hand[0].results.map((r) => r.stageId)).toEqual(["birthSetting", "siblings", "handedness", "height"]);
+    expect(hand[1].results.map((r) => r.stageId)).toEqual(["health", "colourVision"]);
+    expect(hand[2].results.map((r) => r.stageId)).toEqual(["traits"]);
+    // Every row on the body card carries a figure to compare yourself against.
+    for (const line of hand[0].results.flatMap((r) => r.details ?? [])) {
+      expect(line.note, line.label).toBeTruthy();
+    }
     expect(companionsFor(life, { extraCards: false })).toEqual([]);
   });
 
   it("companion stages never appear among the life card's stages", () => {
     expect([...COMPANION_STAGES].sort()).toEqual([
       "ageFive",
+      "birthSetting",
       "colourVision",
+      "handedness",
       "health",
+      "height",
       "motherSurvives",
       "newborn",
       "pregnancyLoss",
       "preterm",
+      "siblings",
       "stillbirth",
       "traits",
     ]);

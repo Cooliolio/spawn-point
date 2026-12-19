@@ -1,0 +1,1269 @@
+{
+ "note": "Body and family traits. Height is the mean at 19 from NCD-RisC with a spread taken from the literature; the number of siblings is modelled from the country's fertility rate rather than measured. Each one says which it is.",
+ "height": {
+  "countries": {
+   "IND": [
+    166.5,
+    155.2
+   ],
+   "CHN": [
+    175.7,
+    163.5
+   ],
+   "NGA": [
+    171.6,
+    158.1
+   ],
+   "PAK": [
+    167.3,
+    154.8
+   ],
+   "COD": [
+    168.6,
+    156.3
+   ],
+   "IDN": [
+    166.3,
+    154.4
+   ],
+   "ETH": [
+    168.8,
+    157.2
+   ],
+   "USA": [
+    176.9,
+    163.3
+   ],
+   "BGD": [
+    165.1,
+    152.4
+   ],
+   "BRA": [
+    175.7,
+    162.4
+   ],
+   "EGY": [
+    174.6,
+    160.9
+   ],
+   "TZA": [
+    167,
+    156.9
+   ],
+   "MEX": [
+    170.3,
+    157.9
+   ],
+   "PHL": [
+    165.2,
+    154.1
+   ],
+   "UGA": [
+    168.7,
+    158.5
+   ],
+   "SDN": [
+    172.1,
+    160.4
+   ],
+   "KEN": [
+    170.5,
+    159.4
+   ],
+   "AFG": [
+    168.5,
+    156.1
+   ],
+   "AGO": [
+    168.5,
+    158.1
+   ],
+   "YEM": [
+    164.4,
+    154.8
+   ],
+   "VNM": [
+    168.9,
+    158.4
+   ],
+   "MOZ": [
+    164.3,
+    155.4
+   ],
+   "RUS": [
+    176.6,
+    164.5
+   ],
+   "IRQ": [
+    173.8,
+    158.7
+   ],
+   "ZAF": [
+    169.6,
+    158.6
+   ],
+   "IRN": [
+    175.6,
+    161.2
+   ],
+   "NER": [
+    170.3,
+    159.8
+   ],
+   "MDG": [
+    165.2,
+    153.1
+   ],
+   "CIV": [
+    168.2,
+    158.7
+   ],
+   "CMR": [
+    172.1,
+    160.4
+   ],
+   "MLI": [
+    175,
+    162
+   ],
+   "UZB": [
+    170.9,
+    160.3
+   ],
+   "TUR": [
+    176.4,
+    161.8
+   ],
+   "GHA": [
+    170.3,
+    158.9
+   ],
+   "TCD": [
+    171.8,
+    162.1
+   ],
+   "MMR": [
+    166.7,
+    154.7
+   ],
+   "DZA": [
+    175,
+    162.3
+   ],
+   "SOM": [
+    171.2,
+    159.9
+   ],
+   "BFA": [
+    171.9,
+    161.3
+   ],
+   "ZMB": [
+    167.6,
+    157.3
+   ],
+   "COL": [
+    171.9,
+    158
+   ],
+   "JPN": [
+    172.1,
+    158.5
+   ],
+   "MWI": [
+    165.7,
+    156.1
+   ],
+   "GBR": [
+    178.2,
+    163.9
+   ],
+   "DEU": [
+    180.3,
+    166.2
+   ],
+   "FRA": [
+    178.6,
+    164.5
+   ],
+   "MAR": [
+    176.4,
+    161.2
+   ],
+   "SAU": [
+    170.7,
+    158.8
+   ],
+   "SYR": [
+    171.6,
+    159.4
+   ],
+   "THA": [
+    171.6,
+    159.4
+   ],
+   "NPL": [
+    164.4,
+    152.4
+   ],
+   "SEN": [
+    176.2,
+    163.9
+   ],
+   "PER": [
+    166.8,
+    154.4
+   ],
+   "ARG": [
+    174.8,
+    161.2
+   ],
+   "ZWE": [
+    170.7,
+    159.8
+   ],
+   "GIN": [
+    170.7,
+    158.8
+   ],
+   "BEN": [
+    168.4,
+    158.4
+   ],
+   "BDI": [
+    167.3,
+    155.1
+   ],
+   "MYS": [
+    169.2,
+    157.1
+   ],
+   "VEN": [
+    173.5,
+    160
+   ],
+   "RWA": [
+    166,
+    156.7
+   ],
+   "KAZ": [
+    175.5,
+    161.7
+   ],
+   "GTM": [
+    164.4,
+    150.9
+   ],
+   "ITA": [
+    174.4,
+    161.8
+   ],
+   "CAN": [
+    178.7,
+    164.7
+   ],
+   "KHM": [
+    165.3,
+    154.7
+   ],
+   "PRK": [
+    174.7,
+    161.2
+   ],
+   "ESP": [
+    176.1,
+    162
+   ],
+   "AUS": [
+    178.8,
+    164.7
+   ],
+   "TGO": [
+    170.1,
+    159.1
+   ],
+   "TJK": [
+    168.4,
+    158.1
+   ],
+   "ECU": [
+    167.3,
+    155.2
+   ],
+   "SLE": [
+    166.4,
+    157.3
+   ],
+   "BOL": [
+    168.1,
+    155.6
+   ],
+   "PNG": [
+    163.1,
+    156.9
+   ],
+   "HTI": [
+    172.2,
+    160.6
+   ],
+   "CAF": [
+    169,
+    159.7
+   ],
+   "POL": [
+    180.7,
+    165.8
+   ],
+   "KOR": [
+    175.5,
+    163.2
+   ],
+   "HND": [
+    169.6,
+    155.2
+   ],
+   "JOR": [
+    174.8,
+    159.5
+   ],
+   "LKA": [
+    168.1,
+    155.9
+   ],
+   "UKR": [
+    181,
+    166.6
+   ],
+   "DOM": [
+    174.6,
+    161.2
+   ],
+   "COG": [
+    171.2,
+    158.8
+   ],
+   "ISR": [
+    176,
+    162.2
+   ],
+   "MRT": [
+    165.5,
+    160.1
+   ],
+   "LBR": [
+    165.5,
+    156.5
+   ],
+   "CHL": [
+    172.9,
+    159.4
+   ],
+   "NLD": [
+    183.8,
+    170.4
+   ],
+   "TUN": [
+    176.9,
+    161.7
+   ],
+   "LAO": [
+    162.8,
+    153.1
+   ],
+   "TKM": [
+    174.4,
+    162.8
+   ],
+   "PSE": [
+    175,
+    161.3
+   ],
+   "ROU": [
+    177.8,
+    164.7
+   ],
+   "KGZ": [
+    171.7,
+    160.2
+   ],
+   "PRY": [
+    173.8,
+    159.8
+   ],
+   "NIC": [
+    169.9,
+    155.6
+   ],
+   "LBY": [
+    176.4,
+    162.6
+   ],
+   "ARE": [
+    174.1,
+    160.5
+   ],
+   "BEL": [
+    179.1,
+    163.4
+   ],
+   "ERI": [
+    170.6,
+    157.6
+   ],
+   "AZE": [
+    174,
+    161.4
+   ],
+   "SLV": [
+    170.7,
+    156.4
+   ],
+   "SWE": [
+    180.5,
+    166.7
+   ],
+   "CUB": [
+    173.6,
+    160.1
+   ],
+   "LBN": [
+    179,
+    163.7
+   ],
+   "OMN": [
+    171.7,
+    158.4
+   ],
+   "PRT": [
+    174.4,
+    161.2
+   ],
+   "GMB": [
+    168.4,
+    161.7
+   ],
+   "CZE": [
+    181.2,
+    168
+   ],
+   "NAM": [
+    169.7,
+    160.3
+   ],
+   "CHE": [
+    178.7,
+    164.3
+   ],
+   "HUN": [
+    176.6,
+    162.5
+   ],
+   "AUT": [
+    178.5,
+    166.9
+   ],
+   "PAN": [
+    170.2,
+    158.2
+   ],
+   "GAB": [
+    170.5,
+    160
+   ],
+   "GRC": [
+    179.3,
+    165.8
+   ],
+   "GNB": [
+    168.2,
+    158.7
+   ],
+   "BLR": [
+    178.7,
+    166.9
+   ],
+   "BWA": [
+    173.2,
+    162.1
+   ],
+   "MNG": [
+    170.7,
+    159.9
+   ],
+   "SRB": [
+    180.7,
+    168.3
+   ],
+   "NZL": [
+    177.7,
+    164.7
+   ],
+   "GNQ": [
+    168.2,
+    158
+   ],
+   "DNK": [
+    181.9,
+    169.5
+   ],
+   "LSO": [
+    167.9,
+    156.7
+   ],
+   "IRL": [
+    179,
+    164.5
+   ],
+   "NOR": [
+    180.5,
+    166.4
+   ],
+   "BGR": [
+    174.2,
+    164.6
+   ],
+   "CRI": [
+    174,
+    160.4
+   ],
+   "KWT": [
+    175,
+    160.1
+   ],
+   "SVK": [
+    181,
+    167.1
+   ],
+   "SGP": [
+    173.5,
+    161.3
+   ],
+   "GEO": [
+    176,
+    163.2
+   ],
+   "FIN": [
+    180.6,
+    166.5
+   ],
+   "HKG": [
+    174.8,
+    160.6
+   ],
+   "ARM": [
+    173.7,
+    159.9
+   ],
+   "URY": [
+    174.3,
+    161.6
+   ],
+   "JAM": [
+    177,
+    164.3
+   ],
+   "HRV": [
+    180.8,
+    166.8
+   ],
+   "TLS": [
+    160.1,
+    152.7
+   ],
+   "SWZ": [
+    169.4,
+    158.9
+   ],
+   "QAT": [
+    173.3,
+    160.7
+   ],
+   "MDA": [
+    175.6,
+    163
+   ],
+   "COM": [
+    167.7,
+    156.5
+   ],
+   "DJI": [
+    170.8,
+    159.8
+   ],
+   "BIH": [
+    182.5,
+    167.5
+   ],
+   "ALB": [
+    174.1,
+    162.2
+   ],
+   "SLB": [
+    163.1,
+    156.8
+   ],
+   "BHR": [
+    172.8,
+    158.3
+   ],
+   "LTU": [
+    180.7,
+    167.6
+   ],
+   "PRI": [
+    179.5,
+    163.1
+   ],
+   "SVN": [
+    181,
+    167.2
+   ],
+   "FJI": [
+    174,
+    164.3
+   ],
+   "GUY": [
+    172.2,
+    159.6
+   ],
+   "MKD": [
+    176.4,
+    160.9
+   ],
+   "TTO": [
+    176,
+    163.4
+   ],
+   "CYP": [
+    172.7,
+    160.6
+   ],
+   "MUS": [
+    173,
+    158.9
+   ],
+   "LVA": [
+    181.2,
+    168.8
+   ],
+   "SUR": [
+    174.5,
+    162.3
+   ],
+   "BTN": [
+    167,
+    155.2
+   ],
+   "EST": [
+    182.8,
+    168.7
+   ],
+   "VUT": [
+    168.3,
+    160.5
+   ],
+   "BLZ": [
+    170.5,
+    158.1
+   ],
+   "MNE": [
+    183.3,
+    170
+   ],
+   "STP": [
+    170.4,
+    159.8
+   ],
+   "LUX": [
+    178.5,
+    165.1
+   ],
+   "CPV": [
+    176.3,
+    163.1
+   ],
+   "BRN": [
+    166.3,
+    154.9
+   ],
+   "MDV": [
+    167.9,
+    154.3
+   ],
+   "WSM": [
+    174.4,
+    163.8
+   ],
+   "MLT": [
+    174.4,
+    163
+   ],
+   "ISL": [
+    182.1,
+    168.9
+   ],
+   "BHS": [
+    174.4,
+    163.5
+   ],
+   "KIR": [
+    170.1,
+    161
+   ],
+   "BRB": [
+    177,
+    165.7
+   ],
+   "PYF": [
+    178.3,
+    166.5
+   ],
+   "FSM": [
+    169.6,
+    159.7
+   ],
+   "TON": [
+    175.1,
+    166.1
+   ],
+   "LCA": [
+    176.4,
+    165.5
+   ],
+   "SYC": [
+    175.9,
+    162.5
+   ],
+   "GRD": [
+    178.7,
+    166
+   ],
+   "VCT": [
+    177.5,
+    165.3
+   ],
+   "ATG": [
+    178.8,
+    165.7
+   ],
+   "MHL": [
+    165.3,
+    154.8
+   ],
+   "DMA": [
+    180.2,
+    166.9
+   ],
+   "ASM": [
+    177.1,
+    167.6
+   ],
+   "GRL": [
+    173.8,
+    161.4
+   ],
+   "AND": [
+    178.8,
+    165.5
+   ],
+   "KNA": [
+    173.7,
+    162.8
+   ],
+   "BMU": [
+    179.7,
+    166.1
+   ],
+   "NRU": [
+    169.6,
+    157.8
+   ],
+   "TUV": [
+    171.3,
+    163.6
+   ],
+   "PLW": [
+    170.6,
+    159.5
+   ]
+  },
+  "global": [
+   170.2,
+   158.2
+  ],
+  "sd": [
+   7,
+   6.5
+  ],
+  "band": 2,
+  "info": "How tall you grow, if you grow up well fed and well. The gap between the tallest and shortest countries is about 20 cm, and almost all of it is what children eat and the illnesses they do or do not get, not ancestry: South Korean women gained 20 cm in a century.",
+  "year": 2019,
+  "quality": "estimate",
+  "source": {
+   "title": "NCD Risk Factor Collaboration (2020) Height and body-mass index trajectories of school-aged children and adolescents from 1985 to 2019 in 200 countries and territories. Lancet 396:1511–1524",
+   "url": "https://ncdrisc.org/data-downloads-height.html"
+  }
+ },
+ "handedness": {
+  "left": 0.106,
+  "info": "About 1 in 9 people write with their left hand, and that has been true for as long as anyone has counted. Countries report very different rates, but the meta-analysis puts most of that down to pressure on children to switch hands rather than to any real difference, so the game uses one worldwide figure.",
+  "year": 2020,
+  "quality": "solid",
+  "source": {
+   "title": "Papadatou-Pastou M et al. (2020) Human handedness: A meta-analysis. Psychological Bulletin 146(6):481–524 — 2.4 million people",
+   "url": "https://doi.org/10.1037/bul0000229"
+  }
+ },
+ "siblings": {
+  "countries": {
+   "IND": 1.962,
+   "CHN": 1.013,
+   "NGA": 4.382,
+   "PAK": 3.547,
+   "COD": 5.981,
+   "IDN": 2.115,
+   "ETH": 3.909,
+   "USA": 1.627,
+   "BGD": 2.138,
+   "BRA": 1.614,
+   "EGY": 2.735,
+   "TZA": 4.541,
+   "MEX": 1.892,
+   "PHL": 1.894,
+   "UGA": 4.165,
+   "SDN": 4.264,
+   "KEN": 3.167,
+   "AFG": 4.761,
+   "AGO": 5.048,
+   "YEM": 4.499,
+   "VNM": 1.895,
+   "MOZ": 4.69,
+   "RUS": 1.418,
+   "IRQ": 3.221,
+   "ZAF": 2.205,
+   "IRN": 1.684,
+   "NER": 5.935,
+   "MDG": 3.912,
+   "CIV": 4.23,
+   "CMR": 4.261,
+   "MLI": 5.51,
+   "UZB": 3.486,
+   "TUR": 1.48,
+   "GHA": 3.344,
+   "TCD": 6.028,
+   "MMR": 2.098,
+   "DZA": 2.723,
+   "SOM": 6.013,
+   "BFA": 4.11,
+   "ZMB": 4.036,
+   "COL": 1.634,
+   "JPN": 1.15,
+   "MWI": 3.59,
+   "GBR": 1.551,
+   "DEU": 1.36,
+   "FRA": 1.61,
+   "MAR": 2.208,
+   "SAU": 2.308,
+   "SYR": 2.7,
+   "THA": 1.204,
+   "NPL": 1.961,
+   "SEN": 3.765,
+   "PER": 1.965,
+   "ARG": 1.504,
+   "ZWE": 3.674,
+   "GIN": 4.131,
+   "BEN": 4.48,
+   "BDI": 4.789,
+   "MYS": 1.543,
+   "VEN": 2.077,
+   "RWA": 3.645,
+   "KAZ": 2.984,
+   "GTM": 2.287,
+   "ITA": 1.18,
+   "CAN": 1.25,
+   "KHM": 2.548,
+   "SSD": 3.785,
+   "PRK": 1.784,
+   "ESP": 1.1,
+   "AUS": 1.481,
+   "TGO": 4.122,
+   "TJK": 3.036,
+   "ECU": 1.806,
+   "SLE": 3.703,
+   "BOL": 2.523,
+   "PNG": 3.072,
+   "HTI": 2.625,
+   "CAF": 5.954,
+   "POL": 1.14,
+   "KOR": 0.748,
+   "HND": 2.476,
+   "JOR": 2.604,
+   "LKA": 1.952,
+   "UKR": 0.988,
+   "DOM": 2.222,
+   "COG": 4.109,
+   "ISR": 2.87,
+   "MRT": 4.625,
+   "LBR": 3.864,
+   "CHL": 1.14,
+   "NLD": 1.43,
+   "TUN": 1.818,
+   "LAO": 2.397,
+   "TKM": 2.661,
+   "PSE": 3.25,
+   "ROU": 1.39,
+   "KGZ": 2.6,
+   "PRY": 2.416,
+   "NIC": 2.206,
+   "LBY": 2.298,
+   "ARE": 1.213,
+   "BEL": 1.44,
+   "ERI": 3.68,
+   "AZE": 1.43,
+   "SLV": 1.768,
+   "SWE": 1.43,
+   "CUB": 1.445,
+   "LBN": 2.227,
+   "OMN": 2.508,
+   "PRT": 1.41,
+   "GMB": 3.907,
+   "CZE": 1.36,
+   "NAM": 3.211,
+   "CHE": 1.29,
+   "HUN": 1.41,
+   "AUT": 1.31,
+   "PAN": 2.106,
+   "GAB": 3.592,
+   "GRC": 1.24,
+   "GNB": 3.757,
+   "BLR": 1.217,
+   "BWA": 2.703,
+   "MNG": 2.5,
+   "SRB": 1.64,
+   "NZL": 1.57,
+   "GNQ": 4.116,
+   "DNK": 1.47,
+   "LSO": 2.664,
+   "IRL": 1.47,
+   "NOR": 1.45,
+   "BGR": 1.72,
+   "CRI": 1.318,
+   "KWT": 1.56,
+   "SVK": 1.46,
+   "SGP": 0.97,
+   "GEO": 1.802,
+   "FIN": 1.25,
+   "HKG": 0.841,
+   "ARM": 1.7,
+   "URY": 1.397,
+   "JAM": 1.351,
+   "HRV": 1.46,
+   "TLS": 2.627,
+   "SWZ": 2.718,
+   "QAT": 1.717,
+   "MDA": 1.726,
+   "COM": 3.822,
+   "DJI": 2.618,
+   "BIH": 1.492,
+   "ALB": 1.341,
+   "SLB": 3.513,
+   "BHR": 1.805,
+   "LTU": 1.11,
+   "XKX": 1.538,
+   "PRI": 0.92,
+   "SVN": 1.52,
+   "FJI": 2.27,
+   "GUY": 2.395,
+   "MKD": 1.4,
+   "TTO": 1.536,
+   "CYP": 1.38,
+   "MUS": 1.44,
+   "LVA": 1.24,
+   "SUR": 2.231,
+   "BTN": 1.449,
+   "EST": 1.18,
+   "VUT": 3.569,
+   "BLZ": 2.021,
+   "MNE": 1.8,
+   "STP": 3.596,
+   "LUX": 1.25,
+   "CPV": 1.511,
+   "BRN": 1.731,
+   "MDV": 1.56,
+   "WSM": 3.801,
+   "MLT": 1.01,
+   "ISL": 1.56,
+   "BHS": 1.374,
+   "NCL": 1.964,
+   "MAC": 0.582,
+   "KIR": 3.124,
+   "BRB": 1.708,
+   "PYF": 1.491,
+   "GUM": 2.748,
+   "FSM": 2.743,
+   "TON": 3.1,
+   "LCA": 1.385,
+   "CHI": 1.37,
+   "SYC": 1.85,
+   "GRD": 1.472,
+   "VCT": 1.761,
+   "VIR": 1.97,
+   "CUW": 1.4,
+   "ATG": 1.582,
+   "CYM": 1.525,
+   "ABW": 1.606,
+   "MHL": 2.864,
+   "DMA": 1.48,
+   "IMN": 1.544,
+   "ASM": 2.267,
+   "GRL": 1.706,
+   "FRO": 1.913,
+   "AND": 1.087,
+   "KNA": 1.526,
+   "MNP": 2.324,
+   "BMU": 1.405,
+   "TCA": 1.452,
+   "GIB": 1.885,
+   "SXM": 1.44,
+   "MAF": 2.673,
+   "MCO": 2.102,
+   "LIE": 1.37,
+   "VGB": 1.048,
+   "NRU": 3.29,
+   "TUV": 3.174,
+   "PLW": 1.883,
+   "SMR": 1.158
+  },
+  "global": 2.851,
+  "cap": 16,
+  "info": "How many children your parents have, and where you come in. Children are not spread evenly across families: a big family holds more children than a small one, so the average child grows up with more siblings than the average family has. That is why the number here runs above the country's births per woman.",
+  "model": "Family size is drawn from a Poisson distribution with the country's births per woman as its mean, with 2% of the weight moved to a long tail averaging four children, conditioned on at least one child (you exist) and capped at 16. Poisson alone gets the common cases right but its tail is far too thin for real families; the tail term makes a large family uncommon rather than impossible. Families are then weighted by how many children they hold, because a child is more likely to be born into a large one, and birth order is uniform within the family. It is a model on real data, not a count of real families.",
+  "year": 2024,
+  "quality": "estimate",
+  "source": {
+   "title": "World Bank / UN Population Division — total fertility rate, births per woman (SP.DYN.TFRT.IN)",
+   "url": "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN"
+  }
+ },
+ "birthSetting": {
+  "stat": {
+   "global": 0.8154561612459065,
+   "countries": {
+    "IND": 0.894,
+    "CHN": 0.9990000000000001,
+    "NGA": 0.507,
+    "PAK": 0.68,
+    "COD": 0.852,
+    "IDN": 0.9470000000000001,
+    "ETH": 0.498,
+    "USA": 0.991,
+    "BGD": 0.59,
+    "BRA": 0.9840000000000001,
+    "EGY": 0.971,
+    "TZA": 0.635,
+    "MEX": 0.966,
+    "PHL": 0.8440000000000001,
+    "UGA": 0.742,
+    "SDN": 0.777,
+    "KEN": 0.7020000000000001,
+    "AFG": 0.618,
+    "AGO": 0.496,
+    "YEM": 0.447,
+    "VNM": 0.961,
+    "MOZ": 0.73,
+    "RUS": 0.996,
+    "IRQ": 0.956,
+    "ZAF": 0.9670000000000001,
+    "IRN": 0.99,
+    "NER": 0.43700000000000006,
+    "MDG": 0.45799999999999996,
+    "CIV": 0.84,
+    "CMR": 0.69,
+    "MLI": 0.6729999999999999,
+    "UZB": 0.99,
+    "TUR": 0.97,
+    "GHA": 0.789,
+    "TCD": 0.47200000000000003,
+    "MMR": 0.602,
+    "DZA": 0.988,
+    "SOM": 0.319,
+    "BFA": 0.7979999999999999,
+    "ZMB": 0.804,
+    "COL": 0.988,
+    "JPN": 0.998,
+    "MWI": 0.9640000000000001,
+    "GBR": 0.99,
+    "DEU": 0.9620000000000001,
+    "FRA": 0.982,
+    "MAR": 0.866,
+    "SAU": 0.948,
+    "SYR": 0.9620000000000001,
+    "THA": 0.991,
+    "NPL": 0.772,
+    "SEN": 0.745,
+    "PER": 0.9490000000000001,
+    "ARG": 0.988,
+    "ZWE": 0.86,
+    "GIN": 0.5529999999999999,
+    "BEN": 0.7809999999999999,
+    "BDI": 0.765,
+    "MYS": 0.996,
+    "VEN": 0.987,
+    "RWA": 0.9420000000000001,
+    "KAZ": 0.9990000000000001,
+    "GTM": 0.696,
+    "ITA": 0.998,
+    "CAN": 0.98,
+    "KHM": 0.987,
+    "SSD": 0.397,
+    "PRK": 0.995,
+    "ESP": 0.9990000000000001,
+    "AUS": 0.96,
+    "TGO": 0.6940000000000001,
+    "TJK": 0.948,
+    "ECU": 0.9940000000000001,
+    "SLE": 0.8690000000000001,
+    "BOL": 0.8109999999999999,
+    "PNG": 0.564,
+    "HTI": 0.41600000000000004,
+    "CAF": 0.40299999999999997,
+    "POL": 0.996,
+    "KOR": 1,
+    "HND": 0.941,
+    "JOR": 0.997,
+    "LKA": 0.995,
+    "UKR": 0.9990000000000001,
+    "DOM": 0.992,
+    "COG": 0.912,
+    "ISR": 0.99,
+    "MRT": 0.7040000000000001,
+    "LBR": 0.8440000000000001,
+    "CHL": 0.998,
+    "NLD": 1,
+    "TUN": 0.995,
+    "LAO": 0.644,
+    "TKM": 1,
+    "PSE": 0.997,
+    "ROU": 0.93,
+    "KGZ": 1,
+    "PRY": 0.922,
+    "NIC": 0.941,
+    "LBY": 0.9990000000000001,
+    "ARE": 0.992,
+    "BEL": 0.993,
+    "ERI": 0.341,
+    "AZE": 0.9990000000000001,
+    "SLV": 0.9990000000000001,
+    "SWE": 1,
+    "CUB": 1,
+    "LBN": 0.982,
+    "OMN": 0.9990000000000001,
+    "PRT": 0.986,
+    "GMB": 0.838,
+    "CZE": 0.998,
+    "NAM": 0.882,
+    "CHE": 1,
+    "HUN": 0.997,
+    "AUT": 0.981,
+    "PAN": 0.95,
+    "GAB": 0.893,
+    "GRC": 0.9990000000000001,
+    "GNB": 0.5379999999999999,
+    "BLR": 0.9990000000000001,
+    "BWA": 0.998,
+    "MNG": 0.993,
+    "SRB": 0.9990000000000001,
+    "NZL": 0.965,
+    "GNQ": 0.6829999999999999,
+    "DNK": 0.953,
+    "LSO": 0.866,
+    "IRL": 0.997,
+    "NOR": 0.992,
+    "BGR": 0.945,
+    "CRI": 0.99,
+    "KWT": 0.9990000000000001,
+    "SVK": 0.98,
+    "SGP": 0.996,
+    "GEO": 0.998,
+    "FIN": 0.995,
+    "HKG": 1,
+    "ARM": 0.998,
+    "URY": 1,
+    "JAM": 0.997,
+    "HRV": 0.9990000000000001,
+    "TLS": 0.5670000000000001,
+    "SWZ": 0.883,
+    "QAT": 1,
+    "MDA": 0.996,
+    "COM": 0.8220000000000001,
+    "DJI": 0.8740000000000001,
+    "BIH": 0.9990000000000001,
+    "ALB": 0.998,
+    "SLB": 0.862,
+    "BHR": 0.996,
+    "LTU": 1,
+    "XKX": 0.99,
+    "PRI": 0.998,
+    "SVN": 0.998,
+    "FJI": 0.998,
+    "GUY": 0.976,
+    "MKD": 1,
+    "TTO": 1,
+    "CYP": 0.993,
+    "MUS": 0.997,
+    "LVA": 0.9990000000000001,
+    "SUR": 0.9840000000000001,
+    "BTN": 0.9890000000000001,
+    "EST": 0.996,
+    "VUT": 0.894,
+    "BLZ": 0.946,
+    "MNE": 0.988,
+    "STP": 0.968,
+    "LUX": 0.9990000000000001,
+    "CPV": 0.973,
+    "BRN": 0.996,
+    "MDV": 0.995,
+    "WSM": 0.889,
+    "MLT": 0.998,
+    "ISL": 0.9740000000000001,
+    "BHS": 0.99,
+    "MAC": 1,
+    "KIR": 0.919,
+    "BRB": 0.9840000000000001,
+    "PYF": 0.99,
+    "GUM": 0.9940000000000001,
+    "FSM": 1,
+    "TON": 0.983,
+    "LCA": 1,
+    "SYC": 0.995,
+    "GRD": 1,
+    "VCT": 0.986,
+    "VIR": 0.985,
+    "ATG": 0.99,
+    "CYM": 1,
+    "ABW": 0.96,
+    "MHL": 0.924,
+    "DMA": 1,
+    "IMN": 0.814306770819,
+    "ASM": 1,
+    "AND": 1,
+    "KNA": 1,
+    "MNP": 0.996,
+    "BMU": 0.9940000000000001,
+    "TCA": 1,
+    "VGB": 1,
+    "NRU": 0.9740000000000001,
+    "TUV": 0.995,
+    "PLW": 0.972
+   },
+   "globalNote": "worldwide"
+  },
+  "info": "Whether a doctor, nurse or midwife was there for the birth. It is the clearest single line between a birth that is safe and one that is not, and it is the one thing that most changes how both the mother and the baby fare. Millions of births a year still happen without anyone trained present.",
+  "year": "1987–2022",
+  "quality": "solid",
+  "source": {
+   "title": "World Bank / WHO and UNICEF joint database — births attended by skilled health staff, % of total (SH.STA.BRTC.ZS)",
+   "url": "https://data.worldbank.org/indicator/SH.STA.BRTC.ZS"
+  }
+ }
+}

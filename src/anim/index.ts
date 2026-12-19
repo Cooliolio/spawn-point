@@ -1,5 +1,11 @@
 import type { GameData } from "../data/types.ts";
 import { animateBirthday } from "./birthday.ts";
+import {
+  createBirthSettingAnimator,
+  createHandednessAnimator,
+  createHeightAnimator,
+  createSiblingsAnimator,
+} from "./body.ts";
 import type { Animator } from "./context.ts";
 import { createCountryAnimator } from "./country.ts";
 import { animateColourVision, createHealthAnimator } from "./health.ts";
@@ -32,6 +38,10 @@ export function createAnimators(data: GameData): Record<string, Animator> {
     health: createHealthAnimator(data.health),
     colourVision: animateColourVision,
     traits: createTraitsAnimator(data.traits),
+    birthSetting: createBirthSettingAnimator(data.body),
+    siblings: createSiblingsAnimator(data.body),
+    handedness: createHandednessAnimator(data.body),
+    height: createHeightAnimator(data.body),
     // Hyper-realistic mode only: these stages exist once risks.json is loaded.
     ...(data.risks
       ? {

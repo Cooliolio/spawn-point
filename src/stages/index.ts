@@ -2,6 +2,12 @@ import type { GameData } from "../data/types.ts";
 import type { Stage } from "../engine/types.ts";
 import { birthdayStage } from "./birthday.ts";
 import { createCountryStage } from "./country.ts";
+import {
+  createBirthSettingStage,
+  createHandednessStage,
+  createHeightStage,
+  createSiblingsStage,
+} from "./body.ts";
 import { createColourVisionStage, createHealthStage } from "./health.ts";
 import {
   ALL_RISKS,
@@ -55,6 +61,10 @@ export function createStages(data: GameData, risks: RiskOptions = ALL_RISKS): St
     createHealthStage(data.health, data.risks),
     createColourVisionStage(data.health),
     createTraitsStage(data.traits),
+    createBirthSettingStage(data.body),
+    createSiblingsStage(data.body),
+    createHandednessStage(data.body),
+    createHeightStage(data.body),
     ...hyper,
   ] as Stage[];
 }

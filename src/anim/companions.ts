@@ -21,6 +21,12 @@ export interface CompanionSpec {
   art(): SVGSVGElement;
   /** Small print in the footer. */
   footer: string;
+  /**
+   * The note in the top right. Most companion cards hold things that are never
+   * scored, which is the point of them, so that is the default — but the body
+   * card is mostly ordinary rolls and would be lying if it said so.
+   */
+  badge?: string;
   /** A header row naming the three columns, so the numbers on the right are clear. */
   columns?: [string, string, string];
 }
@@ -166,7 +172,51 @@ const SURVIVAL: CompanionSpec = {
   columns: ["Risk", "Happened", "Chance"],
 };
 
-export const COMPANIONS: CompanionSpec[] = [SURVIVAL, HEALTH, TRAITS];
+/**
+ * A figure against a measuring line: the card is mostly about the body, and a
+ * growth chart is the plainest way to say so without drawing a person.
+ */
+function bodyArt(): SVGSVGElement {
+  const root = svg("svg", { viewBox: "0 0 200 100", class: "card-art", preserveAspectRatio: "xMidYMid slice" });
+  const rings = svg("g", { class: "comp-rings" });
+  for (let r = 12; r <= 96; r += 12) rings.append(svg("circle", { cx: 100, cy: 50, r }));
+
+  const chart = svg("g", { class: "comp-chart" });
+  const x = 72;
+  chart.append(svg("line", { class: "comp-rule", x1: x, y1: 14, x2: x, y2: 86 }));
+  // Ticks down the rule, longer every fifth one.
+  for (let i = 0; i <= 12; i++) {
+    const y = 14 + i * 6;
+    chart.append(svg("line", { class: "comp-tick", x1: x, y1: y, x2: x + (i % 5 === 0 ? 10 : 5), y2: y }));
+  }
+  // A head and shoulders beside it, standing against the rule.
+  chart.append(
+    svg("circle", { class: "comp-figure", cx: 116, cy: 36, r: 8 }),
+    svg("path", { class: "comp-figure is-body", d: "M100 86 Q100 52 116 52 Q132 52 132 86" }),
+    svg("line", { class: "comp-level", x1: 58, y1: 26, x2: 140, y2: 26 }),
+  );
+  root.append(rings, chart);
+  return root;
+}
+
+const BODY: CompanionSpec = {
+  id: "body",
+  name: "Body",
+  stageIds: ["birthSetting", "siblings", "handedness", "height"],
+  title: (results) => {
+    const height = results.find((r) => r.stageId === "height");
+    if (height) return height.short ?? height.label;
+    const hand = results.find((r) => r.stageId === "handedness");
+    return hand ? (hand.label as string) : "Body and family";
+  },
+  sub: (_results, life) => (life.state.country ? `Grown up · ${life.state.country.name}` : "Grown up · worldwide"),
+  art: bodyArt,
+  badge: "Scored",
+  footer: "Height and family size are modelled · who was there at the birth is never scored",
+  columns: ["", "You", "Typical here"],
+};
+
+export const COMPANIONS: CompanionSpec[] = [BODY, SURVIVAL, HEALTH, TRAITS];
 
 /** Stages whose results live on a companion card, not the life card. */
 export const COMPANION_STAGES = new Set(COMPANIONS.flatMap((c) => c.stageIds));
@@ -189,7 +239,7 @@ function lines(results: StageOutcome[]): CardLine[] {
 
 /** A companion card: the same shape as the life card, in calm colours, without a back. */
 export function buildCompanionCard(spec: CompanionSpec, results: StageOutcome[], life: Life): LifeCard {
-  const header = h("div", "card-header", undefined, h("span", "card-tier", spec.name), h("span", "card-no", "Not scored"));
+  const header = h("div", "card-header", undefined, h("span", "card-tier", spec.name), h("span", "card-no", spec.badge ?? "Not scored"));
   const art = h("div", "card-art-wrap", undefined, spec.art());
   const title = h(
     "div",

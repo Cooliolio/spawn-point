@@ -6,7 +6,7 @@ import { loadGameData } from "../src/data/load.ts";
 import { getStat } from "../src/data/stat.ts";
 import type { GameData, HealthConditionId } from "../src/data/types.ts";
 import { runLife } from "../src/engine/pipeline.ts";
-import { rarestPossible } from "../src/engine/rarity.ts";
+
 import type { Outcome, Stage } from "../src/engine/types.ts";
 import { playableMode, stagesForMode } from "../src/modes.ts";
 import { createColourVisionStage, createHealthStage } from "../src/stages/health.ts";
@@ -72,17 +72,35 @@ describe("health stages", () => {
     expect(p("female")).toBe(0.0064);
   });
 
-  it("Normal mode scores exactly like Arcade: same neutral rolls, same score, same rarest life", () => {
+  it("Normal keeps Arcade's rolls identical, and never scores a health result", () => {
     const arcade = stagesForMode(playableMode("arcade"), all);
     const normal = stagesForMode(playableMode("normal"), all);
+    const arcadeIds = new Set(arcade.map((s) => s.id));
     for (let i = 0; i < 100; i++) {
       const a = runLife(`h${i}`, arcade);
       const n = runLife(`h${i}`, normal);
-      expect(n.log10Odds).toBe(a.log10Odds);
-      expect(n.results.filter((r) => r.kind === "neutral").map((r) => r.label)).toEqual(a.results.map((r) => r.label));
+      // Every stage the two modes share rolls the same way and scores the same.
+      const shared = n.results.filter((r) => arcadeIds.has(r.stageId));
+      expect(shared.map((r) => r.label)).toEqual(a.results.map((r) => r.label));
+      expect(shared.reduce((t, r) => t + Math.log10(r.probability), 0)).toBeCloseTo(a.log10Odds, 10);
+      // Normal adds scored traits of its own (height, handedness, siblings), so
+      // its total is rarer than Arcade's for the same seed — never less rare.
+      expect(n.log10Odds).toBeLessThan(a.log10Odds);
+      // What it must never do is score a health result.
+      for (const r of n.results) {
+        if (r.kind === "health" || r.kind === "trait") {
+          expect(n.results.filter((x) => x.stageId === r.stageId && x.kind === "neutral")).toHaveLength(0);
+        }
+      }
       expect(n.results.find((r) => r.stageId === "health")!.kind).toBe("health");
+      expect(n.results.find((r) => r.stageId === "birthSetting")!.kind).toBe("health");
+      // The score is exactly the neutral rolls and nothing else.
+      const neutral = n.results.filter((r) => r.kind === "neutral");
+      expect(n.log10Odds).toBeCloseTo(
+        neutral.reduce((t, r) => t + Math.log10(r.probability), 0),
+        10,
+      );
     }
-    expect(rarestPossible(normal).log10Odds).toBeCloseTo(rarestPossible(arcade).log10Odds, 10);
   });
 
   it("descriptions say where each figure comes from", () => {

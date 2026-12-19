@@ -1,3 +1,4 @@
+import type { BodyFile } from "./body-types.ts";
 import type { RisksFile } from "./risk-types.ts";
 /** Shapes of the generated JSON files in public/data/. */
 
@@ -209,6 +210,7 @@ export interface GameData {
   wealth: WealthFile;
   health: HealthFile;
   traits: TraitsFile;
+  body: BodyFile;
   /** Loaded only by Hyper-realistic mode. */
   risks?: RisksFile;
   /** Loaded only for the calculator. */

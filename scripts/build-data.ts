@@ -19,10 +19,12 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 import { healthFile, healthSummary, readWhoRegions, type M49Place } from "./health-data.ts";
 import { traitsFile, traitsSummary } from "./traits-data.ts";
+import { bodyFile, bodySummary } from "./body-data.ts";
 import { risksFile, risksSummary } from "./risk-data.ts";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import type { BodyFile } from "../src/data/body-types.ts";
 import type { RisksFile } from "../src/data/risk-types.ts";
 import type {
   CountriesFile,
@@ -575,6 +577,14 @@ async function partialBuild(only: string[]) {
     traits = read("traits.json") as TraitsFile;
     risks = read("risks.json") as RisksFile;
   }
+  let body: BodyFile;
+  if (only.includes("body")) {
+    const log: string[] = [];
+    body = await bodyFile(countriesFile.countries, log);
+    if (log.length) console.log(log.join("\n"));
+  } else {
+    body = read("body.json") as BodyFile;
+  }
   const dataVersion = writeFiles({
     "countries.json": countriesFile,
     "variations.json": read("variations.json"),
@@ -583,9 +593,11 @@ async function partialBuild(only: string[]) {
     "health.json": health,
     "traits.json": traits,
     "risks.json": risks,
+    "body.json": body,
     "history.json": history,
   });
   if (only.includes("history")) historySummary(countriesFile, history);
+  if (only.includes("body")) bodySummary(body);
   if (only.includes("health")) {
     healthSummary(health);
     traitsSummary(traits);
@@ -730,6 +742,8 @@ async function main() {
 
   const history = await historyFile(countriesFile.countries);
   const { health, traits, risks, log: healthLog } = await buildHealth(countriesFile.countries, m49);
+  const bodyLog: string[] = [];
+  const body = await bodyFile(countriesFile.countries, bodyLog);
   const dataVersion = writeFiles({
     "countries.json": countriesFile,
     "variations.json": VARIATIONS,
@@ -738,6 +752,7 @@ async function main() {
     "health.json": health,
     "traits.json": traits,
     "risks.json": risks,
+    "body.json": body,
     "history.json": history,
   });
 
@@ -748,6 +763,8 @@ async function main() {
   healthSummary(health);
   traitsSummary(traits);
   risksSummary(risks);
+  bodySummary(body);
+  if (bodyLog.length) console.log(bodyLog.join("\n"));
 }
 
 function historySummary(cf: CountriesFile, h: HistoryFile) {

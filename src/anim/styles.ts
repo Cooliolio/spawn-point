@@ -205,6 +205,97 @@ export const animStyles = css`
     font-size: 1.05rem;
     opacity: 0.75;
   }
+  /* Body and family: height, hands, siblings. */
+  .height,
+  .hands,
+  .kids {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    margin: 0 auto;
+  }
+  /*
+   * These three are sized by width, since the SVG keeps its own ratio. The two
+   * tall ones are kept narrow on purpose: at full width their captions end up
+   * under the countdown pill that floats at the bottom of the stage. The
+   * child selector is needed to outrank the .anim > div width: 100% rule.
+   */
+  .anim > .height {
+    width: min(21rem, 100%);
+  }
+  .anim > .hands {
+    width: min(20rem, 100%);
+  }
+  .anim > .kids {
+    width: min(26rem, 100%);
+  }
+  .height-chart,
+  .hands-chart,
+  .kids-chart {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .height-floor {
+    stroke: #94b4c4;
+    stroke-opacity: 0.35;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .height-tick {
+    stroke: #94b4c4;
+    stroke-opacity: 0.4;
+    stroke-width: 1.2;
+  }
+  .height-tick-label,
+  .height-avg-label {
+    fill: #cfe1ea;
+    font-size: 10px;
+    opacity: 0.65;
+    font-family: inherit;
+  }
+  .height-bar {
+    fill: #fbbf24;
+    fill-opacity: 0.75;
+  }
+  .height-avg line {
+    stroke: #cfe1ea;
+    stroke-width: 1.4;
+    stroke-dasharray: 4 3;
+    opacity: 0.65;
+  }
+  .hand-palm {
+    fill: #94b4c4;
+    fill-opacity: 0.25;
+    stroke: #94b4c4;
+    stroke-width: 2;
+  }
+  .hand-finger {
+    stroke: #94b4c4;
+    stroke-width: 5;
+    stroke-linecap: round;
+  }
+  .hands-side.is-hit .hand-palm {
+    fill: #fbbf24;
+    fill-opacity: 0.35;
+    stroke: #fbbf24;
+  }
+  .hands-side.is-hit .hand-finger {
+    stroke: #fbbf24;
+  }
+  .kid-head,
+  .kid-body {
+    fill: #94b4c4;
+  }
+  .kid.is-you .kid-head,
+  .kid.is-you .kid-body {
+    fill: #fbbf24;
+  }
+  .height-label,
+  .hands-label,
+  .kids-label {
+    text-align: center;
+  }
   /* Hyper-realistic reveals: the mother's age, the weeks, and the risk gates. */
   .age,
   .weeks,
@@ -1185,6 +1276,43 @@ export const handStyles = css`
   /* "Death in month 1" needs a little more room than the other cards' labels. */
   .companion-survival .comp-rows li {
     grid-template-columns: 7.4rem 1fr auto;
+  }
+  /* The body card: a figure against a measuring rule, in a cool slate. */
+  .comp-rule,
+  .comp-tick {
+    stroke: #8fa8c4;
+    stroke-linecap: round;
+  }
+  .comp-rule {
+    stroke-width: 2;
+    opacity: 0.7;
+  }
+  .comp-tick {
+    stroke-width: 1.4;
+    opacity: 0.45;
+  }
+  .comp-level {
+    stroke: #d6e2f0;
+    stroke-width: 1.2;
+    stroke-dasharray: 3 3;
+    opacity: 0.4;
+  }
+  .comp-figure {
+    fill: #8fa8c4;
+    fill-opacity: 0.85;
+  }
+  .companion-body {
+    --tier: #8fa8c4;
+  }
+  .companion-body .card-art-wrap {
+    background: radial-gradient(circle at 50% 50%, #232c39, #0f1217);
+  }
+  .companion-body .comp-rings circle {
+    stroke: #8fa8c4;
+  }
+  /* "Children at home" is the longest label on any card. */
+  .companion-body .comp-rows li {
+    grid-template-columns: 8rem 1fr auto;
   }
   /* The footer lists three badges, so it needs to wrap on narrow cards. */
   .comp-footer .card-label {

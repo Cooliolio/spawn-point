@@ -63,7 +63,12 @@ describe("scoring by kind", () => {
   it("Arcade's stages are all neutral; Normal adds the health stages, which aren't", () => {
     for (const s of stagesForMode(playableMode("arcade"), all)) expect(s.kind, s.id).toBe("neutral");
     const normal = stagesForMode(playableMode("normal"), all);
-    expect(normal.filter((s) => s.kind !== "neutral").map((s) => s.id)).toEqual(["health", "colourVision", "traits"]);
+    expect(normal.filter((s) => s.kind !== "neutral").map((s) => s.id)).toEqual([
+      "birthSetting",
+      "health",
+      "colourVision",
+      "traits",
+    ]);
   });
 
   it("health results are shown but don't change the score", () => {

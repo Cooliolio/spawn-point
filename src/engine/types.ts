@@ -1,3 +1,4 @@
+import type { Family, HeightBand } from "../stages/body.ts";
 import type { AgeBand } from "../data/risk-types.ts";
 import type { Country, HealthConditionId, Sex, Source, Variation, WealthClass } from "../data/types.ts";
 import type { Rng } from "./rng.ts";
@@ -50,6 +51,13 @@ export interface LifeState {
   newborn?: boolean;
   /** False = this life ended before its fifth birthday. */
   ageFive?: boolean;
+  /** Body and family (Normal and Hyper). */
+  height?: HeightBand;
+  /** True = left-handed. */
+  handedness?: boolean;
+  siblings?: Family;
+  /** True = someone trained was there at the birth. */
+  birthSetting?: boolean;
 }
 
 export type StateKey = keyof LifeState;

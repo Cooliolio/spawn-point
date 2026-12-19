@@ -1,6 +1,6 @@
 {
- "gameVersion": "3+c02f5ee245",
- "generatedAt": "2026-12-19T00:31:50.908Z",
+ "gameVersion": "3+e70c8afa48",
+ "generatedAt": "2026-12-19T01:27:46.861Z",
  "lives": 100000,
  "modes": {
   "arcade": {
@@ -32,56 +32,56 @@
   },
   "normal": {
    "thresholds": {
-    "uncommon": 13.4,
-    "rare": 14,
-    "epic": 14.8,
-    "legendary": 15.7
+    "uncommon": 16,
+    "rare": 16.9,
+    "epic": 17.9,
+    "legendary": 19
    },
    "shares": {
-    "common": 0.4874,
-    "uncommon": 0.3008,
-    "rare": 0.1553,
-    "epic": 0.046,
-    "legendary": 0.0105
+    "common": 0.4842,
+    "uncommon": 0.3144,
+    "rare": 0.1499,
+    "epic": 0.0412,
+    "legendary": 0.0104
    },
    "percentiles": {
-    "p0": 12.1,
-    "p1": 12.1,
-    "p10": 12.2,
-    "p25": 12.8,
-    "p50": 13.4,
-    "p75": 13.9,
-    "p90": 14.4,
-    "p99": 15.7,
-    "p99.9": 16.9,
-    "max": 19.1
+    "p0": 14,
+    "p1": 14,
+    "p10": 14.6,
+    "p25": 15.3,
+    "p50": 16,
+    "p75": 16.7,
+    "p90": 17.4,
+    "p99": 19,
+    "p99.9": 20.4,
+    "max": 22.5
    }
   },
   "hyper": {
    "thresholds": {
-    "uncommon": 13.9,
-    "rare": 14.6,
-    "epic": 15.4,
-    "legendary": 16.3
+    "uncommon": 16.4,
+    "rare": 17.4,
+    "epic": 18.5,
+    "legendary": 19.6
    },
    "shares": {
-    "common": 0.4943,
-    "uncommon": 0.2864,
-    "rare": 0.1596,
-    "epic": 0.0482,
-    "legendary": 0.0114
+    "common": 0.478,
+    "uncommon": 0.3046,
+    "rare": 0.1652,
+    "epic": 0.0418,
+    "legendary": 0.0104
    },
    "percentiles": {
     "p0": 9.6,
     "p1": 9.6,
     "p10": 11,
-    "p25": 12.9,
-    "p50": 13.9,
-    "p75": 14.5,
-    "p90": 15,
-    "p99": 16.3,
-    "p99.9": 17.6,
-    "max": 19.8
+    "p25": 15.2,
+    "p50": 16.4,
+    "p75": 17.2,
+    "p90": 18,
+    "p99": 19.6,
+    "p99.9": 21,
+    "max": 23.8
    }
   }
  }
